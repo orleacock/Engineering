@@ -5,14 +5,14 @@ compartment: "public"
 project_type: "software"
 status: "active"
 local_path: "../../Alchemical3D/Apprentice"
-repo_head_sha: "bf78e782060c"
+repo_head_sha: "bd24ba47d7bc"
 tree_hash: "9a5a64b866c1"
-checkpoint_head_sha: "bf78e782060c"
+checkpoint_head_sha: "bd24ba47d7bc"
 checkpoint_tree_hash: "9a5a64b866c1"
 checkpoint_worktree: "clean"
 task_umbrella: "../../Tasks/Alchemical-3D_Tasks.md"
-last_synced: "2026-11-20"
-checkpoint_lessons_digest: "37d0da8cbaa01969"
+last_synced: "2026-11-23"
+checkpoint_lessons_digest: "cf95f0c282271318"
 ---
 
 # Apprentice — Project Hub Dossier
@@ -51,13 +51,15 @@ checkpoint_lessons_digest: "37d0da8cbaa01969"
 > **Turn-1 Cold-Resume Rule**: When resuming `Apprentice` after a break, verify `Checkpoint Provenance` against the live repository (`sync_memory.py --memory-root <memory_root> --project Apprentice --kickstart`), surface the **Where We Stopped** summary and **Next Session Kickstart & Discussion Points** to the user, and confirm alignment before mutating files. Overwrite this block in place at session wrap-up (`--save-handoff`; supports detailed `500–800+ word` stopping context and `Project State Ledger` snapshots without growing the file over time).
 
 <!-- SESSION-HANDOFF:START -->
-- **Last Session Timestamp**: `2026-11-20`
-- **Checkpoint Provenance**: `HEAD SHA: bf78e782060c` | `Tree Hash: 9a5a64b866c1` | `Worktree: clean` | `Last Verification: VRF-d114a9346ef1`
+- **Last Session Timestamp**: `2026-11-23`
+- **Checkpoint Provenance**: `HEAD SHA: bd24ba47d7bc` | `Tree Hash: 9a5a64b866c1` | `Worktree: clean` | `Last Verification: bd24ba4 | SBX-20261123_093157-02d88e04 (3/3 ctrl, 7/7 +faults, 0 host mutations) | day_sim_post_rca_arm_b (-17.79% W, 5/5 PASS) | LL-17`
 - **Where We Stopped (Verified State & Context)**:
-  Overhauled README.md and ARCHITECTURE.md for Apprentice v3.0.0 with Option E2 quota/speed telemetry, Mermaid workflow, Tier S/M/L rules, CLI/MCP quick start, and firewall reference (33/33 tests, VRF-d114a9346ef1, BOUNDARY_CLEAN; pushed bf78e78).
+  Completed deep RCA (RC-1..RC-10) and foundational repairs preserving >=4KB floor in commit bd24ba4 (5,392/5,400L, AGENTS.md 1,790B, SKILL.md 3,497B, 26/26 params, 66/66 unittest, 0 portability/boundary/doc defects, SBX-20261123_093157-02d88e04 3/3 ctrl + 7/7 +faults). Live Day-in-the-Life Arm B retest beat Native on 5/5 workflows: W=833,252 vs 1,013,594 (-17.79% W / -180,342 W saved; -30.0pp swing vs d77d085 +12.2%; 56 vs 60 calls; 93.9% grounded; 0 live host mutations). Plugin synced in-place; local-only commit (not pushed).
 - **Active Project State Ledger & Blockers**: None
 - **Next Session Kickstart & Discussion Points**:
-  1. Enter next Apprentice development phase or Round 3 multi-model Tier S/M/L sweeps.
+  1. Review Apprentice_4KB_Deep_RCA_and_Resolution_Report.md and decide whether to git push bd24ba4 to origin/main
+  2. Optional isolated polish: remove APPRENTICE_REPO_ROOT prompt hint from DRAFT_SYSTEM_PROMPT now that _populate_smoke_mirror resolves Path(__file__).resolve().parent.parent natively (avoids local model referencing os without import os in strict-import prompts)
+  3. Address remaining backlog items from Apprentice_Functional_Baseline_and_Offender_Report.md
 <!-- SESSION-HANDOFF:END -->
 
 ---
@@ -66,7 +68,7 @@ checkpoint_lessons_digest: "37d0da8cbaa01969"
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: Apprentice | HEAD SHA: bf78e782060c | Tree Hash: 9a5a64b866c1
+Repository: Apprentice | HEAD SHA: bd24ba47d7bc | Tree Hash: 9a5a64b866c1
   apprentice/
   apprentice/__init__.py
   apprentice/__main__.py

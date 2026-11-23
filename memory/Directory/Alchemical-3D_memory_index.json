@@ -1,5 +1,5 @@
 {
-  "avg_doc_len": 233.56,
+  "avg_doc_len": 233.46,
   "compartment": "cleanroom",
   "decision_profile_tier0": [
     "1. **Accuracy & Truth (`#1`)**: Source-verified facts, dimensional math, and structural integrity supersede all else. Never trade truth or disable `verify_claims.py` for speed.",
@@ -12,7 +12,7 @@
     "- **`TIER0`\u2013`TIER5` Memory Gravity**: Organize lessons by importance (`TIER0` pinned laws/repeat offenders $\\rightarrow$ `TIER1` subsystem invariants $\\rightarrow$ `TIER2` active dev-cycle full-context window $\\le 12$ unscoped / $\\le 6$ per-scope / $\\le 30$ total across paginated `Pages/*_Vol_NN.md` + `Host_Runtime/` Shelf 1B $\\rightarrow$ `TIER3`..."
   ],
   "entity": "Alchemical-3D",
-  "last_synced": "2026-11-21",
+  "last_synced": "2026-11-23",
   "projects": {
     "A3DP_Gantry_Assembly": {
       "compartment": "public",
@@ -323,19 +323,141 @@
             "hook.py",
             "planner.py"
           ]
+        },
+        {
+          "governing_lls": [
+            "LL-11",
+            "LL-12"
+          ],
+          "must_keep": "Option A staged direct script smoke runs with cwd=repo_root + APPRENTICE_REPO_ROOT while keeping -m unittest/pytest in staging; silent Pass-1 truncation triggers concise heal; outline collapses >=4 indexed runs before [:48] and omits docstrings on >=3-file outlines; Grammar-constrained json_schema on deep=False read/review with HTTP 400 fallback + raw_decode; unit-suffix log sieve; atomic 0600 RO-safe hook state; 4800L hard tripwire (4653L)",
+          "retired_bloat": "Do not set exclusive=True on run_draft (SprintManager already serializes); do not run direct repo-data CLI smoke scripts with cwd=staging; Do not send json_object to LM Studio or json_schema on deep=True; do not call _hook_state_path mkdir outside OSError guard; do not re-add SECRET_NAME_MARKERS/CODE_EXTENSIONS/SOFT_ETA_*/files_included/conv_ctx_saved_pct",
+          "scope": "apprentice:cleanup_schema",
+          "subsystem": "Apprentice",
+          "tier": "TIER1",
+          "touched_files": [
+            "Apprentice.md",
+            "Apprentice_Software.md",
+            "backends.py",
+            "core.py",
+            "grounding.py",
+            "planner.py"
+          ]
+        },
+        {
+          "governing_lls": [
+            "LL-13"
+          ],
+          "must_keep": "Single-file omitted-file deterministic binding + multi-file per-chunk enum; /api/v1/models capabilities.reasoning & config.parallel; prompt-enforced 1-line quotes & tight spans (grounding.py untouched); unified-KV kv_slot_cap + outer multi_slot=(ema_workers>1) + fit_bpt splitter; 1.5s/12000 tok/s 2.5x slew-guarded EMA with upward-only workers>1 lower bound & downward-only safe_chunk_tokens; 6s-22s _turn_budget_margin",
+          "retired_bloat": "Do not add filename-stripping regexes or GBNF quote regexes; do not let stale cache overwrite capabilities.reasoning; do not stamp safe_chunk_tokens above default_cap or ignore outer multi_slot on base_cap",
+          "scope": "apprentice:vram_hardening",
+          "subsystem": "Apprentice v3.0 100%-VRAM Portability",
+          "tier": "TIER1",
+          "touched_files": [
+            "Apprentice_Software.md",
+            "backends.py",
+            "core.py",
+            "grounding.py",
+            "planner.py"
+          ]
+        },
+        {
+          "governing_lls": [
+            "LL-13"
+          ],
+          "must_keep": "Keep 8/12/16/24/32 GB full-VRAM presets documented in README.md only (zero hardcoded model/GPU tables in Python)",
+          "retired_bloat": "Do not hardcode GPU VRAM or model-preset lookup tables in Python",
+          "scope": "apprentice:vram_hardening",
+          "subsystem": "README.md",
+          "tier": "TIER1",
+          "touched_files": [
+            "Apprentice.md",
+            "README.md"
+          ]
+        },
+        {
+          "governing_lls": [
+            "LL-14"
+          ],
+          "must_keep": "Slot-counting GPU gate with deep anti-starvation + ref-counted gpu_gate.lock; scale-invariant 2-Law Memory/Time math (ctx_safety_margin/unified_slot_cap, kv_is_unified); 2x2 condition-guarded solver + monotonicity KV + 60% decode-noise gate + 2-phase salted calibrate; Tier S 1-slot & Second-Eyes OFF; PID+TID+nonce 0600 atomic_write_json + _jobs_file_lock; multi-slot timeout backoff + gradual -1/+1 slot recovery; offline async CPU register_instant_job; finite env_int/env_float; roofline ETA; <=5,400L hard tripwire",
+          "retired_bloat": "Single-owner GPU gate serialization; static <25KB hook routing hints; 0.10*ctx draft output starvation; 15,360B snippet cliff on <=2-item targeted reads; non-unique .tmp JSON writes; stats.time_to_first_token as obs_pp_direct; linear multi-slot prefill ETA division",
+          "scope": "apprentice:sprint5_vram_scheduling",
+          "subsystem": "Apprentice v3.0 Sprint 5 Full-VRAM Scheduling & Portability",
+          "tier": "TIER1",
+          "touched_files": [
+            "Apprentice_Software.md",
+            "backends.py",
+            "core.py",
+            "planner.py",
+            "sprint.py"
+          ]
+        },
+        {
+          "governing_lls": [
+            "LL-15"
+          ],
+          "must_keep": "session_id-first MCP responses, per-session active_jobs/<session_id>.json, spoof-proof transcript identity binding + exclude_session_ids",
+          "retired_bloat": "Single global active_jobs.json unlink/overwrite; unscoped ts-only hook telemetry aggregation",
+          "scope": "apprentice:cross_conv_isolation",
+          "subsystem": "Cross-Conversation Hook & Sprint Isolation",
+          "tier": "TIER1",
+          "touched_files": [
+            "Apprentice_Software.md",
+            "active_jobs.json",
+            "hook.py",
+            "mcp_stdio.py",
+            "sprint.py"
+          ]
+        },
+        {
+          "governing_lls": [
+            "LL-16"
+          ],
+          "must_keep": "0-GPU chunk prefiltering on >=3-chunk targeted reads, fast_vram multi-snippet extraction, APPRENTICE_REPO_ROOT draft portability, tools/reports draft routing, and explicit turn-end async collect rule",
+          "retired_bloat": "Unfiltered all-chunk GPU reads on targeted queries, single-snippet answer caps under fast VRAM, hardcoded Path(__file__).parent.parent in draft prompts",
+          "scope": "apprentice:vram_throughput",
+          "subsystem": "Full-VRAM Throughput & Routing",
+          "tier": "TIER1",
+          "touched_files": [
+            "AGENTS.md",
+            "Apprentice.md",
+            "Apprentice_Software.md",
+            "SKILL.md",
+            "core.py",
+            "hook.py"
+          ]
+        },
+        {
+          "governing_lls": [
+            "LL-17"
+          ],
+          "must_keep": "0-GPU JSON outline & high-recall log sieve, multi-file/exhaustive read budgets & 0-GPU markers, inline wire ledger & <8.5KB wire cap, sync fast-VRAM defaults & diff-only review, fail-closed apply_on_ok new-target promotion, ephemeral symlinked _populate_smoke_mirror at real repo depth, needs_review->partial accounting, Draft Information-Locality Law (file-grounded drafts vs native cloud-synthesized reports)",
+          "retired_bloat": "Raising >=4KB read floor; status polls solely for Conv ledger; solo async collect turns on fast VRAM; routing cloud-synthesized reports/*.md through apprentice_draft; running staged smoke Path(__file__).parent.parent outside repo depth; counting needs_review as ok",
+          "scope": "apprentice:rca_4kb_floor",
+          "subsystem": "4KB Foundation & Information-Locality",
+          "tier": "TIER1",
+          "touched_files": [
+            "AGENTS.md",
+            "SKILL.md",
+            "core.py",
+            "grounding.py",
+            "hook.py",
+            "mcp_stdio.py",
+            "planner.py",
+            "sprint.py"
+          ]
         }
       ],
       "lessons": [
         {
           "archetype": "trap",
           "capsule_1line": "Initial Dual-Mode Memory Onboarding & Compartment Boundary Initialization -> Scaffolded `Apprentice` hub dossier, domain telemetry, `Quarantine/`, and `SUBSYSTEM-INVARIANTS` baseline under `entity: Alchemical-3D` (`public`; `Apprentice.md`).",
-          "end_line": 47,
+          "end_line": 63,
           "file": "Projects/Apprentice/Apprentice_Lessons_Learned.md",
           "id": "LL-01",
-          "line_range": "#L42-L47",
+          "line_range": "#L58-L63",
           "location": "main",
           "scope": "",
-          "start_line": 42,
+          "start_line": 58,
           "tier": "TIER2",
           "title": "Initial Dual-Mode Memory Onboarding & Compartment Boundary Initialization (`2026-11-19`)",
           "touched_files": []
@@ -343,13 +465,13 @@
         {
           "archetype": "trade-off",
           "capsule_1line": "[TRADE-OFF] Sidecar plugin architectures drift toward overlapping monolithic tools, bloated schemas, and... -> Enforce Apprentice 4 Core Goals (1. Reduce Quota Usage -> 2. Provide Accuracy Support -> 3. Help With Simple Tasks -> 4. Agile-Sprint Parallelism) under Alchemical-3D pillars: exactly 4 orthogonal tools (read, draft, review, runtime; <=26 params), pure Python stdlib zero-venv drop-in, self-calibrating Tier S/M/L dynamic %-of-ctx math...",
-          "end_line": 54,
+          "end_line": 70,
           "file": "Projects/Apprentice/Apprentice_Lessons_Learned.md",
           "id": "LL-02",
-          "line_range": "#L49-L54",
+          "line_range": "#L65-L70",
           "location": "main",
           "scope": "",
-          "start_line": 49,
+          "start_line": 65,
           "tier": "TIER0",
           "title": "Sidecar plugin architectures drift toward overlapping monolithic tools, bloated schemas, and... (`2026-11-19`)",
           "touched_files": [
@@ -363,13 +485,13 @@
         {
           "archetype": "dead-end",
           "capsule_1line": "[DEAD-END] Pre-v3.0 monolithic sidecar design combined restrictive Two-Posture host-tier byte walls (<25KB / 4-sliver... -> Default all 4 tools to fast STANDARD with structured JSON + <1ms deterministic line-anchor/quote verification (including ordered elided-segment matching), never clamp compact GPU models to CPU defaults, and preserve deep-search lineage: trace cross-cutting pre-v3.0 lessons via Principles PRIN-06, PRIN-08, PRIN-09 (--trace-lineage)...",
-          "end_line": 61,
+          "end_line": 77,
           "file": "Projects/Apprentice/Apprentice_Lessons_Learned.md",
           "id": "LL-03",
-          "line_range": "#L56-L61",
+          "line_range": "#L72-L77",
           "location": "main",
           "scope": "",
-          "start_line": 56,
+          "start_line": 72,
           "tier": "TIER2",
           "title": "Pre-v3.0 monolithic sidecar design combined restrictive Two-Posture host-tier byte walls (<25KB / 4-sliver... (`2026-11-19`)",
           "touched_files": [
@@ -382,13 +504,13 @@
         {
           "archetype": "win",
           "capsule_1line": "[WIN] Large structured files (85 KB) timed out under 3.6 B/tok estimation and discarded sibling ex.map()... -> Keep calibrated 2.5 B/tok structured estimation, decode-noise-gated prefill servo with staged timeout recovery, FIRST_COMPLETED partial-safe bounded tasks, @@ +new @@ real-line review diffs with .md-only bold normalization, Condition priority GPU gate, spoof-proof PreInvocation compaction/drift/Second-Eyes hooks with precommit_seen...",
-          "end_line": 69,
+          "end_line": 85,
           "file": "Projects/Apprentice/Apprentice_Lessons_Learned.md",
           "id": "LL-04",
-          "line_range": "#L63-L69",
+          "line_range": "#L79-L85",
           "location": "main",
           "scope": "script:apprentice",
-          "start_line": 63,
+          "start_line": 79,
           "tier": "TIER2",
           "title": "Large structured files (85 KB) timed out under 3.6 B/tok estimation and discarded sibling ex.map()... (`2026-11-19`)",
           "touched_files": [
@@ -401,13 +523,13 @@
         {
           "archetype": "trap",
           "capsule_1line": "Parallel same-turn async_job=True and collect MCP calls stalled 45-50s behind blocking reads on Frontier... -> Keep ThreadPoolExecutor(max_workers=4) tools/call dispatch with locked _write_reply() (no unlocked tracking set), keep inline initialize/ping ordering, surface tasks=[<= max_slots sync] / async_job=True, and route scratch-script nudges to apprentice_draft (verified 406.22s Frontier SUCCESS, -37.1% MCP wait) (`apprentice/mcp_stdio.py`...",
-          "end_line": 76,
+          "end_line": 92,
           "file": "Projects/Apprentice/Apprentice_Lessons_Learned.md",
           "id": "LL-05",
-          "line_range": "#L71-L76",
+          "line_range": "#L87-L92",
           "location": "main",
           "scope": "",
-          "start_line": 71,
+          "start_line": 87,
           "tier": "TIER2",
           "title": "Parallel same-turn async_job=True and collect MCP calls stalled 45-50s behind blocking reads on Frontier... (`2026-11-20`)",
           "touched_files": [
@@ -418,13 +540,13 @@
         {
           "archetype": "win",
           "capsule_1line": "[WIN] Round 2 when-to-run audit surfaced 0/15 apprentice_draft adoption, hook false-positive nudges... -> Keep async_job=True default on draft with 4-point Mini-Contract, Tier M/L 4096 draft cap + unclosed-fence strip + finish_reason='length' truncation + physics draft_to + context-aware self-heal, -m module smoke runner, Cross-OS gpu_gate.lock, one-shot [APPRENTICE READY], and narrow hook read exemptions (<=3600L ceiling preserved...",
-          "end_line": 83,
+          "end_line": 99,
           "file": "Projects/Apprentice/Apprentice_Lessons_Learned.md",
           "id": "LL-06",
-          "line_range": "#L78-L83",
+          "line_range": "#L94-L99",
           "location": "main",
           "scope": "",
-          "start_line": 78,
+          "start_line": 94,
           "tier": "TIER2",
           "title": "Round 2 when-to-run audit surfaced 0/15 apprentice_draft adoption, hook false-positive nudges... (`2026-11-20`)",
           "touched_files": [
@@ -438,13 +560,13 @@
         {
           "archetype": "win",
           "capsule_1line": "[WIN] Sprint 3 live benchmarks and multi-vector sandboxing exposed sticky safe_chunk_tokens starving draft... -> Keep bounded 900s-expiring safe_chunk_tokens + single_shot draft cap, FIFO submit_batch sliding-window queue with honest busy telemetry, Option B-Soft atomic 0600/O_NOFOLLOW + per-UID temp lock fallback, 12-22s capped _turn_budget_margin, CLI _normalize_argv, Option E2 portable offload_savings_pct + active-session conv ctx %, and...",
-          "end_line": 88,
+          "end_line": 104,
           "file": "Projects/Apprentice/Apprentice_Lessons_Learned.md",
           "id": "LL-07",
-          "line_range": "#L85-L88",
+          "line_range": "#L101-L104",
           "location": "main",
           "scope": "",
-          "start_line": 85,
+          "start_line": 101,
           "tier": "TIER2",
           "title": "Sprint 3 live benchmarks and multi-vector sandboxing exposed sticky safe_chunk_tokens starving draft... (`2026-11-20`)",
           "touched_files": [
@@ -473,10 +595,181 @@
             "planner.py",
             "test_grounding.py"
           ]
+        },
+        {
+          "archetype": "win",
+          "capsule_1line": "[WIN] Sprint 4A security/truth audit and Visible-Light sandbox surfaced smoke_cmd RCE/env leak, HTTP_PROXY... -> Keep allowlisted env-scrubbed smoke_cmd, ProxyHandler({})/_NoRedirectHandler loopback opener, delimiter-only SECRET_NAME_MARKER_RE, is_path_within+load_forbidden_segments across planner discovery/diffs, ancestor+fallback symlink staging guard, quote-style/literal-newline normalization + NO_QUOTE/QUOTE_TOO_SHORT/SPAN_TOO_WIDE, and...",
+          "end_line": 27,
+          "file": "Projects/Apprentice/Pages/Apprentice_Lessons_Vol_02.md",
+          "id": "LL-09",
+          "line_range": "#L23-L27",
+          "location": "main",
+          "scope": "script:apprentice",
+          "start_line": 23,
+          "tier": "TIER2",
+          "title": "Sprint 4A security/truth audit and Visible-Light sandbox surfaced smoke_cmd RCE/env leak, HTTP_PROXY... (`2026-11-21`)",
+          "touched_files": [
+            "backends.py",
+            "core.py",
+            "grounding.py",
+            "hook.py",
+            "planner.py",
+            "safety.py",
+            "sprint.py"
+          ]
+        },
+        {
+          "archetype": "win",
+          "capsule_1line": "[WIN] 4 KB read threshold felt net-negative under v3.0 verbose JSON/decode overhead, and unprompted agent drafts... -> Keep >=4KB entry gate intact via 0-GPU CPU outline/sieve, prompt item caps paired with truncation-safe max_tokens ceilings (768-1536 read, 3584 draft), <=24L surgical snippets, compact wire JSON, honest 2-line Conv + Since Last Report watermark ledger, and multi-vector unittest/pytest smoke_cmd normalization (verified via 43/43 tests...",
+          "end_line": 33,
+          "file": "Projects/Apprentice/Pages/Apprentice_Lessons_Vol_02.md",
+          "id": "LL-10",
+          "line_range": "#L29-L33",
+          "location": "main",
+          "scope": "subsys:hybrid_h2_routing",
+          "start_line": 29,
+          "tier": "TIER2",
+          "title": "4 KB read threshold felt net-negative under v3.0 verbose JSON/decode overhead, and unprompted agent drafts... (`2026-11-21`)",
+          "touched_files": []
+        },
+        {
+          "archetype": "trap",
+          "capsule_1line": "Draft Option A staging cwd + truncation-aware heal + outline family collapsing -> Run direct staged smoke scripts with cwd=repo_root + APPRENTICE_REPO_ROOT (keeping -m unittest/pytest in staging and HOME/TMPDIR scrubbed), trigger single truncation-aware concise heal on was_trunc, collapse >=4 consecutive indexed outline symbols before [:48] with interval-overlap #L filtering, and omit docstrings on >=3-file...",
+          "end_line": 39,
+          "file": "Projects/Apprentice/Pages/Apprentice_Lessons_Vol_02.md",
+          "id": "LL-11",
+          "line_range": "#L35-L39",
+          "location": "main",
+          "scope": "apprentice:draft_outline",
+          "start_line": 35,
+          "tier": "TIER2",
+          "title": "Draft Option A staging cwd + truncation-aware heal + outline family collapsing (`2026-11-21`)",
+          "touched_files": [
+            "core.py",
+            "grounding.py",
+            "planner.py"
+          ]
+        },
+        {
+          "archetype": "win",
+          "capsule_1line": "[WIN] Unconstrained review JSON risked syntax errors despite finish_reason=stop, log sieve missed unit-suffixed... -> Keep json_schema on deep=False read/review (warn\\|error locked for review, omitted on deep=True) with portable HTTP 400 strip-and-retry + raw_decode fallback, unit-suffix _LOG_NUM_RE, atomic 0600 RO-safe hook state, shared _run_bounded_pool/_emit_tool_telemetry/_git_porcelain_lines, and 4800L prod tripwire (4653L)....",
+          "end_line": 45,
+          "file": "Projects/Apprentice/Pages/Apprentice_Lessons_Vol_02.md",
+          "id": "LL-12",
+          "line_range": "#L41-L45",
+          "location": "main",
+          "scope": "apprentice:cleanup_schema",
+          "start_line": 41,
+          "tier": "TIER2",
+          "title": "Unconstrained review JSON risked syntax errors despite finish_reason=stop, log sieve missed unit-suffixed... (`2026-11-21`)",
+          "touched_files": [
+            "backends.py",
+            "core.py",
+            "grounding.py",
+            "planner.py"
+          ]
+        },
+        {
+          "archetype": "win",
+          "capsule_1line": "[WIN] Migrating Apprentice v3.0 to fast 100%-VRAM GPUs (gemma-4-26b-a4b-it 49K ctx) exposed 5 foundational... -> Keep 1-file omitted-file deterministic stamping + multi-file per-chunk enum in core.py; query /api/v1/models first with monotonic fallback & <\\|thought\\|>/reasoning extraction; enforce 1-line verbatim quotes & tight spans via prompt (grounding.py strictly untouched); bound multi-slot chunks via kv_slot_cap + outer...",
+          "end_line": 51,
+          "file": "Projects/Apprentice/Pages/Apprentice_Lessons_Vol_02.md",
+          "id": "LL-13",
+          "line_range": "#L47-L51",
+          "location": "main",
+          "scope": "apprentice:vram_hardening",
+          "start_line": 47,
+          "tier": "TIER2",
+          "title": "Migrating Apprentice v3.0 to fast 100%-VRAM GPUs (gemma-4-26b-a4b-it 49K ctx) exposed 5 foundational... (`2026-11-22`)",
+          "touched_files": [
+            "backends.py",
+            "core.py",
+            "grounding.py",
+            "planner.py"
+          ]
+        },
+        {
+          "archetype": "win",
+          "capsule_1line": "[WIN] MoE-era single-owner GPU serialization, static 600 tok/s cold seeds, fixed 16K ctx/25KB hook walls... -> Keep permanent <=5,400-line hard tripwire (5,334L, 0 dead code, 63/63 tests, 100.0% 632/632 modified runtime lines >=2x), slot-counting gate duality (if wp < prio or wdeep:), 2-Law kv_is_unified scaling, monotonicity KV + 60% decode-noise guards, Tier S 1-slot/Second-Eyes-OFF lock, PID+TID+nonce atomic_write_json, and pure stdlib (0...",
+          "end_line": 57,
+          "file": "Projects/Apprentice/Pages/Apprentice_Lessons_Vol_02.md",
+          "id": "LL-14",
+          "line_range": "#L53-L57",
+          "location": "main",
+          "scope": "apprentice:sprint5_vram_scheduling",
+          "start_line": 53,
+          "tier": "TIER2",
+          "title": "MoE-era single-owner GPU serialization, static 600 tok/s cold seeds, fixed 16K ctx/25KB hook walls... (`2026-11-22`)",
+          "touched_files": [
+            "backends.py",
+            "core.py",
+            "planner.py",
+            "sprint.py"
+          ]
+        },
+        {
+          "archetype": "trap",
+          "capsule_1line": "Concurrent agy -p benchmark sessions bled +17 calls (+457,647 tok, 207.4s GPU) into the parent... -> Stamp session_id first in mcp_stdio.dispatch_tool_call, isolate per-session active_jobs/<session_id>.json in sprint.py, and bind spoof-proof session_ids + owned_job_ids from transcript tool results in hook.py with exclude_session_ids for unbound conversations while keeping global gpu_busy checks (5,378/5,400L)....",
+          "end_line": 63,
+          "file": "Projects/Apprentice/Pages/Apprentice_Lessons_Vol_02.md",
+          "id": "LL-15",
+          "line_range": "#L59-L63",
+          "location": "main",
+          "scope": "apprentice:cross_conv_isolation",
+          "start_line": 59,
+          "tier": "TIER2",
+          "title": "Concurrent agy -p benchmark sessions bled +17 calls (+457,647 tok, 207.4s GPU) into the parent... (`2026-11-22`)",
+          "touched_files": [
+            "hook.py",
+            "mcp_stdio.py",
+            "sprint.py"
+          ]
+        },
+        {
+          "archetype": "win",
+          "capsule_1line": "[WIN] Full-VRAM local models (gemma-4-26b-a4b-it, Tier M, tg=75.15 tok/s) were still throttled by legacy... -> Keep pre-VRAM throttles paired with a repeatable 4-session zero-hint functional baseline (run_20261123_023111 vs run_20261123_030323). Preserve _prefilter_plan_chunks() (0-GPU chunk pruning), fast_vram multi-snippet budgets, APPRENTICE_REPO_ROOT fallback in draft prompts, tools/+reports/ routing, and explicit turn-end collect wording...",
+          "end_line": 69,
+          "file": "Projects/Apprentice/Pages/Apprentice_Lessons_Vol_02.md",
+          "id": "LL-16",
+          "line_range": "#L65-L69",
+          "location": "main",
+          "scope": "apprentice:vram_throughput",
+          "start_line": 65,
+          "tier": "TIER2",
+          "title": "Full-VRAM local models (gemma-4-26b-a4b-it, Tier M, tg=75.15 tok/s) were still throttled by legacy... (`2026-11-22`)",
+          "touched_files": [
+            "AGENTS.md",
+            "SKILL.md",
+            "core.py",
+            "hook.py"
+          ]
+        },
+        {
+          "archetype": "win",
+          "capsule_1line": "[WIN] Day-in-the-Life Arm B (d77d085) lost +12.2% weighted cloud quota (W=1,137,130 vs Native 1,013,594) across... -> Preserve >=4KB read floor intact (0 ceiling raises: 5,392/5,400L, AGENTS.md 1,790/1,800B, SKILL.md 3,497/3,500B, 26/26 params). Keep 0-GPU JSON outline + high-recall log sieve + 0-GPU TBD/CONFLICT markers + multi-file/exhaustive budgets + round-robin snippets; keep outermost-fence MD extractor + fail-closed apply_on_ok brand-new...",
+          "end_line": 75,
+          "file": "Projects/Apprentice/Pages/Apprentice_Lessons_Vol_02.md",
+          "id": "LL-17",
+          "line_range": "#L71-L75",
+          "location": "main",
+          "scope": "apprentice:rca_4kb_floor",
+          "start_line": 71,
+          "tier": "TIER2",
+          "title": "Day-in-the-Life Arm B (d77d085) lost +12.2% weighted cloud quota (W=1,137,130 vs Native 1,013,594) across... (`2026-11-23`)",
+          "touched_files": [
+            "AGENTS.md",
+            "SKILL.md",
+            "core.py",
+            "grounding.py",
+            "hook.py",
+            "mcp_stdio.py",
+            "planner.py",
+            "sprint.py"
+          ]
         }
       ],
-      "proj_avg_doc_len": 167.38,
-      "proj_total_docs": 8,
+      "proj_avg_doc_len": 201.71,
+      "proj_total_docs": 17,
       "project": "Apprentice"
     },
     "Brand": {
@@ -2792,14 +3085,14 @@
       "sha256": "cd4d3ad44e6628ab"
     },
     "Projects/Apprentice/Apprentice.md": {
-      "lines": 114,
+      "lines": 116,
       "sections": 0,
-      "sha256": "a05a4fbbf347a171"
+      "sha256": "1939f290ad1abcd7"
     },
     "Projects/Apprentice/Apprentice_Lessons_Learned.md": {
-      "lines": 97,
+      "lines": 113,
       "sections": 7,
-      "sha256": "28a8041d12ddb27a"
+      "sha256": "3e1effdef0ee74e4"
     },
     "Projects/Apprentice/Apprentice_Playbooks.md": {
       "lines": 19,
@@ -2807,14 +3100,14 @@
       "sha256": "3584628261012dd0"
     },
     "Projects/Apprentice/Apprentice_Software.md": {
-      "lines": 63,
+      "lines": 71,
       "sections": 0,
-      "sha256": "441b124dead9c678"
+      "sha256": "759615f7ced33fee"
     },
     "Projects/Apprentice/Pages/Apprentice_Lessons_Vol_02.md": {
-      "lines": 21,
-      "sections": 1,
-      "sha256": "0506822902c4e63f"
+      "lines": 75,
+      "sections": 10,
+      "sha256": "c410bc3a77abf39f"
     },
     "Projects/Brand/Brand.md": {
       "lines": 138,
@@ -3012,7 +3305,7 @@
       "sha256": "c9fd0f112f120949"
     }
   },
-  "total_docs": 107,
+  "total_docs": 116,
   "vectors_cache_rel": ".cache/Alchemical-3D_scoring_vectors.json",
-  "vectors_digest": "b77169b2087a59a9"
+  "vectors_digest": "db7fed530684d9ce"
 }

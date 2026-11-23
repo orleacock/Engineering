@@ -4,7 +4,7 @@ entity: "Alchemical-3D"
 compartment: "cleanroom"
 type: "entity-directory"
 tree_hash: "7586edbbd5de"
-last_synced: "2026-11-21"
+last_synced: "2026-11-23"
 ---
 
 # 🗂️ `Alchemical-3D` — Directory Lookup Map (`entity: Alchemical-3D`)
@@ -343,7 +343,7 @@ last_synced: "2026-11-21"
 +------------------------------------------------------------+
 ```
 
-### [`Apprentice`](../Projects/Apprentice/Apprentice.md) (`software` | `HEAD: bf78e782060c` | `Tree: 9a5a64b866c1`)
+### [`Apprentice`](../Projects/Apprentice/Apprentice.md) (`software` | `HEAD: bd24ba47d7bc` | `Tree: 9a5a64b866c1`)
 - **Repository Location**: `../../Alchemical3D/Apprentice`
 
 ```text
