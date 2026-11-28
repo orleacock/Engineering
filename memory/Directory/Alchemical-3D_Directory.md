@@ -3,8 +3,8 @@ title: "Alchemical-3D — Memory & Repository Directory Tree"
 entity: "Alchemical-3D"
 compartment: "cleanroom"
 type: "entity-directory"
-tree_hash: "7586edbbd5de"
-last_synced: "2026-11-23"
+tree_hash: "1135430baefb"
+last_synced: "2026-11-28"
 ---
 
 # 🗂️ `Alchemical-3D` — Directory Lookup Map (`entity: Alchemical-3D`)
@@ -62,11 +62,16 @@ last_synced: "2026-11-23"
 │   │   ├── Alembic_Toolhead_Lessons_Learned.md
 │   │   └── Alembic_Toolhead_Playbooks.md
 │   ├── Apprentice/
+│   │   ├── Archive/
+│   │   │   ├── Apprentice_Lessons_Archive.md
+│   │   │   └── Apprentice_Lessons_Archive_Vol_02.md
 │   │   ├── Pages/
-│   │   │   └── Apprentice_Lessons_Vol_02.md
+│   │   │   ├── Apprentice_Lessons_Vol_02.md
+│   │   │   └── Apprentice_Lessons_Vol_03.md
 │   │   ├── Quarantine/
 │   │   │   └── Quarantine_README.md
 │   │   ├── Apprentice.md
+│   │   ├── Apprentice_H5_Slim_Cold_Start_Handoff_Package.md
 │   │   ├── Apprentice_Lessons_Learned.md
 │   │   ├── Apprentice_Playbooks.md
 │   │   └── Apprentice_Software.md
@@ -343,7 +348,7 @@ last_synced: "2026-11-23"
 +------------------------------------------------------------+
 ```
 
-### [`Apprentice`](../Projects/Apprentice/Apprentice.md) (`software` | `HEAD: bd24ba47d7bc` | `Tree: 9a5a64b866c1`)
+### [`Apprentice`](../Projects/Apprentice/Apprentice.md) (`software` | `HEAD: 9d9b1e72ab82` | `Tree: 97c16c5d137b`)
 - **Repository Location**: `../../Alchemical3D/Apprentice`
 
 ```text
@@ -353,22 +358,142 @@ last_synced: "2026-11-23"
 
 ./
 ├── apprentice/
+│   ├── tiers/
+│   │   ├── __init__.py
+│   │   ├── base.py
+│   │   ├── tier_0gpu.py
+│   │   ├── tier_l.py
+│   │   ├── tier_m.py
+│   │   └── tier_s.py
 │   ├── __init__.py
 │   ├── __main__.py
 │   ├── backends.py
+│   ├── capabilities.py
 │   ├── core.py
+│   ├── draft_engine.py
+│   ├── extractors.py
 │   ├── grounding.py
 │   ├── hook.py
 │   ├── mcp_stdio.py
 │   ├── planner.py
+│   ├── read_pipeline.py
+│   ├── review_critic.py
 │   ├── safety.py
-│   └── sprint.py
+│   ├── sprint.py
+│   └── validators.py
+├── benchmarks/
+│   ├── fixtures/
+│   │   ├── code/
+│   │   │   ├── backends.py
+│   │   │   ├── capabilities.py
+│   │   │   ├── grounding.py
+│   │   │   ├── hook.py
+│   │   │   ├── review_critic.py
+│   │   │   └── safety.py
+│   │   └── docs/
+│   │       ├── assembly_guide.md
+│   │       ├── hardware_bom.md
+│   │       └── print_settings.md
+│   ├── results/
+│   │   ├── compare_exp_f16_kv_49k_final_combined_f1d97f7_gemma4_ud_iq3_s_vs_golden_v5_wave3b_gemma4_ud_iq3_s/
+│   │   │   ├── comparison_summary.json
+│   │   │   └── metrics_ledger.txt
+│   │   ├── compare_exp_f16_kv_49k_gap1_rebalanced_gemma4_ud_iq3_s_vs_golden_v5_wave3b_gemma4_ud_iq3_s/
+│   │   │   ├── comparison_summary.json
+│   │   │   └── metrics_ledger.txt
+│   │   ├── compare_post_d2d_rootfixes_gemma4_ud_iq3_s_vs_exp_f16_kv_49k_final_combined_f1d97f7_gemma4_ud_iq3_s/
+│   │   │   ├── comparison_summary.json
+│   │   │   └── metrics_ledger.txt
+│   │   ├── h2h_452a086_run2_vs_run1/
+│   │   │   ├── chart1_speed_wallclock_reasoning.png
+│   │   │   ├── chart1_speed_wallclock_reasoning.svg
+│   │   │   ├── chart2_efficiency_accuracy_comparison.png
+│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
+│   │   │   ├── chart3_flat_relative_performance_scorecard.png
+│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
+│   │   │   ├── comparison_summary.json
+│   │   │   └── metrics_ledger.txt
+│   │   ├── h2h_f16_rootfixes_vs_golden_q8_0/
+│   │   │   ├── chart1_speed_wallclock_reasoning.png
+│   │   │   ├── chart1_speed_wallclock_reasoning.svg
+│   │   │   ├── chart2_efficiency_accuracy_comparison.png
+│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
+│   │   │   ├── chart3_flat_relative_performance_scorecard.png
+│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
+│   │   │   ├── comparison_summary.json
+│   │   │   └── metrics_ledger.txt
+│   │   ├── h2h_f16_vs_q8_0_49k/
+│   │   │   ├── chart1_speed_wallclock_reasoning.png
+│   │   │   ├── chart1_speed_wallclock_reasoning.svg
+│   │   │   ├── chart2_efficiency_accuracy_comparison.png
+│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
+│   │   │   ├── chart3_flat_relative_performance_scorecard.png
+│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
+│   │   │   ├── comparison_summary.json
+│   │   │   └── metrics_ledger.txt
+│   │   ├── h2h_gap1_critic_vs_99f6ab4/
+│   │   │   ├── comparison_summary.json
+│   │   │   └── metrics_ledger.txt
+│   │   ├── h2h_gap1_critic_vs_golden_q8_0/
+│   │   │   ├── comparison_summary.json
+│   │   │   └── metrics_ledger.txt
+│   │   ├── h2h_rootfixes_vs_f16_49k/
+│   │   │   ├── chart1_speed_wallclock_reasoning.png
+│   │   │   ├── chart1_speed_wallclock_reasoning.svg
+│   │   │   ├── chart2_efficiency_accuracy_comparison.png
+│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
+│   │   │   ├── chart3_flat_relative_performance_scorecard.png
+│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
+│   │   │   ├── comparison_summary.json
+│   │   │   └── metrics_ledger.txt
+│   │   ├── h2h_waves_abc_final_vs_452a086/
+│   │   │   ├── chart1_speed_wallclock_reasoning.png
+│   │   │   ├── chart1_speed_wallclock_reasoning.svg
+│   │   │   ├── chart2_efficiency_accuracy_comparison.png
+│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
+│   │   │   ├── chart3_flat_relative_performance_scorecard.png
+│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
+│   │   │   ├── comparison_summary.json
+│   │   │   └── metrics_ledger.txt
+│   │   ├── h2h_waves_abc_final_vs_golden_q8_0/
+│   │   │   ├── chart1_speed_wallclock_reasoning.png
+│   │   │   ├── chart1_speed_wallclock_reasoning.svg
+│   │   │   ├── chart2_efficiency_accuracy_comparison.png
+│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
+│   │   │   ├── chart3_flat_relative_performance_scorecard.png
+│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
+│   │   │   ├── comparison_summary.json
+│   │   │   └── metrics_ledger.txt
+│   │   ├── h2h_waves_abc_vs_452a086/
+│   │   │   ├── comparison_summary.json
+│   │   │   └── metrics_ledger.txt
+│   │   ├── 20261125_220231_gemma-4-26b-a4b-it-ud_IQ3_S_7654370.json
+│   │   ├── exp_f16_kv_49k_final_combined_f1d97f7_gemma4_ud_iq3_s.json
+│   │   ├── exp_f16_kv_49k_gap1_critic_gemma4_ud_iq3_s.json
+│   │   ├── exp_f16_kv_49k_gap1_rebalanced_gemma4_ud_iq3_s.json
+│   │   ├── exp_f16_kv_49k_gemma4_ud_iq3_s.json
+│   │   ├── exp_f16_kv_49k_rootfixes_gemma4_ud_iq3_s.json
+│   │   ├── exp_f16_kv_49k_rootfixes_run2_gemma4_ud_iq3_s.json
+│   │   ├── exp_f16_kv_49k_waves_abc_final_gemma4_ud_iq3_s.json
+│   │   ├── exp_f16_kv_49k_waves_abc_gemma4_ud_iq3_s.json
+│   │   ├── golden_v5_wave3b_gemma4_ud_iq3_s.json
+│   │   ├── latest.json
+│   │   ├── post_d2d_rootfixes_gemma4_ud_iq3_s.json
+│   │   ├── post_d2d_round2_final_gemma4_ud_iq3_s.json
+│   │   ├── post_d2d_round2_gemma4_ud_iq3_s.json
+│   │   ├── post_diag_p1p2p4_gemma4_ud_iq3_s.json
+│   │   └── previous.json
+│   ├── BASELINE_SEAL.json
+│   ├── benchmark_suite.py
+│   ├── compare_runs.py
+│   └── README.md
 ├── plugin/
 │   ├── rules/
 │   │   └── AGENTS.md
 │   ├── skills/
 │   │   └── apprentice/
 │   │       └── SKILL.md
+│   ├── claude_hooks.json.template
 │   ├── hooks.json.template
 │   ├── mcp_config.json.template
 │   └── plugin.json
@@ -377,14 +502,22 @@ last_synced: "2026-11-23"
 │   ├── test_grounding.py
 │   ├── test_mcp_and_hook.py
 │   ├── test_safety.py
-│   └── test_sprint_and_core.py
-├── .git/ (excluded)
-├── .gitignore
-├── ARCHITECTURE.md
-├── install.ps1
-├── install.sh
-├── LICENSE.md
-└── README.md
+│   ├── test_sprint_and_core.py
+│   ├── test_tier_strategies.py
+│   ├── test_wave0_capabilities_and_locks.py
+│   ├── test_wave0_extractors.py
+│   ├── test_wave0_validators.py
+│   ├── test_wave1_brick1a_planner.py
+│   ├── test_wave1_brick1b_grounding.py
+│   ├── test_wave1_brick1c_read.py
+│   ├── test_wave1_brick1d_surface_and_locks.py
+│   ├── test_wave2_brick2a_async.py
+│   ├── test_wave2_brick2b_lifecycle.py
+│   ├── test_wave2_brick2c_review.py
+│   ├── test_wave2_brick2d_surface_and_locks.py
+│   ├── test_wave2_brick2e_profiles_and_hardening.py
+│   ├── test_wave2_sprint2_hardening.py
+│   └── ... (truncated at 160 entries)
 +------------------------------------------------------------+
 ```
 

@@ -1,6 +1,6 @@
 {
-  "last_sealed": "2026-11-19",
-  "latest_audit_entry_sha256": "000958c71424e8c9bdb4280aa22ffe06914ad8659a7ad204c9591353a23fa88f",
+  "last_sealed": "2026-11-27",
+  "latest_audit_entry_sha256": "d4fee8b88a792860d972a29dbe5a4751b018c49b3342ae20d71dad5648777058",
   "locked": true,
   "project_invariants": {
     "A3DP_Gantry_Assembly": {
@@ -26,11 +26,17 @@
       ]
     },
     "Apprentice": {
-      "block_sha256": "30b1f07dd30b3266d5e9b6f85423f91c054e1b7ef96f22cb8b70ce5ab845cce7",
+      "block_sha256": "d520c8957220e22d7b25d47803514873018cff1195441ab61e95204e2099acf5",
       "row_hashes": [
-        "5041bf30291a63a0",
+        "0940bcef4fbfa1a4",
+        "11343c19aef9de7c",
+        "29d9dadfb169de00",
+        "3f1ff5629c3ae64e",
+        "436bddd5c5823742",
         "8da702fea80dee44",
-        "a7b8459a8401bbc2"
+        "a7b8459a8401bbc2",
+        "c425c8e3645d7535",
+        "c444c2e91aaf9993"
       ]
     },
     "Brand": {
@@ -138,6 +144,9 @@
     "Standards_and_Specs/Workspace_Gmail_MCP_Standard.md"
   ],
   "retired_tier5_hashes": {
+    "Apprentice": [
+      "9404cc1c364b5889905c"
+    ],
     "Homunculus": [
       "11e432955809a881b7de",
       "391fbebd8ff0618d2102",
@@ -182,6 +191,6 @@
     ]
   },
   "schema_version": "1.1",
-  "seal_root_sha256": "5a5521c92bba8fc2babf8c23c1a6ce3d5d0515a7f2b38d589ccb51b9d665ca36",
+  "seal_root_sha256": "7ee27be4eb0043fb9198a5a3bafd4cdc4d47d2e2ece65c12e9c7ddbe880c6e41",
   "ssh_signed": true
 }

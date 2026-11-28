@@ -4,8 +4,8 @@ entity: "Alchemical-3D"
 compartment: "public"
 telemetry_domain: "software"
 local_path: "../../Alchemical3D/Apprentice"
-inventory_sha256: "400c55667b58"
-last_synced: "2026-11-23"
+inventory_sha256: "8cec96e85fa6"
+last_synced: "2026-11-27"
 ---
 
 # Apprentice — Software, CLI & Schema Telemetry (`_Software.md`)
@@ -19,23 +19,60 @@ last_synced: "2026-11-23"
 <!-- AUTO-SOFTWARE-MODULES:START -->
 | Script / Module Path | Language / Runtime | CLI Flags / Public Symbols | Line Count | SHA-256 Prefix |
 | :--- | :--- | :--- | :--- | :--- |
-| `install.ps1` | `PowerShell` | Executable Script / Source | `41` | `e6e24a758e` |
-| `install.sh` | `POSIX Bash` | Executable Script / Source | `47` | `329ff63a6b` |
-| `apprentice/__init__.py` | `Python 3.10+` | Module | `6` | `90260c25fb` |
-| `apprentice/__main__.py` | `Python 3.10+` | Flags: `--api-url`, `--task`, `--mode`, `--file`, `--repo`, `--include-git-diff`, `--deep`, `--target-file`, `--prompt`, `--context-file`, `--staging-dir`, `--smoke-cmd`, `--no-git-diff`, `--focus` — Symbols: `build_parser()` (`#L14-L56`), `main()` (`#L83-L130`) | `134` | `78242c49df` |
-| `apprentice/backends.py` | `Python 3.10+` | Symbols: `ModelProfile()` (`#L58-L93`), `get_effective_slots()` (`#L96-L106`), `resolve_cache_dir()` (`#L109-L118`), `atomic_write_json()` (`#L136-L152`), `http_json()` (`#L173-L191`) | `1014` | `6207bbb770` |
-| `apprentice/core.py` | `Python 3.10+` | Symbols: `clear_read_cache()` (`#L205-L207`), `run_read()` (`#L922-L1002`), `run_draft()` (`#L1155-L1171`), `run_review()` (`#L1247-L1268`), `run_runtime()` (`#L1271-L1297`) | `1297` | `2ad5d75cb8` |
-| `apprentice/grounding.py` | `Python 3.10+` | Symbols: `redact_secrets()` (`#L50-L54`), `parse_structured_response()` (`#L64-L90`), `verify_grounded_items()` (`#L181-L278`), `extract_fenced_code()` (`#L281-L292`), `validate_staged_file()` (`#L409-L461`), `run_deterministic_review_checks()` (`#L474-L525`) | `525` | `9d0e89902b` |
-| `apprentice/hook.py` | `Python 3.10+` | Symbols: `scan_transcript_delta()` (`#L183-L273`), `evaluate_hook_event()` (`#L305-L470`), `run_hook_cli()` (`#L473-L482`) | `482` | `e2117ac192` |
-| `apprentice/mcp_stdio.py` | `Python 3.10+` | Symbols: `dispatch_tool_call()` (`#L155-L178`), `handle_jsonrpc_message()` (`#L181-L203`), `serve_stdio()` (`#L215-L250`) | `250` | `8b8874557f` |
-| `apprentice/planner.py` | `Python 3.10+` | Symbols: `ContextChunk()` (`#L24-L32`), `ExecutionPlan()` (`#L36-L48`), `estimate_tokens()` (`#L51-L56`), `build_code_outline()` (`#L118-L192`), `sieve_log_text()` (`#L195-L249`), `build_execution_plan()` (`#L546-L673`) | `673` | `007bc37a6b` |
-| `apprentice/safety.py` | `Python 3.10+` | Symbols: `strip_dot_slash()` (`#L49-L54`), `SafetyFirewallError()` (`#L57-L58`), `validate_loopback_url()` (`#L61-L74`), `is_path_within()` (`#L77-L83`), `load_forbidden_segments()` (`#L86-L112`), `inspect_path_security()` (`#L115-L149`), `parse_context_spec()` (`#L152-L162`), `resolve_context_items()` (`#L165-L209`), `resolve_staging_dir()` (`#L224-L274`), `env_int()` (`#L277-L284`), `env_float()` (`#L287-L296`), `safe_subprocess_cwd()` (`#L299-L308`) | `308` | `645c164cd1` |
-| `apprentice/sprint.py` | `Python 3.10+` | Symbols: `SprintJob()` (`#L30-L40`), `read_live_active_jobs()` (`#L51-L93`), `SprintManager()` (`#L96-L486`), `get_sprint_manager()` (`#L492-L493`), `parse_utc_iso()` (`#L500-L505`), `record_telemetry_event()` (`#L508-L523`), `summarize_goal_metrics()` (`#L537-L649`), `format_conversation_ledger()` (`#L665-L686`), `format_ledger_status_line()` (`#L689-L703`) | `703` | `2a2ef7bb33` |
-| `tests/test_backends_and_planner.py` | `Python 3.10+` | Symbols: `TestBackendsAndPlanner()` (`#L113-L1470`) | `1474` | `dbbbb6b626` |
-| `tests/test_grounding.py` | `Python 3.10+` | Symbols: `TestGroundingAndOracles()` (`#L16-L347`) | `351` | `d04c582175` |
-| `tests/test_mcp_and_hook.py` | `Python 3.10+` | Symbols: `TestMcpAndHook()` (`#L23-L660`) | `664` | `8ede5ca52e` |
-| `tests/test_safety.py` | `Python 3.10+` | Symbols: `TestSafetyFirewalls()` (`#L20-L146`) | `150` | `ccb7bb2895` |
-| `tests/test_sprint_and_core.py` | `Python 3.10+` | Symbols: `TestSprintAndCore()` (`#L128-L1789`) | `1793` | `cc7d92a7ab` |
+| `install.ps1` | `PowerShell` | Executable Script / Source | `70` | `66aaaf28dd` |
+| `install.sh` | `POSIX Bash` | Executable Script / Source | `97` | `70a513646f` |
+| `apprentice/__init__.py` | `Python 3.10+` | Module | `6` | `d0341bbe74` |
+| `apprentice/__main__.py` | `Python 3.10+` | Flags: `--session-id`, `--confirm`, `--api-url`, `action`, `--profile`, `--task`, `--mode`, `--file`, `--repo`, `--include-git-diff`, `--deep`, `--target-file`, `--prompt`, `--context-file`, `--staging-dir`, `--smoke-cmd`, `--no-git-diff`, `--focus` — Symbols: `build_parser()` (`#L15-L74`), `main()` (`#L101-L157`) | `161` | `889c49c008` |
+| `apprentice/backends.py` | `Python 3.10+` | Symbols: `ModelProfile()` (`#L70-L106`), `evaluate_vram_regime()` (`#L109-L119`), `get_effective_slots()` (`#L137-L141`), `tier_effective_slots()` (`#L144-L146`), `resolve_cache_dir()` (`#L149-L156`) | `1008` | `423d19876a` |
+| `apprentice/capabilities.py` | `Python 3.10+` | Symbols: `normalize_wave()` (`#L60-L62`), `wave_rank()` (`#L65-L66`), `get_active_wave()` (`#L69-L72`), `build_arch_c_system()` (`#L75-L77`), `build_review_1file_system()` (`#L80-L82`), `build_draft_system()` (`#L85-L87`), `build_tier_routing_hint()` (`#L333-L342`), `build_inline_contract()` (`#L345-L409`) | `409` | `2cc768ecaa` |
+| `apprentice/core.py` | `Python 3.10+` | Symbols: `clear_read_cache()` (`#L47-L49`), `run_read()` (`#L909-L988`), `run_draft()` (`#L991-L1043`), `run_review()` (`#L1202-L1399`), `run_runtime()` (`#L1402-L1514`) | `1514` | `296170a99f` |
+| `apprentice/draft_engine.py` | `Python 3.10+` | Symbols: `validate_draft_inputs()` (`#L129-L163`), `prepare_draft_request()` (`#L166-L204`), `execute_bounded_draft()` (`#L207-L367`) | `367` | `09cac0bbc1` |
+| `apprentice/extractors.py` | `Python 3.10+` | Symbols: `build_code_outline()` (`#L234-L302`), `scan_markers()` (`#L305-L331`), `extract_from_file()` (`#L699-L729`), `sieve_log_text()` (`#L732-L805`), `slice_files()` (`#L808-L854`) | `854` | `91efe52c0f` |
+| `apprentice/grounding.py` | `Python 3.10+` | Symbols: `redact_secrets()` (`#L43-L47`), `sanitize_untrusted_label()` (`#L50-L57`), `parse_structured_response()` (`#L97-L131`), `verify_grounded_items()` (`#L241-L358`), `merge_verified_spans()` (`#L376-L421`), `audit_task_term_recall()` (`#L574-L665`), `build_verbatim_hunks()` (`#L681-L908`), `extract_fenced_code()` (`#L911-L922`), `validate_staged_file()` (`#L1040-L1092`), `run_deterministic_review_checks()` (`#L1095-L1146`), `slim_wire_dict()` (`#L1183-L1341`), `compute_quota_metrics()` (`#L1344-L1353`) | `1353` | `0b8ecfee42` |
+| `apprentice/hook.py` | `Python 3.10+` | Symbols: `classify_host_model()` (`#L51-L66`), `scan_transcript_delta()` (`#L209-L296`), `evaluate_hook_event()` (`#L377-L563`), `run_hook_cli()` (`#L566-L574`) | `574` | `dbeb4b2c31` |
+| `apprentice/mcp_stdio.py` | `Python 3.10+` | Symbols: `get_tool_definitions()` (`#L32-L34`), `dispatch_tool_call()` (`#L48-L121`), `handle_jsonrpc_message()` (`#L124-L151`), `serve_stdio()` (`#L163-L202`) | `202` | `a8ac15a4db` |
+| `apprentice/planner.py` | `Python 3.10+` | Symbols: `ContextChunk()` (`#L39-L46`), `ExecutionPlan()` (`#L50-L61`), `estimate_tokens()` (`#L64-L69`), `compute_context_budgets()` (`#L72-L77`), `compute_effective_chunk_cap()` (`#L80-L104`), `build_execution_plan()` (`#L636-L767`) | `767` | `106f8651af` |
+| `apprentice/read_pipeline.py` | `Python 3.10+` | Symbols: `build_bounded_outline_anchors()` (`#L389-L424`) | `424` | `8ed4147c62` |
+| `apprentice/review_critic.py` | `Python 3.10+` | Symbols: `check_tier_diff_ceiling()` (`#L48-L51`), `build_review_1file_schema()` (`#L54-L57`), `filter_hunk_proximity()` (`#L60-L100`), `build_verbatim_diff_blocks()` (`#L210-L273`), `run_gpu_1file_critic()` (`#L276-L409`), `run_gpu_multifile_critic()` (`#L412-L532`) | `532` | `d0f718542a` |
+| `apprentice/safety.py` | `Python 3.10+` | Symbols: `strip_dot_slash()` (`#L60-L65`), `SafetyFirewallError()` (`#L68-L69`), `validate_loopback_url()` (`#L72-L85`), `is_path_within()` (`#L88-L94`), `safe_cwd()` (`#L97-L102`), `inspect_path_security()` (`#L154-L188`), `resolve_context_items()` (`#L243-L309`), `resolve_user_validators_path()` (`#L328-L333`), `resolve_staging_dir()` (`#L418-L468`) | `502` | `9a5f33b47b` |
+| `apprentice/sprint.py` | `Python 3.10+` | Symbols: `SprintJob()` (`#L16-L26`), `is_pid_alive()` (`#L37-L63`), `read_live_active_jobs()` (`#L66-L103`), `SprintManager()` (`#L106-L564`), `get_sprint_manager()` (`#L570-L571`), `resolve_gpu_gate()` (`#L591-L596`) | `851` | `f4e290423b` |
+| `apprentice/validators.py` | `Python 3.10+` | Symbols: `classify_path_diff_skip()` (`#L47-L56`), `classify_diff_risk()` (`#L59-L104`), `triage_diff_manifest()` (`#L107-L131`), `run_builtin_cpu_checks()` (`#L134-L196`), `compact_cpu_checks_diff()` (`#L199-L207`), `run_test_distiller()` (`#L278-L291`), `list_registered_validators()` (`#L294-L298`), `run_user_validators()` (`#L323-L361`) | `361` | `f779febbac` |
+| `apprentice/tiers/__init__.py` | `Python 3.10+` | Symbols: `normalize_tier()` (`#L27-L29`), `get_tier_strategy()` (`#L32-L34`), `get_tier_profile()` (`#L37-L39`) | `47` | `2e3f5e02ac` |
+| `apprentice/tiers/base.py` | `Python 3.10+` | Symbols: `TierProfileSpec()` (`#L9-L38`), `BaseTierStrategy()` (`#L91-L206`) | `206` | `b25b5be2fd` |
+| `apprentice/tiers/tier_0gpu.py` | `Python 3.10+` | Symbols: `Tier0GpuStrategy()` (`#L7-L27`) | `30` | `13cb7c2a9d` |
+| `apprentice/tiers/tier_l.py` | `Python 3.10+` | Symbols: `TierLStrategy()` (`#L7-L62`) | `65` | `a22b1d5203` |
+| `apprentice/tiers/tier_m.py` | `Python 3.10+` | Symbols: `TierMStrategy()` (`#L7-L62`) | `65` | `85be274c5a` |
+| `apprentice/tiers/tier_s.py` | `Python 3.10+` | Symbols: `TierSStrategy()` (`#L7-L43`) | `46` | `c112741d22` |
+| `benchmarks/benchmark_suite.py` | `Python 3.10+` | Flags: `--out`, `--expect-model`, `--tier`, `--min-slots`, `--trials`, `--baseline`, `--no-compare`, `--charts`, `--chart-dir`, `--fail-on-regression`, `--no-update-latest`, `--skip-seal`, `candidate`, `baseline`, `--out-dir`, `--cand-label`, `--base-label`, `--i-have-express-user-approval`, `--reason` — Symbols: `compute_manifest()` (`#L77-L86`), `manifest_digest()` (`#L89-L91`), `verify_seal()` (`#L94-L123`), `write_seal()` (`#L126-L139`), `BenchmarkSpy()` (`#L145-L246`), `main()` (`#L1574-L1645`) | `1649` | `f36a4ce7f1` |
+| `benchmarks/compare_runs.py` | `Python 3.10+` | Flags: `--candidate`, `--baseline`, `--out-dir`, `--charts`, `--cand-label`, `--base-label`, `--fail-on-regression` — Symbols: `esc()` (`#L63-L64`), `calc_rel()` (`#L67-L86`), `fmt_pct()` (`#L89-L95`), `geomean()` (`#L98-L102`), `collect_total_calls_and_truncs()` (`#L187-L259`), `render_chart1()` (`#L820-L994`), `render_chart2()` (`#L997-L1154`), `render_chart3()` (`#L1157-L1314`), `main()` (`#L1413-L1437`) | `1441` | `b7ca2c81b5` |
+| `benchmarks/fixtures/code/backends.py` | `Python 3.10+` | Symbols: `ModelProfile()` (`#L70-L106`), `evaluate_vram_regime()` (`#L109-L119`), `get_effective_slots()` (`#L137-L141`), `resolve_cache_dir()` (`#L144-L151`), `atomic_write_json()` (`#L169-L185`) | `997` | `daa57bad76` |
+| `benchmarks/fixtures/code/capabilities.py` | `Python 3.10+` | Symbols: `normalize_wave()` (`#L69-L71`), `wave_rank()` (`#L74-L75`), `get_active_wave()` (`#L78-L81`), `build_arch_c_system()` (`#L84-L86`), `build_review_1file_system()` (`#L89-L91`), `build_draft_system()` (`#L94-L96`), `build_tier_routing_hint()` (`#L347-L356`), `build_inline_contract()` (`#L359-L408`) | `408` | `ab5e3ba1da` |
+| `benchmarks/fixtures/code/grounding.py` | `Python 3.10+` | Symbols: `redact_secrets()` (`#L50-L54`), `sanitize_untrusted_label()` (`#L57-L64`), `parse_structured_response()` (`#L104-L138`), `verify_grounded_items()` (`#L230-L347`), `merge_verified_spans()` (`#L365-L410`), `audit_task_term_recall()` (`#L526-L612`), `build_verbatim_hunks()` (`#L628-L844`), `extract_fenced_code()` (`#L847-L858`), `validate_staged_file()` (`#L976-L1028`), `run_deterministic_review_checks()` (`#L1031-L1082`), `slim_wire_dict()` (`#L1100-L1250`) | `1250` | `91fec09d68` |
+| `benchmarks/fixtures/code/hook.py` | `Python 3.10+` | Symbols: `classify_host_model()` (`#L50-L65`), `scan_transcript_delta()` (`#L208-L295`), `evaluate_hook_event()` (`#L360-L490`), `run_hook_cli()` (`#L493-L501`) | `501` | `c0408ece08` |
+| `benchmarks/fixtures/code/review_critic.py` | `Python 3.10+` | Symbols: `check_tier_diff_ceiling()` (`#L50-L53`), `build_review_1file_schema()` (`#L56-L59`), `filter_hunk_proximity()` (`#L62-L94`), `build_verbatim_diff_blocks()` (`#L207-L270`), `run_gpu_1file_critic()` (`#L273-L400`), `run_gpu_multifile_critic()` (`#L403-L512`) | `512` | `5e334f83ee` |
+| `benchmarks/fixtures/code/safety.py` | `Python 3.10+` | Symbols: `strip_dot_slash()` (`#L60-L65`), `SafetyFirewallError()` (`#L68-L69`), `validate_loopback_url()` (`#L72-L85`), `is_path_within()` (`#L88-L94`), `safe_cwd()` (`#L97-L102`), `inspect_path_security()` (`#L154-L188`), `resolve_context_items()` (`#L229-L279`), `resolve_user_validators_path()` (`#L298-L303`), `resolve_staging_dir()` (`#L388-L438`) | `472` | `c839abbeee` |
+| `tests/test_backends_and_planner.py` | `Python 3.10+` | Symbols: `TestBackendsAndPlanner()` (`#L129-L1013`) | `1017` | `de034d89ac` |
+| `tests/test_grounding.py` | `Python 3.10+` | Symbols: `TestGroundingAndOracles()` (`#L16-L353`) | `357` | `cddff7088d` |
+| `tests/test_mcp_and_hook.py` | `Python 3.10+` | Symbols: `TestMcpAndHook()` (`#L32-L840`) | `844` | `2c497be2ff` |
+| `tests/test_safety.py` | `Python 3.10+` | Symbols: `TestSafetyFirewalls()` (`#L20-L328`) | `332` | `a94279ac3a` |
+| `tests/test_sprint_and_core.py` | `Python 3.10+` | Symbols: `TestSprintAndCore()` (`#L36-L296`) | `300` | `8027333310` |
+| `tests/test_tier_strategies.py` | `Python 3.10+` | Symbols: `TestTierStrategies()` (`#L30-L175`) | `179` | `398af99d3b` |
+| `tests/test_wave0_capabilities_and_locks.py` | `Python 3.10+` | Symbols: `TestWave0CapabilitiesAndLocks()` (`#L22-L227`) | `231` | `f69b27919a` |
+| `tests/test_wave0_extractors.py` | `Python 3.10+` | Symbols: `TestWave0Extractors()` (`#L21-L288`) | `292` | `e3067d1628` |
+| `tests/test_wave0_validators.py` | `Python 3.10+` | Symbols: `TestWave0Validators()` (`#L21-L208`) | `212` | `76594aa18e` |
+| `tests/test_wave1_brick1a_planner.py` | `Python 3.10+` | Symbols: `TestWave1Brick1APlanner()` (`#L32-L350`) | `354` | `90ce8e2405` |
+| `tests/test_wave1_brick1b_grounding.py` | `Python 3.10+` | Symbols: `TestWave1Brick1BGrounding()` (`#L18-L427`) | `431` | `b0f4ed0bb3` |
+| `tests/test_wave1_brick1c_read.py` | `Python 3.10+` | Symbols: `TestWave1Brick1CRead()` (`#L34-L406`) | `410` | `56a21e7581` |
+| `tests/test_wave1_brick1d_surface_and_locks.py` | `Python 3.10+` | Symbols: `TestWave1Brick1DSurfaceAndLocks()` (`#L34-L333`) | `337` | `66970f23d5` |
+| `tests/test_wave2_brick2a_async.py` | `Python 3.10+` | Symbols: `TestWave2Brick2AAsync()` (`#L37-L272`) | `276` | `9b2a515deb` |
+| `tests/test_wave2_brick2b_lifecycle.py` | `Python 3.10+` | Symbols: `TestWave2Brick2BLifecycle()` (`#L33-L255`) | `259` | `a637b3f93a` |
+| `tests/test_wave2_brick2c_review.py` | `Python 3.10+` | Symbols: `TestWave2Brick2CReview()` (`#L45-L294`) | `298` | `214ddf3eb2` |
+| `tests/test_wave2_brick2d_surface_and_locks.py` | `Python 3.10+` | Symbols: `TestWave2Brick2DSurfaceAndLocks()` (`#L36-L234`) | `238` | `8aae4075a1` |
+| `tests/test_wave2_brick2e_profiles_and_hardening.py` | `Python 3.10+` | Symbols: `TestWave2Brick2EProfilesAndHardening()` (`#L39-L204`) | `208` | `f06e16fb35` |
+| `tests/test_wave2_sprint2_hardening.py` | `Python 3.10+` | Symbols: `TestWave2Sprint2Hardening()` (`#L49-L287`) | `291` | `88003f032f` |
+| `tests/test_wave2_tier_cutoffs_and_matrix.py` | `Python 3.10+` | Symbols: `TestWave2TierCutoffsAndMatrix()` (`#L39-L382`) | `386` | `7a073160f6` |
+| `tests/test_wave3a_tier_m_multislot_and_review.py` | `Python 3.10+` | Symbols: `TestWave3ATierMMultiSlotAndReview()` (`#L52-L1756`) | `1760` | `ab00bf9349` |
+| `tests/test_wave3b_bounded_draft.py` | `Python 3.10+` | Symbols: `Wave3BBoundedDraftTests()` (`#L57-L358`) | `362` | `8864895e18` |
 <!-- AUTO-SOFTWARE-MODULES:END -->
 
 ---
@@ -45,7 +82,36 @@ last_synced: "2026-11-23"
 <!-- AUTO-SOFTWARE-SCHEMAS:START -->
 | Schema / Config File | Format | Top-Level Keys / Contract Version | SHA-256 Prefix |
 | :--- | :--- | :--- | :--- |
-| `plugin/plugin.json` | `JSON` | `name`, `version`, `author`, `homepage`, `repository` | `4c7c598a6f` |
+| `benchmarks/BASELINE_SEAL.json` | `JSON` | `schema_version`, `policy`, `sealed_utc`, `reason`, `manifest_sha256`, `file_count` | `8586d62c3a` |
+| `benchmarks/results/20261125_220231_gemma-4-26b-a4b-it-ud_IQ3_S_7654370.json` | `JSON` | `schema_version`, `official_baseline`, `seal_verified`, `seal_sha256`, `trials`, `timestamp_utc` | `c177f61b4a` |
+| `benchmarks/results/exp_f16_kv_49k_final_combined_f1d97f7_gemma4_ud_iq3_s.json` | `JSON` | `schema_version`, `official_baseline`, `seal_verified`, `seal_sha256`, `trials`, `timestamp_utc` | `f4e35046a6` |
+| `benchmarks/results/exp_f16_kv_49k_gap1_critic_gemma4_ud_iq3_s.json` | `JSON` | `schema_version`, `official_baseline`, `seal_verified`, `seal_sha256`, `trials`, `timestamp_utc` | `191a35e11c` |
+| `benchmarks/results/exp_f16_kv_49k_gap1_rebalanced_gemma4_ud_iq3_s.json` | `JSON` | `schema_version`, `official_baseline`, `seal_verified`, `seal_sha256`, `trials`, `timestamp_utc` | `043f486ed5` |
+| `benchmarks/results/exp_f16_kv_49k_gemma4_ud_iq3_s.json` | `JSON` | `schema_version`, `official_baseline`, `seal_verified`, `seal_sha256`, `trials`, `timestamp_utc` | `7cee5987ff` |
+| `benchmarks/results/exp_f16_kv_49k_rootfixes_gemma4_ud_iq3_s.json` | `JSON` | `schema_version`, `official_baseline`, `seal_verified`, `seal_sha256`, `trials`, `timestamp_utc` | `684aef74ba` |
+| `benchmarks/results/exp_f16_kv_49k_rootfixes_run2_gemma4_ud_iq3_s.json` | `JSON` | `schema_version`, `official_baseline`, `seal_verified`, `seal_sha256`, `trials`, `timestamp_utc` | `f42d1d9b15` |
+| `benchmarks/results/exp_f16_kv_49k_waves_abc_final_gemma4_ud_iq3_s.json` | `JSON` | `schema_version`, `official_baseline`, `seal_verified`, `seal_sha256`, `trials`, `timestamp_utc` | `c84d6a951b` |
+| `benchmarks/results/exp_f16_kv_49k_waves_abc_gemma4_ud_iq3_s.json` | `JSON` | `schema_version`, `official_baseline`, `seal_verified`, `seal_sha256`, `trials`, `timestamp_utc` | `c06381effc` |
+| `benchmarks/results/golden_v5_wave3b_gemma4_ud_iq3_s.json` | `JSON` | `schema_version`, `official_baseline`, `seal_verified`, `seal_sha256`, `trials`, `timestamp_utc` | `c177f61b4a` |
+| `benchmarks/results/latest.json` | `JSON` | `schema_version`, `official_baseline`, `seal_verified`, `seal_sha256`, `trials`, `timestamp_utc` | `39c68cce76` |
+| `benchmarks/results/post_d2d_rootfixes_gemma4_ud_iq3_s.json` | `JSON` | `schema_version`, `official_baseline`, `seal_verified`, `seal_sha256`, `trials`, `timestamp_utc` | `87509ab967` |
+| `benchmarks/results/post_d2d_round2_final_gemma4_ud_iq3_s.json` | `JSON` | `schema_version`, `official_baseline`, `seal_verified`, `seal_sha256`, `trials`, `timestamp_utc` | `4a72b67c6a` |
+| `benchmarks/results/post_d2d_round2_gemma4_ud_iq3_s.json` | `JSON` | `schema_version`, `official_baseline`, `seal_verified`, `seal_sha256`, `trials`, `timestamp_utc` | `caf7a3cd33` |
+| `benchmarks/results/post_diag_p1p2p4_gemma4_ud_iq3_s.json` | `JSON` | `schema_version`, `official_baseline`, `seal_verified`, `seal_sha256`, `trials`, `timestamp_utc` | `98993cbd79` |
+| `benchmarks/results/previous.json` | `JSON` | `schema_version`, `official_baseline`, `seal_verified`, `seal_sha256`, `trials`, `timestamp_utc` | `f4e35046a6` |
+| `benchmarks/results/compare_exp_f16_kv_49k_final_combined_f1d97f7_gemma4_ud_iq3_s_vs_golden_v5_wave3b_gemma4_ud_iq3_s/comparison_summary.json` | `JSON` | `meta`, `section0_silicon`, `aggregates`, `section1_reads`, `section1_rollups`, `section2_reviews` | `a46fb6ab6c` |
+| `benchmarks/results/compare_exp_f16_kv_49k_gap1_rebalanced_gemma4_ud_iq3_s_vs_golden_v5_wave3b_gemma4_ud_iq3_s/comparison_summary.json` | `JSON` | `meta`, `section0_silicon`, `aggregates`, `section1_reads`, `section1_rollups`, `section2_reviews` | `79ed563b7a` |
+| `benchmarks/results/compare_post_d2d_rootfixes_gemma4_ud_iq3_s_vs_exp_f16_kv_49k_final_combined_f1d97f7_gemma4_ud_iq3_s/comparison_summary.json` | `JSON` | `meta`, `section0_silicon`, `aggregates`, `section1_reads`, `section1_rollups`, `section2_reviews` | `f8b15c045a` |
+| `benchmarks/results/h2h_452a086_run2_vs_run1/comparison_summary.json` | `JSON` | `meta`, `section0_silicon`, `aggregates`, `section1_reads`, `section1_rollups`, `section2_reviews` | `c9ae1b1642` |
+| `benchmarks/results/h2h_f16_rootfixes_vs_golden_q8_0/comparison_summary.json` | `JSON` | `meta`, `section0_silicon`, `aggregates`, `section1_reads`, `section1_rollups`, `section2_reviews` | `485c2c2b2a` |
+| `benchmarks/results/h2h_f16_vs_q8_0_49k/comparison_summary.json` | `JSON` | `meta`, `section0_silicon`, `aggregates`, `section1_reads`, `section1_rollups`, `section2_reviews` | `7df1ccc049` |
+| `benchmarks/results/h2h_gap1_critic_vs_99f6ab4/comparison_summary.json` | `JSON` | `meta`, `section0_silicon`, `aggregates`, `section1_reads`, `section1_rollups`, `section2_reviews` | `eda2dcf872` |
+| `benchmarks/results/h2h_gap1_critic_vs_golden_q8_0/comparison_summary.json` | `JSON` | `meta`, `section0_silicon`, `aggregates`, `section1_reads`, `section1_rollups`, `section2_reviews` | `ce11c8c280` |
+| `benchmarks/results/h2h_rootfixes_vs_f16_49k/comparison_summary.json` | `JSON` | `meta`, `section0_silicon`, `aggregates`, `section1_reads`, `section1_rollups`, `section2_reviews` | `864d1669c4` |
+| `benchmarks/results/h2h_waves_abc_final_vs_452a086/comparison_summary.json` | `JSON` | `meta`, `section0_silicon`, `aggregates`, `section1_reads`, `section1_rollups`, `section2_reviews` | `f2c803567f` |
+| `benchmarks/results/h2h_waves_abc_final_vs_golden_q8_0/comparison_summary.json` | `JSON` | `meta`, `section0_silicon`, `aggregates`, `section1_reads`, `section1_rollups`, `section2_reviews` | `dd0d107e6a` |
+| `benchmarks/results/h2h_waves_abc_vs_452a086/comparison_summary.json` | `JSON` | `meta`, `section0_silicon`, `aggregates`, `section1_reads`, `section1_rollups`, `section2_reviews` | `7bf4aab259` |
+| `plugin/plugin.json` | `JSON` | `name`, `version`, `author`, `homepage`, `repository` | `3266594bd8` |
 <!-- AUTO-SOFTWARE-SCHEMAS:END -->
 
 ---
@@ -55,11 +121,30 @@ last_synced: "2026-11-23"
 <!-- AUTO-SOFTWARE-TESTS:START -->
 | Test File | Test Classes | AST test_* Count | SHA-256 Prefix |
 | :--- | :--- | :---: | :---: |
-| `tests/test_backends_and_planner.py` | `_MockBackendServer`, `TestBackendsAndPlanner` | `20` | `dbbbb6b626` |
-| `tests/test_grounding.py` | `TestGroundingAndOracles` | `7` | `d04c582175` |
-| `tests/test_mcp_and_hook.py` | `TestMcpAndHook` | `10` | `8ede5ca52e` |
-| `tests/test_safety.py` | `TestSafetyFirewalls` | `7` | `ccb7bb2895` |
-| `tests/test_sprint_and_core.py` | `_EndToEndMockLLM`, `TestSprintAndCore` | `22` | `cc7d92a7ab` |
+| `tests/test_backends_and_planner.py` | `_MockBackendServer`, `TestBackendsAndPlanner` | `17` | `de034d89ac` |
+| `tests/test_grounding.py` | `TestGroundingAndOracles` | `7` | `cddff7088d` |
+| `tests/test_mcp_and_hook.py` | `TestMcpAndHook` | `16` | `2c497be2ff` |
+| `tests/test_safety.py` | `TestSafetyFirewalls` | `10` | `a94279ac3a` |
+| `tests/test_sprint_and_core.py` | `TestSprintAndCore` | `6` | `8027333310` |
+| `tests/test_tier_strategies.py` | `TestTierStrategies` | `7` | `398af99d3b` |
+| `tests/test_wave0_capabilities_and_locks.py` | `TestWave0CapabilitiesAndLocks` | `4` | `f69b27919a` |
+| `tests/test_wave0_extractors.py` | `TestWave0Extractors` | `7` | `e3067d1628` |
+| `tests/test_wave0_validators.py` | `TestWave0Validators` | `4` | `76594aa18e` |
+| `tests/test_wave1_brick1a_planner.py` | `TestWave1Brick1APlanner` | `8` | `90ce8e2405` |
+| `tests/test_wave1_brick1b_grounding.py` | `TestWave1Brick1BGrounding` | `10` | `b0f4ed0bb3` |
+| `tests/test_wave1_brick1c_read.py` | `TestWave1Brick1CRead` | `6` | `56a21e7581` |
+| `tests/test_wave1_brick1d_surface_and_locks.py` | `TestWave1Brick1DSurfaceAndLocks` | `5` | `66970f23d5` |
+| `tests/test_wave2_brick2a_async.py` | `TestWave2Brick2AAsync` | `4` | `9b2a515deb` |
+| `tests/test_wave2_brick2b_lifecycle.py` | `TestWave2Brick2BLifecycle` | `4` | `a637b3f93a` |
+| `tests/test_wave2_brick2c_review.py` | `TestWave2Brick2CReview` | `6` | `214ddf3eb2` |
+| `tests/test_wave2_brick2d_surface_and_locks.py` | `TestWave2Brick2DSurfaceAndLocks` | `3` | `8aae4075a1` |
+| `tests/test_wave2_brick2e_profiles_and_hardening.py` | `TestWave2Brick2EProfilesAndHardening` | `3` | `f06e16fb35` |
+| `tests/test_wave2_sprint2_hardening.py` | `TestWave2Sprint2Hardening` | `6` | `88003f032f` |
+| `tests/test_wave2_tier_cutoffs_and_matrix.py` | `TestWave2TierCutoffsAndMatrix` | `5` | `7a073160f6` |
+| `tests/test_wave3a_tier_m_multislot_and_review.py` | `TestWave3ATierMMultiSlotAndReview` | `18` | `ab00bf9349` |
+| `tests/test_wave3b_bounded_draft.py` | `Wave3BBoundedDraftTests` | `7` | `8864895e18` |
+
+**Latest Verified Test Receipt (`2026-11-27`):** 163/163 unittest OK (17.4s) | Bubblewrap CoW Sandbox `SBX-20261127_194239-c61dfd69` PASS (`4/4` controls, `24/24` W0-R2, `52/52` `+faults`, `0` host mutations)
 <!-- AUTO-SOFTWARE-TESTS:END -->
 
 
@@ -68,4 +153,8 @@ last_synced: "2026-11-23"
 ## 4. Verified Runtime Benchmarks & Target GPU VRAM Tiers
 
 - **Target Full-VRAM GPU Tiers (User Specification)**: `8 GB`, `12 GB`, `16 GB`, `24 GB`, `32 GB` VRAM (zero CPU layer offloading as primary deployment center; voluntary partial-CPU MoE offloading supported via self-calibrating EMA).
-- **Verified `16 GB` VRAM Preset (`2026-11-22`, 24-Vector Post-Fix Suite)**: `gemma-4-26b-a4b-it` (`UD-IQ4_NL`, `49,152` ctx, Flash Attention `on`, `q8_0` K/V cache, `--parallel 2`, `numCpuExpertLayersRatio: 0`) — `24/24 ok`, `100` verified / `110` total items (`90.9%` micro-anchored), `190,289` effective tokens saved out of `225,791` native baseline (`84.3%` eff quota saved, `207,707` raw net saved = `92.0%`), `232.70s` across 23 standard ops (`295.74s` total incl. `63.04s` `deep=True` `EF-4`), `14.850 GiB` peak VRAM, `0` KV errors (`SBX-20261122_122006-6484b573` + `SBX-20261122_123942-a94bd1c8` + `SBX-20261122_125935-d35cb027` + `SBX-20261122_134955-03f87063` + `SBX-20261122_140443-8849ba44`).
+- **Immutable Baseline Benchmark Suite (`benchmarks/`, `v5.0.0` Wave `3B`, `26` Live Vectors x `N=3` Cold Trials)**:
+  - **Active Daily Default (`2026-11-27`) — `gemma-4-26B-A4B-it-UD-IQ3_S.gguf` (`f16` KV)**: `gemma-4-26b-a4b-it-ud` (`11.29 GB` / `10.51 GiB` weights, `49,152` ctx, `2` parallel slots, `--gpu max`, Flash Attention `on`, **`f16` K/V cache**, `enableThinking: false`): **`12.93 GiB` fresh / `13.22–13.67 GiB` warm** on `15.92 GiB` VRAM (`+591 MiB` vs `q8_0` KV because Gemma 4 26B has `25/30` SWA layers; beats `q8_0` KV by `+5.8%` at `16K`, `+14.6%` at `33K`, `+19.7%` at `47K`, and `+16.0%` on 2-slot concurrent decode on ROCm `gfx1201`). Post-Wave-3B root-fixes 26-vector receipt (`exp_f16_kv_49k_waves_abc_final_gemma4_ud_iq3_s.json` / verified at `9d9b1e7`): **`362.69 s`** suite, `pp = 2,951 tok/s`, `tg = 84.56 tok/s`, **`100.0%` VRF**, **`100.0%` review bug recall (`0` clean FP)**, **`100.0%` first-pass drafts**, `0` truncations, **`2.76x`** 2-slot speedup, **`+4.4%`** 4-category composite (**`[GATE: PASS]`**). Paired Live Cloud E2E v3 (`mode2_live_e2e_paired_results_v3_polished.json`): **Hydrogen `H1–H4`** `-22.1%` WTok5x (`4/4` PASS, `0` GPU calls; matched `H1–H3` **`-30.6%` WTok5x & `8.9s` faster** than Stock); **Neon `N1–N5`** verified Mode-2 GPU opt-in (`N1 -31.4%`, `N4 -2.7%` w/ `[call:run_gpu_1file_critic]`, `N5` Turn-1 pause -> Turn-2 Tier-M GPU activation).
+  - **Immutable `q8_0` Golden Baseline (`2026-11-25`) — `gemma-4-26B-A4B-it-UD-IQ3_S.gguf` (`q8_0` KV fallback)**: `12.35 GiB` used / `3.57 GiB` free, `pp = 3,219.1 tok/s`, `tg = 84.3 tok/s`, `373.66 s` suite, `100.0%` VRF, `96.4%` reads (`91.7%` conceptual), `100.0%` bug recall (`0` FP), `9/9` (`100.0%`) first-pass drafts, `1.93x` 2-slot speedup (`golden_v5_wave3b_gemma4_ud_iq3_s.json`, **`PASS`** `+6.4%` Ops Composite vs `UD-IQ4_NL`, `+154.3%` vs `gpt-oss-20b`). Keep `q8_0` KV as fallback when tight VRAM requires reclaiming `~0.6 GiB`.
+  - **Prior 4-Bit Reference (`2026-11-25`) — `gemma-4-26B-A4B-it-UD-IQ4_NL.gguf`** (`13.61 GB`, `49,152` ctx / `2` slots / `q8_0` KV): `14.73 GiB` used / `1.19 GiB` free, `pp = 3,902 tok/s`, `tg = 75.9 tok/s`, `412.0 s` suite, `100.0%` VRF, `100.0%` bug recall (`0` FP), `100.0%` draft pass (`66.7%` first-pass), `0` truncations.
+  - **Rejected Harmony Contender (`2026-11-25`) — `gpt-oss-20b` (`MXFP4`, `12.11 GB`)**: `12.56 GiB` used / `3.36 GiB` free, `pp = 5,425 tok/s`, `tg = 120.5 tok/s`, but Harmony forced thinking (`reasoning_off=''`) burned `88.5%` completion tokens on reasoning and caused `35` `length` truncations (`1,018.7 s` suite, `28.4%` bug recall, `30.6%` conceptual recall, `85.0%` VRF, `-41.5%` Operational Composite vs `UD-IQ4_NL`).
