@@ -3,7 +3,7 @@ title: "Alchemical-3D — Domain Task Umbrella"
 entity: "Alchemical-3D"
 compartment: "public"
 note_type: "task_umbrella"
-last_synced: "2026-11-27"
+last_synced: "2026-11-29"
 ---
 
 # 🧪 Alchemical-3D — Active Engineering Task Umbrella (`Tasks/Alchemical-3D_Tasks.md`)
@@ -22,7 +22,7 @@ last_synced: "2026-11-27"
 | [`A3DP_Gantry_Assembly`](../Projects/A3DP_Gantry_Assembly/A3DP_Gantry_Assembly.md) (`#L90`) | `2f33452` (`clean`, `2026-11-10`) | `0` | `0` | Next: Review open tasks in `Alchemical-3D_Tasks.md`. |
 | [`Alchemical_Web_Docs`](../Projects/Alchemical_Web_Docs/Alchemical_Web_Docs.md) (`#L98`) | `55b4795` (`clean`, `2026-11-10`) | `0` | `1` | Next: Review open tasks in `Alchemical-3D_Tasks.md`. |
 | [`Alembic_Toolhead`](../Projects/Alembic_Toolhead/Alembic_Toolhead.md) (`#L80`) | `c7eaca6` (`clean`, `2026-11-16`) | `0` | `0` | Next: Alembic_Toolhead clean and synced on origin/main; no open tasks |
-| [`Apprentice`](../Projects/Apprentice/Apprentice.md) (`#L113`) | `9d9b1e7` (`clean`, `2026-11-27`) | `3` | `0` | Blocker: None (optional cross-repo local /dev/tty Homunculus Ring-0 legacy Apprentice ledger decoupling tracked in... |
+| [`Apprentice`](../Projects/Apprentice/Apprentice.md) (`#L113`) | `8566fb3` (`clean`, `2026-11-29`) | `3` | `0` | Next: Monitor daily Arc Pro B60 Wave 3B telemetry and begin Wave 4 Tier L planning or Tier S sprint when prioritized |
 | [`Brand`](../Projects/Brand/Brand.md) (`#L107`) | `49354b3` (`clean`, `2026-11-10`) | `0` | `0` | Next: Review open tasks in `Alchemical-3D_Tasks.md`. |
 | [`Extras`](../Projects/Extras/Extras.md) (`#L110`) | `cfef0fd` (`clean`, `2026-11-16`) | `0` | `1` | Next: Optional: confirm functional/visual distinction between Alch_Cube_20mm_V4.stl and Alchemical_20mm_Cube.stl if desired |
 | [`Homunculus`](../Projects/Homunculus/Homunculus.md) (`#L46`) | `1c5e341` (`clean`, `2026-11-20`) | `2` | `0` | Next: Round 3: expanded multi-model Tier S/M/L sweeps for Apprentice. |

@@ -5,14 +5,14 @@ compartment: "public"
 project_type: "software"
 status: "active"
 local_path: "../../Alchemical3D/Apprentice"
-repo_head_sha: "9d9b1e72ab82"
-tree_hash: "f6c4b269381c"
-checkpoint_head_sha: "9d9b1e72ab82"
-checkpoint_tree_hash: "f6c4b269381c"
+repo_head_sha: "8566fb3e169d"
+tree_hash: "9c638604c5d0"
+checkpoint_head_sha: "8566fb3e169d"
+checkpoint_tree_hash: "9c638604c5d0"
 checkpoint_worktree: "clean"
 task_umbrella: "../../Tasks/Alchemical-3D_Tasks.md"
 last_synced: "2026-11-29"
-checkpoint_lessons_digest: "e8d4187cac5d2a2d"
+checkpoint_lessons_digest: "ba3afc2f46e2565d"
 ---
 
 # Apprentice — Project Hub Dossier
@@ -56,15 +56,13 @@ checkpoint_lessons_digest: "e8d4187cac5d2a2d"
 
 <!-- SESSION-HANDOFF:START -->
 - **Last Session Timestamp**: `2026-11-29`
-- **Checkpoint Provenance**: `HEAD SHA: 9d9b1e72ab82` | `Tree Hash: f6c4b269381c` | `Worktree: clean` | `Last Verification: B60 Champion arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl.json (637.12s, 91.5% Golden Ops, 100% review/draft, LL-29 synced) | Prior H5-Slim Soak 31.26m + CoW 179/179 PASS (VRF-3afe67e158e1, LL-28 & PB-02)`
+- **Checkpoint Provenance**: `HEAD SHA: 8566fb3e169d` | `Tree Hash: 9c638604c5d0` | `Worktree: clean` | `Last Verification: 8566fb3 | 182/182 unittest OK | prod_loc 10397/10500L | 33.29m B60 soak 99.3% VRF +2.92M tok 0 latches/leaks | R05 55.87s / R07 72.30s OK | 26-vec B60 gate +0.8% ops 3.04x 2-slot 100% 1st-pass drafts 628.0s | BASELINE SEAL OK | BOUNDARY_CLEAN | 0 portability violations`
 - **Where We Stopped (Verified State & Context)**:
-  Clean unmodified baseline main @ 9d9b1e7 (v5.0.0, 10,344 L). Workstation rebuild GPU & LM Studio Bionic (1.2.3-7, Vulkan 2.83.0) bring-up on 24 GiB Intel Arc Pro B60 (--device Vulkan1, ReBAR active) complete; sealed 26-vector B60 benchmark matrix finished and daily default updated to text-only gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf (key gemma-4-26b-a4b-it-ud@q4_k_xl, preset Gemma4-26B-UD-Q4_K_XL-B60-Apprentice-Default, 49,152 ctx, 2 slots, f16 KV, enableThinking=false, 637.12s, 91.5% Golden Ops Index, 100% review/draft, 88.9% 1st-pass, 2.81x 2-slot; UD-IQ3_S kept as 16 GiB RX 9070 XT fallback). Prior H5-Slim endurance soak (31.26m, 19r/482ev/0 anom) + CoW red-team (179/179 PASS, 10,328 L / -16 L) blueprint remains ready in Projects/Apprentice/Apprentice_H5_Slim_Cold_Start_Handoff_Package.md for immediate return to Apprentice development.
-- **Active Project State Ledger & Blockers**: None (Apprentice repo 100% clean at 9d9b1e7; B60 champion gemma-4-26b-a4b-it-ud@q4_k_xl live on 127.0.0.1:1234; minor future backlog logged in LL-29: inkling missing from THINKING_HINT_RE in apprentice/backends.py & sealed suite VRAM= reads amdgpu sysfs)
+  Graduated Apprentice v5.0.0 H5-Slim + 4-issue Arc Pro B60 root-cause hardening (8566fb3) with live Antigravity plugin cutover
+- **Active Project State Ledger & Blockers**: None
 - **Next Session Kickstart & Discussion Points**:
-  1. Read Projects/Apprentice/Apprentice_H5_Slim_Cold_Start_Handoff_Package.md and confirm alignment on Six-Stage Atomic Deployment (git tag pre-h5-slim-9d9b1e7, 1 reversible commit per stage)
-  2. Review Stage 1 (apprentice/sprint.py) diff alone or Stages 1-3 together before making any live edits
-  3. Optional post-H5-Slim backlog: add inkling to THINKING_HINT_RE in apprentice/backends.py
-- **Open Discussion / Alignment Questions**: Confirm whether to inspect Stage 1 (sprint.py) alone or Stages 1-3 together first, and whether to include the optional +0 L hook.py#L454/#L548 newly_done[:4] burst guard during Stage 6.
+  1. Monitor daily Arc Pro B60 Wave 3B telemetry and begin Wave 4 Tier L planning or Tier S sprint when prioritized
+- **Open Discussion / Alignment Questions**: Rollback tag pre-h5-slim-9d9b1e7 retained at 9d9b1e7; locked files unchanged; 36 permanent hardening vectors added across Issues #1-#4
 <!-- SESSION-HANDOFF:END -->
 
 ---
@@ -73,7 +71,7 @@ checkpoint_lessons_digest: "e8d4187cac5d2a2d"
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: Apprentice | HEAD SHA: 9d9b1e72ab82 | Tree Hash: f6c4b269381c
+Repository: Apprentice | HEAD SHA: 8566fb3e169d | Tree Hash: 9c638604c5d0
   apprentice/
   apprentice/tiers/
   apprentice/tiers/__init__.py
@@ -112,6 +110,24 @@ Repository: Apprentice | HEAD SHA: 9d9b1e72ab82 | Tree Hash: f6c4b269381c
   benchmarks/fixtures/docs/hardware_bom.md
   benchmarks/fixtures/docs/print_settings.md
   benchmarks/results/
+  benchmarks/results/compare_arc_b60_vulkan_f16_kv_49k_h5_slim_29b416c_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/
+  benchmarks/results/compare_arc_b60_vulkan_f16_kv_49k_h5_slim_29b416c_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/chart1_speed_wallclock_reasoning.png
+  benchmarks/results/compare_arc_b60_vulkan_f16_kv_49k_h5_slim_29b416c_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/chart1_speed_wallclock_reasoning.svg
+  benchmarks/results/compare_arc_b60_vulkan_f16_kv_49k_h5_slim_29b416c_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/chart2_efficiency_accuracy_comparison.png
+  benchmarks/results/compare_arc_b60_vulkan_f16_kv_49k_h5_slim_29b416c_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/chart2_efficiency_accuracy_comparison.svg
+  benchmarks/results/compare_arc_b60_vulkan_f16_kv_49k_h5_slim_29b416c_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/chart3_flat_relative_performance_scorecard.png
+  benchmarks/results/compare_arc_b60_vulkan_f16_kv_49k_h5_slim_29b416c_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/chart3_flat_relative_performance_scorecard.svg
+  benchmarks/results/compare_arc_b60_vulkan_f16_kv_49k_h5_slim_29b416c_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/comparison_summary.json
+  benchmarks/results/compare_arc_b60_vulkan_f16_kv_49k_h5_slim_29b416c_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/metrics_ledger.txt
+  benchmarks/results/compare_arc_b60_vulkan_f16_kv_49k_h5_slim_8566fb3_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/
+  benchmarks/results/compare_arc_b60_vulkan_f16_kv_49k_h5_slim_8566fb3_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/chart1_speed_wallclock_reasoning.png
+  benchmarks/results/compare_arc_b60_vulkan_f16_kv_49k_h5_slim_8566fb3_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/chart1_speed_wallclock_reasoning.svg
+  benchmarks/results/compare_arc_b60_vulkan_f16_kv_49k_h5_slim_8566fb3_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/chart2_efficiency_accuracy_comparison.png
+  benchmarks/results/compare_arc_b60_vulkan_f16_kv_49k_h5_slim_8566fb3_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/chart2_efficiency_accuracy_comparison.svg
+  benchmarks/results/compare_arc_b60_vulkan_f16_kv_49k_h5_slim_8566fb3_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/chart3_flat_relative_performance_scorecard.png
+  benchmarks/results/compare_arc_b60_vulkan_f16_kv_49k_h5_slim_8566fb3_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/chart3_flat_relative_performance_scorecard.svg
+  benchmarks/results/compare_arc_b60_vulkan_f16_kv_49k_h5_slim_8566fb3_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/comparison_summary.json
+  benchmarks/results/compare_arc_b60_vulkan_f16_kv_49k_h5_slim_8566fb3_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/metrics_ledger.txt
   benchmarks/results/compare_exp_f16_kv_49k_final_combined_f1d97f7_gemma4_ud_iq3_s_vs_golden_v5_wave3b_gemma4_ud_iq3_s/
   benchmarks/results/compare_exp_f16_kv_49k_final_combined_f1d97f7_gemma4_ud_iq3_s_vs_golden_v5_wave3b_gemma4_ud_iq3_s/comparison_summary.json
   benchmarks/results/compare_exp_f16_kv_49k_final_combined_f1d97f7_gemma4_ud_iq3_s_vs_golden_v5_wave3b_gemma4_ud_iq3_s/metrics_ledger.txt
@@ -216,24 +232,6 @@ Repository: Apprentice | HEAD SHA: 9d9b1e72ab82 | Tree Hash: f6c4b269381c
   benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_golden/chart1_speed_wallclock_reasoning.svg
   benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_golden/chart2_efficiency_accuracy_comparison.png
   benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_golden/chart2_efficiency_accuracy_comparison.svg
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_golden/chart3_flat_relative_performance_scorecard.png
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_golden/chart3_flat_relative_performance_scorecard.svg
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_golden/comparison_summary.json
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_golden/metrics_ledger.txt
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_latest/
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_latest/chart1_speed_wallclock_reasoning.png
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_latest/chart1_speed_wallclock_reasoning.svg
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_latest/chart2_efficiency_accuracy_comparison.png
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_latest/chart2_efficiency_accuracy_comparison.svg
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_latest/chart3_flat_relative_performance_scorecard.png
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_latest/chart3_flat_relative_performance_scorecard.svg
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_latest/comparison_summary.json
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_latest/metrics_ledger.txt
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq4nl_b60/
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq4nl_b60/chart1_speed_wallclock_reasoning.png
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq4nl_b60/chart1_speed_wallclock_reasoning.svg
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq4nl_b60/chart2_efficiency_accuracy_comparison.png
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq4nl_b60/chart2_efficiency_accuracy_comparison.svg
   ... (truncated at 160 entries)
 ```
 <!-- AUTO-TREE:END -->

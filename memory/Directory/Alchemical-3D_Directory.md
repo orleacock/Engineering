@@ -4,7 +4,7 @@ entity: "Alchemical-3D"
 compartment: "cleanroom"
 type: "entity-directory"
 tree_hash: "1135430baefb"
-last_synced: "2026-11-28"
+last_synced: "2026-11-29"
 ---
 
 # 🗂️ `Alchemical-3D` — Directory Lookup Map (`entity: Alchemical-3D`)
@@ -348,7 +348,7 @@ last_synced: "2026-11-28"
 +------------------------------------------------------------+
 ```
 
-### [`Apprentice`](../Projects/Apprentice/Apprentice.md) (`software` | `HEAD: 9d9b1e72ab82` | `Tree: 97c16c5d137b`)
+### [`Apprentice`](../Projects/Apprentice/Apprentice.md) (`software` | `HEAD: 8566fb3e169d` | `Tree: 9c638604c5d0`)
 - **Repository Location**: `../../Alchemical3D/Apprentice`
 
 ```text
@@ -395,6 +395,24 @@ last_synced: "2026-11-28"
 │   │       ├── hardware_bom.md
 │   │       └── print_settings.md
 │   ├── results/
+│   │   ├── compare_arc_b60_vulkan_f16_kv_49k_h5_slim_29b416c_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/
+│   │   │   ├── chart1_speed_wallclock_reasoning.png
+│   │   │   ├── chart1_speed_wallclock_reasoning.svg
+│   │   │   ├── chart2_efficiency_accuracy_comparison.png
+│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
+│   │   │   ├── chart3_flat_relative_performance_scorecard.png
+│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
+│   │   │   ├── comparison_summary.json
+│   │   │   └── metrics_ledger.txt
+│   │   ├── compare_arc_b60_vulkan_f16_kv_49k_h5_slim_8566fb3_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/
+│   │   │   ├── chart1_speed_wallclock_reasoning.png
+│   │   │   ├── chart1_speed_wallclock_reasoning.svg
+│   │   │   ├── chart2_efficiency_accuracy_comparison.png
+│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
+│   │   │   ├── chart3_flat_relative_performance_scorecard.png
+│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
+│   │   │   ├── comparison_summary.json
+│   │   │   └── metrics_ledger.txt
 │   │   ├── compare_exp_f16_kv_49k_final_combined_f1d97f7_gemma4_ud_iq3_s_vs_golden_v5_wave3b_gemma4_ud_iq3_s/
 │   │   │   ├── comparison_summary.json
 │   │   │   └── metrics_ledger.txt
@@ -413,7 +431,7 @@ last_synced: "2026-11-28"
 │   │   │   ├── chart3_flat_relative_performance_scorecard.svg
 │   │   │   ├── comparison_summary.json
 │   │   │   └── metrics_ledger.txt
-│   │   ├── h2h_f16_rootfixes_vs_golden_q8_0/
+│   │   ├── h2h_arc_b60_gemma4_iq4nl_vs_golden_9070xt/
 │   │   │   ├── chart1_speed_wallclock_reasoning.png
 │   │   │   ├── chart1_speed_wallclock_reasoning.svg
 │   │   │   ├── chart2_efficiency_accuracy_comparison.png
@@ -422,7 +440,7 @@ last_synced: "2026-11-28"
 │   │   │   ├── chart3_flat_relative_performance_scorecard.svg
 │   │   │   ├── comparison_summary.json
 │   │   │   └── metrics_ledger.txt
-│   │   ├── h2h_f16_vs_q8_0_49k/
+│   │   ├── h2h_arc_b60_gemma4_iq4nl_vs_latest_9070xt/
 │   │   │   ├── chart1_speed_wallclock_reasoning.png
 │   │   │   ├── chart1_speed_wallclock_reasoning.svg
 │   │   │   ├── chart2_efficiency_accuracy_comparison.png
@@ -431,13 +449,7 @@ last_synced: "2026-11-28"
 │   │   │   ├── chart3_flat_relative_performance_scorecard.svg
 │   │   │   ├── comparison_summary.json
 │   │   │   └── metrics_ledger.txt
-│   │   ├── h2h_gap1_critic_vs_99f6ab4/
-│   │   │   ├── comparison_summary.json
-│   │   │   └── metrics_ledger.txt
-│   │   ├── h2h_gap1_critic_vs_golden_q8_0/
-│   │   │   ├── comparison_summary.json
-│   │   │   └── metrics_ledger.txt
-│   │   ├── h2h_rootfixes_vs_f16_49k/
+│   │   ├── h2h_arc_b60_gemma4_iq4nl_vs_qwen36_b60/
 │   │   │   ├── chart1_speed_wallclock_reasoning.png
 │   │   │   ├── chart1_speed_wallclock_reasoning.svg
 │   │   │   ├── chart2_efficiency_accuracy_comparison.png
@@ -446,7 +458,7 @@ last_synced: "2026-11-28"
 │   │   │   ├── chart3_flat_relative_performance_scorecard.svg
 │   │   │   ├── comparison_summary.json
 │   │   │   └── metrics_ledger.txt
-│   │   ├── h2h_waves_abc_final_vs_452a086/
+│   │   ├── h2h_arc_b60_gemma4_q4kxl_vs_golden_9070xt/
 │   │   │   ├── chart1_speed_wallclock_reasoning.png
 │   │   │   ├── chart1_speed_wallclock_reasoning.svg
 │   │   │   ├── chart2_efficiency_accuracy_comparison.png
@@ -455,7 +467,7 @@ last_synced: "2026-11-28"
 │   │   │   ├── chart3_flat_relative_performance_scorecard.svg
 │   │   │   ├── comparison_summary.json
 │   │   │   └── metrics_ledger.txt
-│   │   ├── h2h_waves_abc_final_vs_golden_q8_0/
+│   │   ├── h2h_arc_b60_gemma4_q4kxl_vs_iq4nl_b60/
 │   │   │   ├── chart1_speed_wallclock_reasoning.png
 │   │   │   ├── chart1_speed_wallclock_reasoning.svg
 │   │   │   ├── chart2_efficiency_accuracy_comparison.png
@@ -464,60 +476,48 @@ last_synced: "2026-11-28"
 │   │   │   ├── chart3_flat_relative_performance_scorecard.svg
 │   │   │   ├── comparison_summary.json
 │   │   │   └── metrics_ledger.txt
-│   │   ├── h2h_waves_abc_vs_452a086/
+│   │   ├── h2h_arc_b60_gemma4_q4kxl_vs_latest_9070xt/
+│   │   │   ├── chart1_speed_wallclock_reasoning.png
+│   │   │   ├── chart1_speed_wallclock_reasoning.svg
+│   │   │   ├── chart2_efficiency_accuracy_comparison.png
+│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
+│   │   │   ├── chart3_flat_relative_performance_scorecard.png
+│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
 │   │   │   ├── comparison_summary.json
 │   │   │   └── metrics_ledger.txt
-│   │   ├── 20261125_220231_gemma-4-26b-a4b-it-ud_IQ3_S_7654370.json
-│   │   ├── exp_f16_kv_49k_final_combined_f1d97f7_gemma4_ud_iq3_s.json
-│   │   ├── exp_f16_kv_49k_gap1_critic_gemma4_ud_iq3_s.json
-│   │   ├── exp_f16_kv_49k_gap1_rebalanced_gemma4_ud_iq3_s.json
-│   │   ├── exp_f16_kv_49k_gemma4_ud_iq3_s.json
-│   │   ├── exp_f16_kv_49k_rootfixes_gemma4_ud_iq3_s.json
-│   │   ├── exp_f16_kv_49k_rootfixes_run2_gemma4_ud_iq3_s.json
-│   │   ├── exp_f16_kv_49k_waves_abc_final_gemma4_ud_iq3_s.json
-│   │   ├── exp_f16_kv_49k_waves_abc_gemma4_ud_iq3_s.json
-│   │   ├── golden_v5_wave3b_gemma4_ud_iq3_s.json
-│   │   ├── latest.json
-│   │   ├── post_d2d_rootfixes_gemma4_ud_iq3_s.json
-│   │   ├── post_d2d_round2_final_gemma4_ud_iq3_s.json
-│   │   ├── post_d2d_round2_gemma4_ud_iq3_s.json
-│   │   ├── post_diag_p1p2p4_gemma4_ud_iq3_s.json
-│   │   └── previous.json
-│   ├── BASELINE_SEAL.json
-│   ├── benchmark_suite.py
-│   ├── compare_runs.py
-│   └── README.md
-├── plugin/
-│   ├── rules/
-│   │   └── AGENTS.md
-│   ├── skills/
-│   │   └── apprentice/
-│   │       └── SKILL.md
-│   ├── claude_hooks.json.template
-│   ├── hooks.json.template
-│   ├── mcp_config.json.template
-│   └── plugin.json
-├── tests/
-│   ├── test_backends_and_planner.py
-│   ├── test_grounding.py
-│   ├── test_mcp_and_hook.py
-│   ├── test_safety.py
-│   ├── test_sprint_and_core.py
-│   ├── test_tier_strategies.py
-│   ├── test_wave0_capabilities_and_locks.py
-│   ├── test_wave0_extractors.py
-│   ├── test_wave0_validators.py
-│   ├── test_wave1_brick1a_planner.py
-│   ├── test_wave1_brick1b_grounding.py
-│   ├── test_wave1_brick1c_read.py
-│   ├── test_wave1_brick1d_surface_and_locks.py
-│   ├── test_wave2_brick2a_async.py
-│   ├── test_wave2_brick2b_lifecycle.py
-│   ├── test_wave2_brick2c_review.py
-│   ├── test_wave2_brick2d_surface_and_locks.py
-│   ├── test_wave2_brick2e_profiles_and_hardening.py
-│   ├── test_wave2_sprint2_hardening.py
-│   └── ... (truncated at 160 entries)
+│   │   ├── h2h_arc_b60_gemma4_q4kxl_vs_qwen36_b60/
+│   │   │   ├── chart1_speed_wallclock_reasoning.png
+│   │   │   ├── chart1_speed_wallclock_reasoning.svg
+│   │   │   ├── chart2_efficiency_accuracy_comparison.png
+│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
+│   │   │   ├── chart3_flat_relative_performance_scorecard.png
+│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
+│   │   │   ├── comparison_summary.json
+│   │   │   └── metrics_ledger.txt
+│   │   ├── h2h_arc_b60_qwen36_f16_vs_golden_9070xt/
+│   │   │   ├── chart1_speed_wallclock_reasoning.png
+│   │   │   ├── chart1_speed_wallclock_reasoning.svg
+│   │   │   ├── chart2_efficiency_accuracy_comparison.png
+│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
+│   │   │   ├── chart3_flat_relative_performance_scorecard.png
+│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
+│   │   │   ├── comparison_summary.json
+│   │   │   └── metrics_ledger.txt
+│   │   ├── h2h_arc_b60_qwen36_f16_vs_latest_9070xt/
+│   │   │   ├── chart1_speed_wallclock_reasoning.png
+│   │   │   ├── chart1_speed_wallclock_reasoning.svg
+│   │   │   ├── chart2_efficiency_accuracy_comparison.png
+│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
+│   │   │   ├── chart3_flat_relative_performance_scorecard.png
+│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
+│   │   │   ├── comparison_summary.json
+│   │   │   └── metrics_ledger.txt
+│   │   ├── h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_golden/
+│   │   │   ├── chart1_speed_wallclock_reasoning.png
+│   │   │   ├── chart1_speed_wallclock_reasoning.svg
+│   │   │   ├── chart2_efficiency_accuracy_comparison.png
+│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
+│   │   │   └── ... (truncated at 160 entries)
 +------------------------------------------------------------+
 ```
 
