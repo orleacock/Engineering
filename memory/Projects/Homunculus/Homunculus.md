@@ -5,13 +5,13 @@ compartment: "cleanroom"
 project_type: "software"
 status: "v0.3.8 Graduated Baseline (03afb8c86cf3, BMK-20261119_140039-cbdb27bc)"
 local_path: "/home/orin/Projects/Alchemical3D/Homunculus"
-repo_head_sha: "1c5e34160b47"
+repo_head_sha: "b78351274d2b"
 tree_hash: "b6b8ac5ad1cf"
-checkpoint_head_sha: "1c5e34160b47"
+checkpoint_head_sha: "b78351274d2b"
 checkpoint_tree_hash: "b6b8ac5ad1cf"
 checkpoint_worktree: "clean"
 task_umbrella: "../../Tasks/Alchemical-3D_Tasks.md"
-last_synced: "2026-11-20"
+last_synced: "2026-11-29"
 checkpoint_lessons_digest: "d8395d93bee58f41"
 ---
 
@@ -70,7 +70,7 @@ Part of the [`README.md`](../../README.md)
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: Homunculus | HEAD SHA: 1c5e34160b47 | Tree Hash: b6b8ac5ad1cf
+Repository: Homunculus | HEAD SHA: b78351274d2b | Tree Hash: b6b8ac5ad1cf
   adapters/
   adapters/agents_md/
   adapters/agents_md/AGENTS.md
@@ -278,13 +278,14 @@ Repository: Homunculus | HEAD SHA: 1c5e34160b47 | Tree Hash: b6b8ac5ad1cf
 
 ## 🚀 Session Handoff & Multi-Session Kickstart (`SESSION-HANDOFF`)
 <!-- SESSION-HANDOFF:START -->
-- **Last Session Timestamp**: `2026-11-20`
-- **Checkpoint Provenance**: `HEAD SHA: 1c5e34160b47` | `Tree Hash: b6b8ac5ad1cf` | `Worktree: clean` | `Last Verification: SBX-20261120_131506-6361712d`
+- **Last Session Timestamp**: `2026-11-29`
+- **Checkpoint Provenance**: `HEAD SHA: b78351274d2b` | `Tree Hash: b6b8ac5ad1cf` | `Worktree: clean` | `Last Verification: b783512 | SBX-20261129_164147-2cbba68b PASS (3/3 controls, 3/3 +faults, 0 host mutations) | 97/97 unittest OK (40.377s) | audit_skill_hygiene 0 defects | audit_portability 114 files 0 violations | BOUNDARY_CLEAN | audit_repo_docs 62 files 0 issues | verify-seal PASS (Sealed: True, Seal Signing: required, Leased: 0)`
 - **Where We Stopped (Verified State & Context)**:
-  Homunculus Ring-0 Phase B (4B-2) committed and pushed (1c5e34160b47): added 1-line vendor-agnostic local sidecar interface slots to skills/subagent-orchestrator/SKILL.md and skills/pre-commit-gate/SKILL.md, re-sealed scripts/kernel_seal.json, verified SBX-20261120_131506-6361712d (0 defects across hygiene/portability/cleanroom boundary/docs).
+  Decoupled legacy Apprentice sidecar ledger references from Homunculus Ring-0 rules/co-engineering-partner.md (#L29, #L47; -227 B), rebuilt 12 reference adapters (AGENTS.md 14,826/22,500 B), and re-sealed Ring 0 via local /dev/tty OpenSSH h-sudo seal at b783512
 - **Active Project State Ledger & Blockers**: None
 - **Next Session Kickstart & Discussion Points**:
-  1. Round 3: expanded multi-model Tier S/M/L sweeps for Apprentice.
+  1. Optional Phase 6 Visual Studio advancements when needed
+- **Open Discussion / Alignment Questions**: sync_memory.py script:apprentice Option D+ migrator and test_v038_option_d_plus intentionally retained for vault backwards compatibility
 <!-- SESSION-HANDOFF:END -->
 
 ## 🎯 Active Tasks

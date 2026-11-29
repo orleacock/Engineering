@@ -3431,7 +3431,7 @@
     "Projects/Apprentice/Apprentice.md": {
       "lines": 248,
       "sections": 0,
-      "sha256": "dfac25c0408be295"
+      "sha256": "124e88bc81f19c2a"
     },
     "Projects/Apprentice/Apprentice_Lessons_Learned.md": {
       "lines": 82,
@@ -3446,7 +3446,7 @@
     "Projects/Apprentice/Apprentice_Software.md": {
       "lines": 182,
       "sections": 0,
-      "sha256": "21591b8756f7340c"
+      "sha256": "64c8cfb907501b42"
     },
     "Projects/Apprentice/Archive/Apprentice_Lessons_Archive.md": {
       "lines": 109,
@@ -3544,9 +3544,9 @@
       "sha256": "12f35762a5e72ac7"
     },
     "Projects/Homunculus/Homunculus.md": {
-      "lines": 304,
+      "lines": 305,
       "sections": 0,
-      "sha256": "ccceba8183fa2be4"
+      "sha256": "bff907b20c8293f6"
     },
     "Projects/Homunculus/Homunculus_Lessons_Learned.md": {
       "lines": 96,
@@ -3561,7 +3561,7 @@
     "Projects/Homunculus/Homunculus_Software.md": {
       "lines": 91,
       "sections": 0,
-      "sha256": "ca2acb0656ba68cd"
+      "sha256": "ad4043166b246109"
     },
     "Projects/Homunculus/Pages/Homunculus_Lessons_Vol_02.md": {
       "lines": 84,
@@ -3666,5 +3666,5 @@
   },
   "total_docs": 131,
   "vectors_cache_rel": ".cache/Alchemical-3D_scoring_vectors.json",
-  "vectors_digest": "25a483a2c0430013"
+  "vectors_digest": "1e2794d36fbd5a6f"
 }

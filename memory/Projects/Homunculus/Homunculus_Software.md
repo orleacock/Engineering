@@ -4,8 +4,8 @@ entity: "Alchemical-3D"
 compartment: "cleanroom"
 telemetry_domain: "software"
 local_path: "/home/orin/Projects/Alchemical3D/Homunculus"
-inventory_sha256: "f5d0fe30fd74"
-last_synced: "2026-11-20"
+inventory_sha256: "b9dd107b9c50"
+last_synced: "2026-11-29"
 ---
 
 # Homunculus — Software, CLI & Schema Telemetry (`_Software.md`)
@@ -63,7 +63,7 @@ last_synced: "2026-11-20"
 | `adapters/antigravity/hooks.json` | `JSON` | `{}` (empty object) | `ca3d163bab` |
 | `adapters/claude_code/settings.json` | `JSON` | `schema_version`, `description`, `permissions`, `hooks` | `afa6950342` |
 | `hooks/hooks.json` | `JSON` | `{}` (empty object) | `ca3d163bab` |
-| `scripts/kernel_seal.json` | `JSON` | `schema_version`, `ring`, `sealed_at`, `reason`, `entry_count`, `seal_digest` | `ba5f7c876c` |
+| `scripts/kernel_seal.json` | `JSON` | `schema_version`, `ring`, `sealed_at`, `reason`, `entry_count`, `seal_digest` | `e9c006ef4b` |
 | `scripts/script_contracts.json` | `JSON` | `schema_version`, `description`, `coupling_policy`, `scripts` | `8c5f072959` |
 | `templates/homunculus_safety.example.json` | `JSON` | `schema_version`, `description`, `default_compartment`, `enforce_posix_win_user_paths_in_public`, `compartments` | `7e45cf72a5` |
 | `templates/diagrams/Diagram_Palettes.json` | `JSON` | `default_palette`, `palettes` | `8918674dd9` |
@@ -87,5 +87,5 @@ last_synced: "2026-11-20"
 | `tests/test_v037_memory_hygiene.py` | `TestV037MemoryHygieneAndPrinciples` | `8` | `bdf69782e8` |
 | `tests/test_v038_option_d_plus.py` | `TestOptionDPlusMemoryArchitecture` | `5` | `a6ddd13965` |
 
-**Latest Verified Test Receipt (`2026-11-19`):** 96/96 unittest OK; SBX-20261119_134530-32b94cb1 PASS; VRF-ef25653f9a3e
+**Latest Verified Test Receipt (`2026-11-29`):** 97/97 unittest OK (40.377s) | SBX-20261129_164147-2cbba68b PASS (3/3 controls, 3/3 +faults, 0 host mutations) | verify-seal PASS (Sealed: True, Seal Signing: required, Leased: 0)
 <!-- AUTO-SOFTWARE-TESTS:END -->
