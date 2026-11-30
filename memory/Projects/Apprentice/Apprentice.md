@@ -5,14 +5,14 @@ compartment: "public"
 project_type: "software"
 status: "active"
 local_path: "../../Alchemical3D/Apprentice"
-repo_head_sha: "8566fb3e169d"
+repo_head_sha: "0581519616ec"
 tree_hash: "9c638604c5d0"
-checkpoint_head_sha: "8566fb3e169d"
+checkpoint_head_sha: "0581519616ec"
 checkpoint_tree_hash: "9c638604c5d0"
 checkpoint_worktree: "clean"
 task_umbrella: "../../Tasks/Alchemical-3D_Tasks.md"
 last_synced: "2026-11-29"
-checkpoint_lessons_digest: "ba3afc2f46e2565d"
+checkpoint_lessons_digest: "4e4ea5d9781d39f6"
 ---
 
 # Apprentice — Project Hub Dossier
@@ -45,8 +45,8 @@ checkpoint_lessons_digest: "ba3afc2f46e2565d"
   - **4 Orthogonal MCP Tools & Wave `3B` Surface (`apprentice/capabilities.py`, `apprentice/mcp_stdio.py`)**: `apprentice_read`, `apprentice_draft`, `apprentice_review`, and `apprentice_runtime` (`4` tools, `24 / 26` schema parameters), with Wave `4` (`read.map`, `draft.large`, `deep`) sealed fail-closed (`status="wave_disabled"`, `0` probes) and deterministic rollback via `APPRENTICE_WAVE_OVERRIDE=0|1|2|3A`.
   - **Self-Calibrating Loopback Backends & Tiers (`apprentice/backends.py`, `apprentice/tiers/*`)**: Auto-discovers **LM Studio** (`127.0.0.1:1234`), **Ollama** (`:11434`), **llama.cpp** (`:8080`), or `APPRENTICE_API_URL`, scaling dynamically across **0-GPU**, **Tier S** (`1` slot; `tier_s.py` `46 L` frozen at Wave-2 limits until dedicated Tier-S sprint), **Tier M** (`2` slots, `100%` VRAM), **Tier L** (`3` slots, Wave-4 `deep=True`), and `degraded_offload` fail-closed CPU fallback.
   - **Daily Default Tier-M Model (`2026-11-29`, 24 GiB Intel Arc Pro B60 Vulkan)**: `unsloth/gemma-4-26B-A4B-it-UD-Q4_K_XL-GGUF` (`gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf`, text-only without `mmproj`, LM Studio key `gemma-4-26b-a4b-it-ud@q4_k_xl`, preset `Gemma4-26B-UD-Q4_K_XL-B60-Apprentice-Default`, `17.01 GB` / `15.84 GiB` weights) at `49,152` ctx, `2` parallel slots, `--gpu max`, `--device Vulkan1`, Flash Attention `on`, **`f16` K/V cache** (`15.68 GiB` B60 Vulkan budget / `5.78 GiB` free), `enableThinking: false` (`628.01 s` graduated `H5-Slim` `@ 8566fb3` sealed 26-vector suite: `+0.8%` ops composite vs `9d9b1e7` `637.12 s`, `3.04x` mean 2-slot speedup, `100.0%` `9/9` 1st-pass drafts, `100.0%` review bug recall / clean specificity, `98.0%` read recall / `96.8%` VRF, `0` truncations; `9d9b1e7` baseline: `91.5%` Golden Ops Index, `+18.4%` vs B60 `Qwen3.6`, `+15.1%` vs B60 `IQ4_NL`, `2.81x` 2-slot). **16 GiB RX 9070 XT Fallback**: `unsloth/gemma-4-26B-A4B-it-GGUF` (`gemma-4-26B-A4B-it-UD-IQ3_S.gguf`, `11.29 GB` / `10.51 GiB` weights, preset `Gemma4-26B-UD-IQ3_S-Apprentice-Default`, `f16` K/V cache `12.93 GiB` fresh / `13.22–13.67 GiB` warm on `15.92 GiB` VRAM, beating `q8_0` KV by `+14.6–19.7%` at `33K–47K` ctx on RDNA4 `gfx1201`; `q8_0` KV `12.35 GiB` remains tight-VRAM fallback).
-  - **Deterministic Grounding, Safety & Structural Ceilings (`apprentice/safety.py`, `apprentice/grounding.py`, `tests/test_wave0_capabilities_and_locks.py`)**: Pure-Python `<1 ms` line-anchor/quote verifier, `ast.parse` + allowlisted env-scrubbed smoke validation, `ZERO_ADHOC_CAD_PARSING`, loopback-only HTTP opener (`ProxyHandler({})` + `_NoRedirectHandler`), user-owned `~/.config/apprentice/validators.json`, **`plugin/rules/AGENTS.md <= 800 B`** (`789 B`), **`plugin/skills/apprentice/SKILL.md <= 2,300 B`** (`2,296 B`, Wave `3B` cap; `3,500 B` Waves `2–4` ceiling), recursive prod LOC **`10,397 / 10,500 L`** soft tripwire (`103 L` headroom), uniform `MIN_READ_FLOOR_BYTES = 4096`.
-  - **Immutable Baseline Benchmark Suite (`benchmarks/`)**: `benchmarks/benchmark_suite.py` + `benchmarks/compare_runs.py` + frozen `benchmarks/fixtures/` are SHA-256 locked by `benchmarks/BASELINE_SEAL.json` (`verify-seal` runs before every benchmark). **MUST NOT be edited without express user instructions for special circumstances.** Separate from `tests/` (`182/182` fast offline unit/security/rollback tests).
+  - **Deterministic Grounding, Safety & Structural Ceilings (`apprentice/safety.py`, `apprentice/grounding.py`, `tests/test_wave0_capabilities_and_locks.py`)**: Pure-Python `<1 ms` line-anchor/quote verifier, `ast.parse` + allowlisted env-scrubbed smoke validation, `ZERO_ADHOC_CAD_PARSING`, loopback-only HTTP opener (`ProxyHandler({})` + `_NoRedirectHandler`), user-owned `~/.config/apprentice/validators.json`, **`plugin/rules/AGENTS.md <= 800 B`** (`789 B`), **`plugin/skills/apprentice/SKILL.md <= 2,300 B`** (`2,296 B`, Wave `3B` cap; `3,500 B` Waves `2–4` ceiling), recursive prod LOC **`10,537 / 11,000 L`** soft tripwire (`463 L` headroom), uniform `MIN_READ_FLOOR_BYTES = 4096`.
+  - **Immutable Baseline Benchmark Suite (`benchmarks/`)**: `benchmarks/benchmark_suite.py` + `benchmarks/compare_runs.py` + frozen `benchmarks/fixtures/` are SHA-256 locked by `benchmarks/BASELINE_SEAL.json` (`verify-seal` runs before every benchmark). **MUST NOT be edited without express user instructions for special circumstances.** Separate from `tests/` (`188/188` fast offline unit/security/rollback tests).
 
 ---
 
@@ -56,13 +56,13 @@ checkpoint_lessons_digest: "ba3afc2f46e2565d"
 
 <!-- SESSION-HANDOFF:START -->
 - **Last Session Timestamp**: `2026-11-29`
-- **Checkpoint Provenance**: `HEAD SHA: 8566fb3e169d` | `Tree Hash: 9c638604c5d0` | `Worktree: clean` | `Last Verification: 8566fb3 | 182/182 unittest OK | prod_loc 10397/10500L | 33.29m B60 soak 99.3% VRF +2.92M tok 0 latches/leaks | R05 55.87s / R07 72.30s OK | 26-vec B60 gate +0.8% ops 3.04x 2-slot 100% 1st-pass drafts 628.0s | BASELINE SEAL OK | BOUNDARY_CLEAN | 0 portability violations`
+- **Checkpoint Provenance**: `HEAD SHA: 0581519616ec` | `Tree Hash: 9c638604c5d0` | `Worktree: clean` | `Last Verification: 0581519 | SBX-20261129_175812-a7aded2a PASS (3/3 controls, 4/4 +faults, 0 host mutations) | 188/188 unittest OK | live B60 card0 xe 17.55/23.91 GiB | prod_loc 10537/11000L | BASELINE SEAL OK | BOUNDARY_CLEAN | 0 portability/doc violations`
 - **Where We Stopped (Verified State & Context)**:
-  Graduated Apprentice v5.0.0 H5-Slim + 4-issue Arc Pro B60 root-cause hardening (8566fb3) with live Antigravity plugin cutover
+  Shipped Plan A + Option 1 at 0581519: unified pure-stdlib Intel xe UAPI + AMD + multi-NVIDIA GPU/VRAM telemetry in backends.py & benchmark_suite.py, dual-GPU _detect_hw_fingerprint isolation, inkling THINKING_HINT_RE, cross-GPU compare_runs.py footer/ledger metadata, re-sealed BASELINE_SEAL.json (5d2b75ac), and bumped soft prod_loc tripwire to 11,000L (10,537/11,000L, 463L headroom)
 - **Active Project State Ledger & Blockers**: None
 - **Next Session Kickstart & Discussion Points**:
-  1. Monitor daily Arc Pro B60 Wave 3B telemetry and begin Wave 4 Tier L planning or Tier S sprint when prioritized
-- **Open Discussion / Alignment Questions**: Rollback tag pre-h5-slim-9d9b1e7 retained at 9d9b1e7; locked files unchanged; 36 permanent hardening vectors added across Issues #1-#4
+  1. Monitor daily Arc Pro B60 Wave 3B telemetry and begin Tier S sprint or Wave 4 Tier L planning when prioritized
+- **Open Discussion / Alignment Questions**: Cleared backlog Items 4 (inkling) & 5 (Intel xe/dual-GPU VRAM) cleanly; soft prod_loc tripwire bumped to 11,000L (463L headroom)
 <!-- SESSION-HANDOFF:END -->
 
 ---
@@ -71,7 +71,7 @@ checkpoint_lessons_digest: "ba3afc2f46e2565d"
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: Apprentice | HEAD SHA: 8566fb3e169d | Tree Hash: 9c638604c5d0
+Repository: Apprentice | HEAD SHA: 0581519616ec | Tree Hash: 9c638604c5d0
   apprentice/
   apprentice/tiers/
   apprentice/tiers/__init__.py
