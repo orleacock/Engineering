@@ -4,7 +4,7 @@ entity: "Alchemical-3D"
 compartment: "public"
 telemetry_domain: "software"
 local_path: "../../Alchemical3D/Apprentice"
-inventory_sha256: "1aa759ff233d"
+inventory_sha256: "be27f6161e4f"
 last_synced: "2026-11-29"
 ---
 
@@ -29,13 +29,13 @@ last_synced: "2026-11-29"
 | `apprentice/draft_engine.py` | `Python 3.10+` | Symbols: `validate_draft_inputs()` (`#L129-L163`), `prepare_draft_request()` (`#L166-L204`), `execute_bounded_draft()` (`#L207-L368`) | `368` | `6e4548046e` |
 | `apprentice/extractors.py` | `Python 3.10+` | Symbols: `build_code_outline()` (`#L234-L302`), `scan_markers()` (`#L305-L331`), `extract_from_file()` (`#L699-L729`), `sieve_log_text()` (`#L732-L805`), `slice_files()` (`#L808-L854`) | `854` | `91efe52c0f` |
 | `apprentice/grounding.py` | `Python 3.10+` | Symbols: `redact_secrets()` (`#L43-L47`), `sanitize_untrusted_label()` (`#L50-L57`), `parse_structured_response()` (`#L97-L131`), `verify_grounded_items()` (`#L241-L358`), `merge_verified_spans()` (`#L376-L421`), `audit_task_term_recall()` (`#L574-L665`), `build_verbatim_hunks()` (`#L681-L908`), `extract_fenced_code()` (`#L911-L922`), `validate_staged_file()` (`#L1040-L1092`), `run_deterministic_review_checks()` (`#L1095-L1146`), `slim_wire_dict()` (`#L1183-L1341`), `compute_quota_metrics()` (`#L1344-L1353`) | `1353` | `0b8ecfee42` |
-| `apprentice/hook.py` | `Python 3.10+` | Symbols: `classify_host_model()` (`#L51-L66`), `scan_transcript_delta()` (`#L213-L302`), `evaluate_hook_event()` (`#L392-L578`), `run_hook_cli()` (`#L581-L589`) | `589` | `e4ce9925fc` |
+| `apprentice/hook.py` | `Python 3.10+` | Symbols: `classify_host_model()` (`#L60-L75`), `scan_transcript_delta()` (`#L222-L311`), `evaluate_hook_event()` (`#L415-L620`), `run_hook_cli()` (`#L623-L631`) | `631` | `45d82c9a83` |
 | `apprentice/mcp_stdio.py` | `Python 3.10+` | Symbols: `get_tool_definitions()` (`#L32-L34`), `dispatch_tool_call()` (`#L48-L124`), `handle_jsonrpc_message()` (`#L127-L154`), `serve_stdio()` (`#L166-L205`) | `205` | `02fc1ca617` |
 | `apprentice/planner.py` | `Python 3.10+` | Symbols: `ContextChunk()` (`#L39-L46`), `ExecutionPlan()` (`#L50-L62`), `estimate_tokens()` (`#L65-L70`), `compute_context_budgets()` (`#L73-L78`), `compute_effective_chunk_cap()` (`#L81-L106`), `build_execution_plan()` (`#L638-L769`) | `769` | `e4a2dbb584` |
 | `apprentice/read_pipeline.py` | `Python 3.10+` | Symbols: `build_bounded_outline_anchors()` (`#L407-L442`) | `442` | `d23ab90bdd` |
 | `apprentice/review_critic.py` | `Python 3.10+` | Symbols: `check_tier_diff_ceiling()` (`#L48-L51`), `build_review_1file_schema()` (`#L54-L57`), `filter_hunk_proximity()` (`#L60-L100`), `build_verbatim_diff_blocks()` (`#L210-L273`), `run_gpu_1file_critic()` (`#L276-L409`), `run_gpu_multifile_critic()` (`#L412-L542`) | `542` | `c8958f42b6` |
 | `apprentice/safety.py` | `Python 3.10+` | Symbols: `strip_dot_slash()` (`#L60-L65`), `SafetyFirewallError()` (`#L68-L69`), `validate_loopback_url()` (`#L72-L85`), `is_path_within()` (`#L88-L94`), `safe_cwd()` (`#L97-L102`), `inspect_path_security()` (`#L154-L188`), `resolve_context_items()` (`#L243-L309`), `resolve_user_validators_path()` (`#L328-L333`), `resolve_staging_dir()` (`#L418-L468`) | `502` | `9a5f33b47b` |
-| `apprentice/sprint.py` | `Python 3.10+` | Symbols: `SprintJob()` (`#L16-L27`), `is_pid_alive()` (`#L38-L64`), `read_live_active_jobs()` (`#L67-L104`), `SprintManager()` (`#L107-L487`), `get_sprint_manager()` (`#L493-L494`), `resolve_gpu_gate()` (`#L514-L519`) | `774` | `bac91732d3` |
+| `apprentice/sprint.py` | `Python 3.10+` | Symbols: `SprintJob()` (`#L16-L27`), `is_pid_alive()` (`#L38-L64`), `read_live_active_jobs()` (`#L67-L104`), `SprintManager()` (`#L107-L487`), `get_sprint_manager()` (`#L493-L494`), `resolve_gpu_gate()` (`#L514-L521`) | `811` | `b0468ff786` |
 | `apprentice/validators.py` | `Python 3.10+` | Symbols: `classify_path_diff_skip()` (`#L47-L56`), `classify_diff_risk()` (`#L59-L104`), `triage_diff_manifest()` (`#L107-L131`), `run_builtin_cpu_checks()` (`#L134-L196`), `compact_cpu_checks_diff()` (`#L199-L207`), `run_test_distiller()` (`#L278-L291`), `list_registered_validators()` (`#L294-L298`), `run_user_validators()` (`#L323-L361`) | `361` | `f779febbac` |
 | `apprentice/tiers/__init__.py` | `Python 3.10+` | Symbols: `normalize_tier()` (`#L27-L29`), `get_tier_strategy()` (`#L32-L34`), `get_tier_profile()` (`#L37-L39`) | `47` | `2e3f5e02ac` |
 | `apprentice/tiers/base.py` | `Python 3.10+` | Symbols: `TierProfileSpec()` (`#L9-L38`), `BaseTierStrategy()` (`#L91-L206`) | `206` | `b25b5be2fd` |
@@ -54,7 +54,7 @@ last_synced: "2026-11-29"
 | `tests/test_backends_and_planner.py` | `Python 3.10+` | Symbols: `TestBackendsAndPlanner()` (`#L129-L1132`) | `1136` | `5c8a8bf410` |
 | `tests/test_benchmark_vram_telemetry.py` | `Python 3.10+` | Symbols: `TestBenchmarkVramTelemetry()` (`#L60-L191`) | `195` | `f20e9fdfcb` |
 | `tests/test_grounding.py` | `Python 3.10+` | Symbols: `TestGroundingAndOracles()` (`#L16-L353`) | `357` | `cddff7088d` |
-| `tests/test_mcp_and_hook.py` | `Python 3.10+` | Symbols: `TestMcpAndHook()` (`#L32-L873`) | `877` | `d22ad71470` |
+| `tests/test_mcp_and_hook.py` | `Python 3.10+` | Symbols: `TestMcpAndHook()` (`#L32-L990`) | `994` | `fccbb929c0` |
 | `tests/test_safety.py` | `Python 3.10+` | Symbols: `TestSafetyFirewalls()` (`#L20-L328`) | `332` | `a94279ac3a` |
 | `tests/test_sprint_and_core.py` | `Python 3.10+` | Symbols: `TestSprintAndCore()` (`#L36-L327`) | `331` | `b8de5abea2` |
 | `tests/test_tier_strategies.py` | `Python 3.10+` | Symbols: `TestTierStrategies()` (`#L30-L175`) | `179` | `398af99d3b` |
@@ -65,7 +65,7 @@ last_synced: "2026-11-29"
 | `tests/test_wave1_brick1b_grounding.py` | `Python 3.10+` | Symbols: `TestWave1Brick1BGrounding()` (`#L18-L427`) | `431` | `b0f4ed0bb3` |
 | `tests/test_wave1_brick1c_read.py` | `Python 3.10+` | Symbols: `TestWave1Brick1CRead()` (`#L34-L406`) | `410` | `56a21e7581` |
 | `tests/test_wave1_brick1d_surface_and_locks.py` | `Python 3.10+` | Symbols: `TestWave1Brick1DSurfaceAndLocks()` (`#L34-L333`) | `337` | `66970f23d5` |
-| `tests/test_wave2_brick2a_async.py` | `Python 3.10+` | Symbols: `TestWave2Brick2AAsync()` (`#L37-L309`) | `313` | `541390333b` |
+| `tests/test_wave2_brick2a_async.py` | `Python 3.10+` | Symbols: `TestWave2Brick2AAsync()` (`#L37-L309`) | `313` | `2c9e2f81d7` |
 | `tests/test_wave2_brick2b_lifecycle.py` | `Python 3.10+` | Symbols: `TestWave2Brick2BLifecycle()` (`#L33-L255`) | `259` | `a637b3f93a` |
 | `tests/test_wave2_brick2c_review.py` | `Python 3.10+` | Symbols: `TestWave2Brick2CReview()` (`#L45-L294`) | `298` | `214ddf3eb2` |
 | `tests/test_wave2_brick2d_surface_and_locks.py` | `Python 3.10+` | Symbols: `TestWave2Brick2DSurfaceAndLocks()` (`#L36-L234`) | `238` | `8aae4075a1` |
@@ -73,7 +73,7 @@ last_synced: "2026-11-29"
 | `tests/test_wave2_sprint2_hardening.py` | `Python 3.10+` | Symbols: `TestWave2Sprint2Hardening()` (`#L49-L287`) | `291` | `88003f032f` |
 | `tests/test_wave2_tier_cutoffs_and_matrix.py` | `Python 3.10+` | Symbols: `TestWave2TierCutoffsAndMatrix()` (`#L39-L382`) | `386` | `7a073160f6` |
 | `tests/test_wave3a_tier_m_multislot_and_review.py` | `Python 3.10+` | Symbols: `TestWave3ATierMMultiSlotAndReview()` (`#L52-L2262`) | `2266` | `17bffae8f8` |
-| `tests/test_wave3b_bounded_draft.py` | `Python 3.10+` | Symbols: `Wave3BBoundedDraftTests()` (`#L57-L386`) | `390` | `68a3d75ba3` |
+| `tests/test_wave3b_bounded_draft.py` | `Python 3.10+` | Symbols: `Wave3BBoundedDraftTests()` (`#L57-L388`) | `392` | `a946d53135` |
 <!-- AUTO-SOFTWARE-MODULES:END -->
 
 ---
@@ -145,7 +145,7 @@ last_synced: "2026-11-29"
 | `tests/test_backends_and_planner.py` | `_MockBackendServer`, `TestBackendsAndPlanner` | `21` | `5c8a8bf410` |
 | `tests/test_benchmark_vram_telemetry.py` | `TestBenchmarkVramTelemetry` | `6` | `f20e9fdfcb` |
 | `tests/test_grounding.py` | `TestGroundingAndOracles` | `7` | `cddff7088d` |
-| `tests/test_mcp_and_hook.py` | `TestMcpAndHook` | `17` | `d22ad71470` |
+| `tests/test_mcp_and_hook.py` | `TestMcpAndHook` | `18` | `fccbb929c0` |
 | `tests/test_safety.py` | `TestSafetyFirewalls` | `10` | `a94279ac3a` |
 | `tests/test_sprint_and_core.py` | `TestSprintAndCore` | `7` | `b8de5abea2` |
 | `tests/test_tier_strategies.py` | `TestTierStrategies` | `7` | `398af99d3b` |
@@ -156,7 +156,7 @@ last_synced: "2026-11-29"
 | `tests/test_wave1_brick1b_grounding.py` | `TestWave1Brick1BGrounding` | `10` | `b0f4ed0bb3` |
 | `tests/test_wave1_brick1c_read.py` | `TestWave1Brick1CRead` | `6` | `56a21e7581` |
 | `tests/test_wave1_brick1d_surface_and_locks.py` | `TestWave1Brick1DSurfaceAndLocks` | `5` | `66970f23d5` |
-| `tests/test_wave2_brick2a_async.py` | `TestWave2Brick2AAsync` | `5` | `541390333b` |
+| `tests/test_wave2_brick2a_async.py` | `TestWave2Brick2AAsync` | `5` | `2c9e2f81d7` |
 | `tests/test_wave2_brick2b_lifecycle.py` | `TestWave2Brick2BLifecycle` | `4` | `a637b3f93a` |
 | `tests/test_wave2_brick2c_review.py` | `TestWave2Brick2CReview` | `6` | `214ddf3eb2` |
 | `tests/test_wave2_brick2d_surface_and_locks.py` | `TestWave2Brick2DSurfaceAndLocks` | `3` | `8aae4075a1` |
@@ -164,9 +164,9 @@ last_synced: "2026-11-29"
 | `tests/test_wave2_sprint2_hardening.py` | `TestWave2Sprint2Hardening` | `6` | `88003f032f` |
 | `tests/test_wave2_tier_cutoffs_and_matrix.py` | `TestWave2TierCutoffsAndMatrix` | `5` | `7a073160f6` |
 | `tests/test_wave3a_tier_m_multislot_and_review.py` | `TestWave3ATierMMultiSlotAndReview` | `29` | `17bffae8f8` |
-| `tests/test_wave3b_bounded_draft.py` | `Wave3BBoundedDraftTests` | `8` | `68a3d75ba3` |
+| `tests/test_wave3b_bounded_draft.py` | `Wave3BBoundedDraftTests` | `8` | `a946d53135` |
 
-**Latest Verified Test Receipt (`2026-11-29`):** 188/188 unittest OK @ 0581519 | SBX-20261129_175812-a7aded2a PASS (3/3 controls, 4/4 +faults, 0 host mutations) | BASELINE SEAL OK | BOUNDARY_CLEAN
+**Latest Verified Test Receipt (`2026-11-29`):** 189/189 unittest OK @ 5dbdb61 | SBX-20261129_182813-bd8ab7e1 PASS (3/3 controls, 4/4 +faults, 0 host mutations) | live B60 GPU review 18.45s 100% VRF
 <!-- AUTO-SOFTWARE-TESTS:END -->
 
 

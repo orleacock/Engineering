@@ -22,7 +22,7 @@ last_synced: "2026-11-29"
 | [`A3DP_Gantry_Assembly`](../Projects/A3DP_Gantry_Assembly/A3DP_Gantry_Assembly.md) (`#L90`) | `2f33452` (`clean`, `2026-11-10`) | `0` | `0` | Next: Review open tasks in `Alchemical-3D_Tasks.md`. |
 | [`Alchemical_Web_Docs`](../Projects/Alchemical_Web_Docs/Alchemical_Web_Docs.md) (`#L98`) | `55b4795` (`clean`, `2026-11-10`) | `0` | `1` | Next: Review open tasks in `Alchemical-3D_Tasks.md`. |
 | [`Alembic_Toolhead`](../Projects/Alembic_Toolhead/Alembic_Toolhead.md) (`#L80`) | `c7eaca6` (`clean`, `2026-11-16`) | `0` | `0` | Next: Alembic_Toolhead clean and synced on origin/main; no open tasks |
-| [`Apprentice`](../Projects/Apprentice/Apprentice.md) (`#L113`) | `0581519` (`clean`, `2026-11-29`) | `2` | `0` | Next: Monitor daily Arc Pro B60 Wave 3B telemetry and begin Tier S sprint or Wave 4 Tier L planning when prioritized |
+| [`Apprentice`](../Projects/Apprentice/Apprentice.md) (`#L113`) | `5dbdb61` (`clean`, `2026-11-29`) | `2` | `0` | Next: Verify automatic Turn-1 B60 GPU engagement on next fresh Mid-Deep session (0 ask-first) and monitor daily Wave 3B telemetry; begin... |
 | [`Brand`](../Projects/Brand/Brand.md) (`#L107`) | `49354b3` (`clean`, `2026-11-10`) | `0` | `0` | Next: Review open tasks in `Alchemical-3D_Tasks.md`. |
 | [`Extras`](../Projects/Extras/Extras.md) (`#L110`) | `cfef0fd` (`clean`, `2026-11-16`) | `0` | `1` | Next: Optional: confirm functional/visual distinction between Alch_Cube_20mm_V4.stl and Alchemical_20mm_Cube.stl if desired |
 | [`Homunculus`](../Projects/Homunculus/Homunculus.md) (`#L46`) | `b783512` (`clean`, `2026-11-29`) | `1` | `0` | Next: Optional Phase 6 Visual Studio advancements when needed |

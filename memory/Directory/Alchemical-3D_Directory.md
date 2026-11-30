@@ -348,7 +348,7 @@ last_synced: "2026-11-29"
 +------------------------------------------------------------+
 ```
 
-### [`Apprentice`](../Projects/Apprentice/Apprentice.md) (`software` | `HEAD: 0581519616ec` | `Tree: 9c638604c5d0`)
+### [`Apprentice`](../Projects/Apprentice/Apprentice.md) (`software` | `HEAD: 5dbdb61a71e1` | `Tree: 9c638604c5d0`)
 - **Repository Location**: `../../Alchemical3D/Apprentice`
 
 ```text

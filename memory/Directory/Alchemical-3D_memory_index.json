@@ -1,5 +1,5 @@
 {
-  "avg_doc_len": 237.36,
+  "avg_doc_len": 237.51,
   "compartment": "cleanroom",
   "decision_profile_tier0": [
     "1. **Accuracy & Truth (`#1`)**: Source-verified facts, dimensional math, and structural integrity supersede all else. Never trade truth or disable `verify_claims.py` for speed.",
@@ -495,19 +495,32 @@
             "Apprentice.md",
             "backends.py"
           ]
+        },
+        {
+          "governing_lls": [],
+          "must_keep": "Recency LRU _merge_recent_ids for session_ids/owned_job_ids, resolve_gpu_gate() auto default (fail-closed ask on typo), _host_gate.json Turn-1 Light/Fast/unknown cutoff + Mid-Deep auto-resume (respecting declined=True), per-session active_sid:ctrl_ts rebind under ask, AGENTS.md <=800B (780B) GPU AUTO synced via install.sh",
+          "retired_bloat": "Alphabetical sorted(session_ids)[-8:] eviction, hardcoded GPU OFF AGENTS.md under auto, one-shot ctrl_ts-only rebind dedup",
+          "scope": "apprentice:mode2_auto_gpu_gate",
+          "subsystem": "Mode 2 Auto GPU Gate & Hook Session Lifecycle",
+          "tier": "TIER1",
+          "touched_files": [
+            "AGENTS.md",
+            "_host_gate.json",
+            "install.sh"
+          ]
         }
       ],
       "lessons": [
         {
           "archetype": "dead-end",
           "capsule_1line": "[DEAD-END] Pre-v3.0 monolithic sidecar design combined restrictive Two-Posture host-tier byte walls (<25KB / 4-sliver... -> Default all 4 tools to fast STANDARD with structured JSON + <1ms deterministic line-anchor/quote verification (including ordered elided-segment matching), never clamp compact GPU models to CPU defaults, and preserve deep-search lineage: trace cross-cutting pre-v3.0 lessons via Principles PRIN-06, PRIN-08, PRIN-09 (--trace-lineage)...",
-          "end_line": 62,
+          "end_line": 64,
           "file": "Projects/Apprentice/Apprentice_Lessons_Learned.md",
           "id": "LL-03",
-          "line_range": "#L57-L62",
+          "line_range": "#L59-L64",
           "location": "main",
           "scope": "",
-          "start_line": 57,
+          "start_line": 59,
           "tier": "TIER2",
           "title": "Pre-v3.0 monolithic sidecar design combined restrictive Two-Posture host-tier byte walls (<25KB / 4-sliver... (`2026-11-19`)",
           "touched_files": [
@@ -520,13 +533,13 @@
         {
           "archetype": "trap",
           "capsule_1line": "Parallel same-turn async_job=True and collect MCP calls stalled 45-50s behind blocking reads on Frontier... -> Keep ThreadPoolExecutor(max_workers=4) tools/call dispatch with locked _write_reply() (no unlocked tracking set), keep inline initialize/ping ordering, surface tasks=[<= max_slots sync] / async_job=True, and route scratch-script nudges to apprentice_draft (verified 406.22s Frontier SUCCESS, -37.1% MCP wait) (`apprentice/mcp_stdio.py`...",
-          "end_line": 69,
+          "end_line": 71,
           "file": "Projects/Apprentice/Apprentice_Lessons_Learned.md",
           "id": "LL-05",
-          "line_range": "#L64-L69",
+          "line_range": "#L66-L71",
           "location": "main",
           "scope": "",
-          "start_line": 64,
+          "start_line": 66,
           "tier": "TIER2",
           "title": "Parallel same-turn async_job=True and collect MCP calls stalled 45-50s behind blocking reads on Frontier... (`2026-11-20`)",
           "touched_files": [
@@ -537,13 +550,13 @@
         {
           "archetype": "trade-off",
           "capsule_1line": "[TRADE-OFF] Sidecar plugin architectures drift toward overlapping monolithic tools, bloated prompt surfaces, and... -> Enforce Apprentice 4 Core Goals (1. Reduce Quota Usage -> 2. Provide Accuracy Support -> 3. Help With Simple Tasks -> 4. Agile-Sprint Parallelism) under Accuracy & Truth > Simplicity = Portability > Efficiency > Speed: exactly 4 orthogonal tools (read, draft, review, runtime; <=26 params, 24 active), pure Python 3.10+ stdlib zero-venv...",
-          "end_line": 76,
+          "end_line": 78,
           "file": "Projects/Apprentice/Apprentice_Lessons_Learned.md",
           "id": "LL-27",
-          "line_range": "#L71-L76",
+          "line_range": "#L73-L78",
           "location": "main",
           "scope": "",
-          "start_line": 71,
+          "start_line": 73,
           "tier": "TIER0",
           "title": "Sidecar plugin architectures drift toward overlapping monolithic tools, bloated prompt surfaces, and... (`2026-11-27`)",
           "touched_files": [
@@ -754,6 +767,24 @@
             "core.py",
             "planner.py",
             "read_pipeline.py"
+          ]
+        },
+        {
+          "archetype": "trap",
+          "capsule_1line": "Mid-Deep sessions logged 0.0s GPU across 176 MCP calls despite ONLINE_READY and SECOND-EYES hook banners... -> Default resolve_gpu_gate() to auto (invalid non-empty fails closed to ask), preserve chronological LRU order via _merge_recent_ids (never alphabetical sort on session_ids/owned_job_ids), persist atomic _host_gate.json for Turn-1 Light/Fast/unknown cutoff and Mid-Deep auto-resume (honoring explicit 0gpu declined=True), key ask-mode...",
+          "end_line": 72,
+          "file": "Projects/Apprentice/Pages/Apprentice_Lessons_Vol_03.md",
+          "id": "LL-31",
+          "line_range": "#L68-L72",
+          "location": "main",
+          "scope": "apprentice:mode2_auto_gpu_gate",
+          "start_line": 68,
+          "tier": "TIER2",
+          "title": "Mid-Deep sessions logged 0.0s GPU across 176 MCP calls despite ONLINE_READY and SECOND-EYES hook banners... (`2026-11-29`)",
+          "touched_files": [
+            "AGENTS.md",
+            "hook.py",
+            "install.sh"
           ]
         },
         {
@@ -1124,8 +1155,8 @@
           ]
         }
       ],
-      "proj_avg_doc_len": 232.56,
-      "proj_total_docs": 32,
+      "proj_avg_doc_len": 233.3,
+      "proj_total_docs": 33,
       "project": "Apprentice"
     },
     "Brand": {
@@ -3443,12 +3474,12 @@
     "Projects/Apprentice/Apprentice.md": {
       "lines": 248,
       "sections": 0,
-      "sha256": "902213124c06c6d2"
+      "sha256": "7dc0a1410aeb1c79"
     },
     "Projects/Apprentice/Apprentice_Lessons_Learned.md": {
-      "lines": 83,
+      "lines": 85,
       "sections": 3,
-      "sha256": "e7ce16dbbd9244a7"
+      "sha256": "39276971d3e68be9"
     },
     "Projects/Apprentice/Apprentice_Playbooks.md": {
       "lines": 33,
@@ -3458,7 +3489,7 @@
     "Projects/Apprentice/Apprentice_Software.md": {
       "lines": 184,
       "sections": 0,
-      "sha256": "be07cd3718f1f03d"
+      "sha256": "f316f7d50432c45a"
     },
     "Projects/Apprentice/Archive/Apprentice_Lessons_Archive.md": {
       "lines": 109,
@@ -3476,9 +3507,9 @@
       "sha256": "3d91e2f6a1be296c"
     },
     "Projects/Apprentice/Pages/Apprentice_Lessons_Vol_03.md": {
-      "lines": 66,
-      "sections": 9,
-      "sha256": "77624142458053a7"
+      "lines": 72,
+      "sections": 10,
+      "sha256": "0902253c53c76856"
     },
     "Projects/Brand/Brand.md": {
       "lines": 138,
@@ -3676,7 +3707,7 @@
       "sha256": "c9fd0f112f120949"
     }
   },
-  "total_docs": 131,
+  "total_docs": 132,
   "vectors_cache_rel": ".cache/Alchemical-3D_scoring_vectors.json",
-  "vectors_digest": "15fd19ca1f3fb7af"
+  "vectors_digest": "3c285aa62a1b2467"
 }
