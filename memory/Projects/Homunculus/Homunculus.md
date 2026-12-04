@@ -204,8 +204,8 @@ Repository: Homunculus | HEAD SHA: f58cff7eb1d0 | Tree Hash: ce51732b594d
 ## Session Handoff
 <!-- SESSION-HANDOFF:START -->
 - **Updated:** `2026-12-04`
-- **HEAD SHA:** `f58cff7`
-- **Summary:** Completed P0-P4 Homunculus v2 detox, orphan/dead-script removal, Homunculus repo modernization (f58cff7: 0/86 portability, 21/21 unit tests, plugin re-synced), and refreshed all Obsidian visual directory trees + AUTO-TREE blocks.
+- **Summary:** Enabled dedicated CPU Nomic Embed v1.5 (homunculus-embed.service on :8085, 0 VRAM), hardened embeddings.py/recall.py/fts_index.py (adaptive cosine filter, Nomic prefixes, N1 hyphenated IDs, query-first fail-fast, NaN/corrupt-blob guards, archive opt-in weight), and red-team hardened Antigravity/Claude hook.py + hooks.json.template (once-per-conversation banner dedup, Windows-safe hook exec, 14/14 CoreGuard attack vectors blocked). Verified 24/24 unit tests, 0/86 portability, 33/33 Suite 2, Apprentice 26-vector [GATE: PASS] (+0.1%), 3/3 Suite 3 cold-agent coexistence, and 2/2 live agy hook red-team tests.
 - **Next Steps:**
-- System clean and ready for normal v2 day-to-day engineering work
+- Commit and push hardened Homunculus v2 hook/memory changes and Engineering embedding configs
+- Start fresh agy session so live MCP server reloads schema v3 cleanly
 <!-- SESSION-HANDOFF:END -->

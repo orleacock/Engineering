@@ -4,6 +4,12 @@
   "memory_mode": "obsidian",
   "memory_dir": "memory",
   "study_briefs_dir": "study_briefs",
+  "embeddings": {
+    "enabled": true,
+    "endpoint": "http://127.0.0.1:8085/v1/embeddings",
+    "model": "text-embedding-nomic-embed-text-v1.5",
+    "timeout_s": 5.0
+  },
   "visual_studio": {
     "enabled": true,
     "default_format": "svg",

@@ -46,7 +46,9 @@ last_synced: "2026-12-04"
 
 <!-- SESSION-HANDOFF:START -->
 - **Updated:** `2026-12-04`
-- **Summary:** Retired dead v0.3.8 workstation scripts (`h_sudo.sh`, `benchmark_homunculus.py`, `snapshot_homunculus_version.py`, `version_manager.py`, `verified_fastpath.py`) and updated `bootstrap_workstation.sh` and git boundary hooks cleanly to Homunculus v2.
+- **Summary:** Deployed isolated CPU-only homunculus-embed.service (systemd --user on 127.0.0.1:8085, ~/.local/share/homunculus/embed-runtime, 284 MB RAM, 0 MiB VRAM), enabled Nomic Embed across ~/.homunculus.json, Projects/.homunculus.json, Engineering/.homunculus.json and umbrella_configs templates, and verified bootstrap_workstation.sh --check (0 errors) plus live fallback recovery (8.46 ms stopped -> 23.84 ms restarted, 141/141 vectors preserved).
+- **Next Steps:**
+- Commit and push Engineering .homunculus.json + umbrella_configs + refreshed handoffs
 <!-- SESSION-HANDOFF:END -->
 
 ---
