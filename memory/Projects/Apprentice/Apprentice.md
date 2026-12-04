@@ -5,14 +5,14 @@ compartment: "public"
 project_type: "software"
 status: "active"
 local_path: "../../Alchemical3D/Apprentice"
-repo_head_sha: "5dbdb61a71e1"
-tree_hash: "9c638604c5d0"
-checkpoint_head_sha: "5dbdb61a71e1"
-checkpoint_tree_hash: "9c638604c5d0"
+repo_head_sha: "8042bdd2a0e6"
+tree_hash: "b18c58046b8a"
+checkpoint_head_sha: "113b0b300ef6"
+checkpoint_tree_hash: "b18c58046b8a"
 checkpoint_worktree: "clean"
 task_umbrella: "../../Tasks/Alchemical-3D_Tasks.md"
-last_synced: "2026-11-29"
-checkpoint_lessons_digest: "96445f2121add210"
+last_synced: "2026-12-03"
+checkpoint_lessons_digest: "501a1c8a6e1b261d"
 ---
 
 # Apprentice — Project Hub Dossier
@@ -55,14 +55,15 @@ checkpoint_lessons_digest: "96445f2121add210"
 > **Turn-1 Cold-Resume Rule**: When resuming `Apprentice` after a break, verify `Checkpoint Provenance` against the live repository (`sync_memory.py --memory-root <memory_root> --project Apprentice --kickstart`), surface the **Where We Stopped** summary and **Next Session Kickstart & Discussion Points** to the user, and confirm alignment before mutating files. Overwrite this block in place at session wrap-up (`--save-handoff`; supports detailed `500–800+ word` stopping context and `Project State Ledger` snapshots without growing the file over time).
 
 <!-- SESSION-HANDOFF:START -->
-- **Last Session Timestamp**: `2026-11-29`
-- **Checkpoint Provenance**: `HEAD SHA: 5dbdb61a71e1` | `Tree Hash: 9c638604c5d0` | `Worktree: clean` | `Last Verification: 5dbdb61 | SBX-20261129_182813-bd8ab7e1 PASS (3/3 controls, 4/4 +faults, 0 host mutations) | 189/189 unittest OK | live B60 GPU Second-Eyes SPR-697cce10 18.45s +52.4K tok 100% VRF | AGENTS 780/800B | SKILL 2262/2300B | prod_loc 10616/11000L | BASELINE SEAL OK | BOUNDARY_CLEAN | install.sh OK`
+- **Last Session Timestamp**: `2026-12-03`
+- **Checkpoint Provenance**: `HEAD SHA: 113b0b300ef6` | `Tree Hash: b18c58046b8a` | `Worktree: clean` | `Last Verification: 257/257 PASS | LL-38 | 12-config Tier S sweep (81.2% read recall, 95.0% VRF, 100% bug/clean/INJ, +3.32-3.37 GiB VRAM) | [BASELINE SEAL OK] | BOUNDARY_CLEAN | 0/297 portability | 0/18 docs`
 - **Where We Stopped (Verified State & Context)**:
-  Shipped Option A Mode-2 auto GPU gate + 4 root fixes at 5dbdb61 (recency LRU session_ids, default gpu_gate=auto with Turn-1 _host_gate.json Light/Fast cutoff & Mid-Deep auto-resume, repeated per-session ask rebind, AGENTS.md 780B GPU AUTO) and synced live Antigravity plugin via install.sh
-- **Active Project State Ledger & Blockers**: None
+  Committed 4-wave AI update package (bb6fc49), graduated 8 GB Tier S strategy + tier_s/tier_m benchmark continuity (344d56e), and aligned Tier S docs, 257 test count, and benchmark commands (113b0b3); 3 commits ahead of origin/main (99d623f), not pushed
+- **Active Project State Ledger & Blockers**: None (Homunculus doc-and-card-studio GFM spacing WIP parked cleanly in git stash@{0} at b783512; seal PASS)
 - **Next Session Kickstart & Discussion Points**:
-  1. Verify automatic Turn-1 B60 GPU engagement on next fresh Mid-Deep session (0 ask-first) and monitor daily Wave 3B telemetry; begin Tier S sprint or Wave 4 Tier L when prioritized
-- **Open Discussion / Alignment Questions**: Cleared 0.0s GPU root cause permanently across sprint.py, hook.py, AGENTS.md, SKILL.md, and live Antigravity plugin install
+  1. Diagnose Tier S TS_R04 75% VRF / 81.2% read-recall gap or benchmark additional 8 GB models on :8081
+  2. Optional: push bb6fc49..113b0b3 / tag r1.0.2 when ready
+  3. Local /dev/tty: finish & seal Homunculus stash@{0} GFM alert spacing PR
 <!-- SESSION-HANDOFF:END -->
 
 ---
@@ -71,7 +72,7 @@ checkpoint_lessons_digest: "96445f2121add210"
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: Apprentice | HEAD SHA: 5dbdb61a71e1 | Tree Hash: 9c638604c5d0
+Repository: Apprentice | HEAD SHA: 8042bdd2a0e6 | Tree Hash: b18c58046b8a
   apprentice/
   apprentice/tiers/
   apprentice/tiers/__init__.py
@@ -82,11 +83,13 @@ Repository: Apprentice | HEAD SHA: 5dbdb61a71e1 | Tree Hash: 9c638604c5d0
   apprentice/tiers/tier_s.py
   apprentice/__init__.py
   apprentice/__main__.py
+  apprentice/backend_probes.py
   apprentice/backends.py
   apprentice/capabilities.py
   apprentice/core.py
   apprentice/draft_engine.py
   apprentice/extractors.py
+  apprentice/gpu_probe.py
   apprentice/grounding.py
   apprentice/hook.py
   apprentice/mcp_stdio.py
@@ -110,6 +113,9 @@ Repository: Apprentice | HEAD SHA: 5dbdb61a71e1 | Tree Hash: 9c638604c5d0
   benchmarks/fixtures/docs/hardware_bom.md
   benchmarks/fixtures/docs/print_settings.md
   benchmarks/results/
+  benchmarks/results/compare_20261130_190058_gemma-4-26b-a4b-it-ud_q4_k_xl_Q4_K_XL_aa3dcac_vs_arc_b60_vulkan_f16_kv_49k_h5_slim_8566fb3_gemma4_ud_q4_k_xl/
+  benchmarks/results/compare_20261130_190058_gemma-4-26b-a4b-it-ud_q4_k_xl_Q4_K_XL_aa3dcac_vs_arc_b60_vulkan_f16_kv_49k_h5_slim_8566fb3_gemma4_ud_q4_k_xl/comparison_summary.json
+  benchmarks/results/compare_20261130_190058_gemma-4-26b-a4b-it-ud_q4_k_xl_Q4_K_XL_aa3dcac_vs_arc_b60_vulkan_f16_kv_49k_h5_slim_8566fb3_gemma4_ud_q4_k_xl/metrics_ledger.txt
   benchmarks/results/compare_arc_b60_vulkan_f16_kv_49k_h5_slim_29b416c_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/
   benchmarks/results/compare_arc_b60_vulkan_f16_kv_49k_h5_slim_29b416c_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/chart1_speed_wallclock_reasoning.png
   benchmarks/results/compare_arc_b60_vulkan_f16_kv_49k_h5_slim_29b416c_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/chart1_speed_wallclock_reasoning.svg
@@ -227,11 +233,6 @@ Repository: Apprentice | HEAD SHA: 5dbdb61a71e1 | Tree Hash: 9c638604c5d0
   benchmarks/results/h2h_arc_b60_qwen36_f16_vs_latest_9070xt/chart3_flat_relative_performance_scorecard.svg
   benchmarks/results/h2h_arc_b60_qwen36_f16_vs_latest_9070xt/comparison_summary.json
   benchmarks/results/h2h_arc_b60_qwen36_f16_vs_latest_9070xt/metrics_ledger.txt
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_golden/
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_golden/chart1_speed_wallclock_reasoning.png
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_golden/chart1_speed_wallclock_reasoning.svg
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_golden/chart2_efficiency_accuracy_comparison.png
-  benchmarks/results/h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_golden/chart2_efficiency_accuracy_comparison.svg
   ... (truncated at 160 entries)
 ```
 <!-- AUTO-TREE:END -->

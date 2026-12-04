@@ -43,6 +43,56 @@ from pathlib import Path
 repo = Path(sys.argv[1]).resolve()
 python_bin = sys.argv[2]
 
+# Homunculus v2 Fast-Path (preferred whenever ~/.gemini/config/plugins/homunculus is installed)
+v2_plugin = Path(os.environ.get("HOMUNCULUS_INSTALLED_ROOT", "") or (Path.home() / ".gemini" / "config" / "plugins" / "homunculus")).expanduser().resolve()
+if (v2_plugin / "homunculus" / "__init__.py").is_file():
+    if str(v2_plugin) not in sys.path:
+        sys.path.insert(0, str(v2_plugin))
+    safety_cfg = os.environ.get("HOMUNCULUS_BOUNDARY_CONFIG", "").strip()
+    if not safety_cfg:
+        for cand in (
+            repo / "homunculus_safety.json",
+            repo.parent / "homunculus_safety.json",
+            Path.home() / "Projects" / "Engineering" / "homunculus_safety.json",
+        ):
+            if cand.is_file():
+                safety_cfg = str(cand.resolve())
+                break
+    from homunculus.safety import scan_staged
+    bnd = scan_staged(repo, safety_config=safety_cfg or None)
+    if bnd.get("exit_code", 0) != 0:
+        print(f"[BLOCKED] Homunculus v2 pre-commit boundary violation in {repo.name}:", file=sys.stderr)
+        for item in bnd.get("findings", []):
+            print(f"  {item}", file=sys.stderr)
+        sys.exit(int(bnd.get("exit_code", 1)))
+
+    # If staged files touch <memory_root>, run fast v2 dynamic memory hygiene check (fail on errors only).
+    staged_v2 = subprocess.check_output(
+        ["git", "-C", str(repo), "-c", "core.quotePath=false", "diff", "--cached", "--name-only"],
+        text=True,
+        errors="replace",
+    ).splitlines()
+    from homunculus.config import resolve_memory_root
+    mem_v2 = resolve_memory_root(repo)
+    if mem_v2 is not None and mem_v2.is_dir():
+        try:
+            rel_raw = mem_v2.resolve().relative_to(repo).as_posix().rstrip("/")
+            mem_rel_v2 = "" if rel_raw == "." else rel_raw
+            in_repo_v2 = True
+        except ValueError:
+            mem_rel_v2 = ""
+            in_repo_v2 = False
+        if in_repo_v2 and any((not mem_rel_v2 or p == mem_rel_v2 or p.startswith(f"{mem_rel_v2}/")) for p in staged_v2):
+            from homunculus.memory import audit_vault
+            aud = audit_vault(mem_v2)
+            if int(aud.get("error_count", 0)) > 0:
+                print(f"[BLOCKED] Homunculus v2 memory hygiene error(s) in {mem_v2}:", file=sys.stderr)
+                for f in aud.get("findings", []):
+                    if f.get("severity") == "error":
+                        print(f"  [{f.get('code')}] {f.get('file')}: {f.get('detail')}", file=sys.stderr)
+                sys.exit(1)
+    sys.exit(0)
+
 def resolve_homunculus_root() -> Path | None:
     env_root = os.environ.get("HOMUNCULUS_ROOT", "").strip()
     if env_root and Path(env_root).is_dir():

@@ -6,12 +6,12 @@ project_type: "software"
 status: "v0.3.8 Graduated Baseline (03afb8c86cf3, BMK-20261119_140039-cbdb27bc)"
 local_path: "/home/orin/Projects/Alchemical3D/Homunculus"
 repo_head_sha: "b78351274d2b"
-tree_hash: "b6b8ac5ad1cf"
+tree_hash: "f2be16277e01"
 checkpoint_head_sha: "b78351274d2b"
 checkpoint_tree_hash: "b6b8ac5ad1cf"
 checkpoint_worktree: "clean"
 task_umbrella: "../../Tasks/Alchemical-3D_Tasks.md"
-last_synced: "2026-11-29"
+last_synced: "2026-12-03"
 checkpoint_lessons_digest: "d8395d93bee58f41"
 ---
 
@@ -70,14 +70,20 @@ Part of the [`README.md`](../../README.md)
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: Homunculus | HEAD SHA: b78351274d2b | Tree Hash: b6b8ac5ad1cf
+Repository: Homunculus | HEAD SHA: 117935fcbc74 | Tree Hash: f2be16277e01
+  .gitignore
+  HOMUNCULUS_START_HERE.md
+  HOMUNCULUS_UPDATE.md
+  LICENSE.md
+  README.md
   adapters/
+  adapters/.gitkeep
   adapters/agents_md/
   adapters/agents_md/AGENTS.md
   adapters/agents_md/README.md
   adapters/antigravity/
-  adapters/antigravity/hooks.json
   adapters/antigravity/README.md
+  adapters/antigravity/hooks.json
   adapters/claude_code/
   adapters/claude_code/CLAUDE.md
   adapters/claude_code/README.md
@@ -85,24 +91,11 @@ Repository: Homunculus | HEAD SHA: b78351274d2b | Tree Hash: b6b8ac5ad1cf
   adapters/claude_cowork/
   adapters/claude_cowork/README.md
   adapters/cursor/
+  adapters/cursor/README.md
   adapters/cursor/rules/
   adapters/cursor/rules/homunculus-co-engineering-partner.mdc
   adapters/cursor/rules/homunculus-data-and-credential-safety.mdc
   adapters/cursor/rules/homunculus-verifiable-accuracy.mdc
-  adapters/cursor/README.md
-  addons/
-  addons/author-voice-cadence/
-  addons/author-voice-cadence/corpus_inbox/
-  addons/author-voice-cadence/scripts/
-  addons/author-voice-cadence/scripts/extract_voice_cadence.py
-  addons/author-voice-cadence/templates/
-  addons/author-voice-cadence/templates/Cadence_Report_Template.md
-  addons/author-voice-cadence/templates/Voice_Profile_Template.md
-  addons/author-voice-cadence/SKILL.md
-  addons/hardware-cad-inspector/
-  addons/hardware-cad-inspector/scripts/
-  addons/hardware-cad-inspector/scripts/inspect_hardware_ecosystem.py
-  addons/hardware-cad-inspector/SKILL.md
   docs/
   docs/Capabilities_and_Architecture_Guide.md
   docs/Commands_and_Prompts_Reference.md
@@ -111,76 +104,121 @@ Repository: Homunculus | HEAD SHA: b78351274d2b | Tree Hash: b6b8ac5ad1cf
   docs/Memory_Setup_README.md
   docs/Quick_Start_and_Setup_Guide.md
   docs/Release_and_Community_Guide.md
-  hooks/
-  hooks/hooks.json
-  rules/
-  rules/co-engineering-partner.md
-  rules/data-and-credential-safety.md
-  rules/verifiable-accuracy.md
+  homunculus/
+  homunculus/__init__.py
+  homunculus/__main__.py
+  homunculus/_compat_paths.py
+  homunculus/claims/
+  homunculus/claims/__init__.py
+  homunculus/claims/_engine.py
+  homunculus/claims/verify.py
+  homunculus/config.py
+  homunculus/hook.py
+  homunculus/mcp_stdio.py
+  homunculus/memory/
+  homunculus/memory/__init__.py
+  homunculus/memory/embeddings.py
+  homunculus/memory/fts_index.py
+  homunculus/memory/hygiene.py
+  homunculus/memory/migrate.py
+  homunculus/memory/recall.py
+  homunculus/memory/store.py
+  homunculus/memory/tree.py
+  homunculus/packs/
+  homunculus/packs/__init__.py
+  homunculus/safety/
+  homunculus/safety/__init__.py
+  homunculus/safety/_boundary_engine.py
+  homunculus/safety/_portability_engine.py
+  homunculus/safety/boundary.py
+  homunculus/safety/portability.py
+  homunculus/sandbox/
+  homunculus/sandbox/__init__.py
+  homunculus/sandbox/_runner_engine.py
+  homunculus/sandbox/runner.py
+  install.ps1
+  install.sh
+  plugin/
+  plugin/claude_hooks.json.template
+  plugin/hooks.json.template
+  plugin/mcp_config.json.template
+  plugin/plugin.json
+  plugin/rules/
+  plugin/rules/homunculus.md
   scripts/
-  scripts/audit_data_boundary.py
-  scripts/audit_portability.py
-  scripts/build_adapters.py
-  scripts/homunculus_paths.py
-  scripts/kernel_seal.json
-  scripts/memory_gateway.py
-  scripts/script_contracts.json
+  scripts/.gitkeep
+  scripts/install.py
   skills/
+  skills/.gitkeep
   skills/claim-verification/
   skills/claim-verification/scripts/
-  skills/claim-verification/scripts/verify_claims.py
-  skills/claim-verification/SKILL.md
+  skills/core/
+  skills/core/claim-verification/
+  skills/core/claim-verification/SKILL.md
+  skills/core/engineering-sandbox/
+  skills/core/engineering-sandbox/SKILL.md
+  skills/core/pre-commit-gate/
+  skills/core/pre-commit-gate/SKILL.md
+  skills/core/project-memory/
+  skills/core/project-memory/SKILL.md
+  skills/core/skill-architect/
+  skills/core/skill-architect/SKILL.md
+  skills/core/subagent-orchestrator/
+  skills/core/subagent-orchestrator/SKILL.md
   skills/doc-and-card-studio/
-  skills/doc-and-card-studio/references/
-  skills/doc-and-card-studio/references/doc_templates.md
   skills/doc-and-card-studio/scripts/
-  skills/doc-and-card-studio/scripts/audit_repo_docs.py
-  skills/doc-and-card-studio/scripts/format_image.py
-  skills/doc-and-card-studio/SKILL.md
   skills/engineering-sandbox/
-  skills/engineering-sandbox/references/
-  skills/engineering-sandbox/references/frame_playbooks.md
   skills/engineering-sandbox/scripts/
-  skills/engineering-sandbox/scripts/sandbox_runner.py
-  skills/engineering-sandbox/SKILL.md
   skills/memory-hygiene/
   skills/memory-hygiene/scripts/
-  skills/memory-hygiene/scripts/audit_memory_hygiene.py
-  skills/memory-hygiene/SKILL.md
-  skills/pre-commit-gate/
-  skills/pre-commit-gate/SKILL.md
+  skills/packs/
+  skills/packs/hardware/
+  skills/packs/hardware/hardware-cad-inspector/
+  skills/packs/hardware/hardware-cad-inspector/SKILL.md
+  skills/packs/hardware/hardware-cad-inspector/scripts/
+  skills/packs/hardware/hardware-cad-inspector/scripts/inspect_hardware_ecosystem.py
+  skills/packs/learning/
+  skills/packs/learning/teach-me/
+  skills/packs/learning/teach-me/SKILL.md
+  skills/packs/learning/teach-me/references/
+  skills/packs/learning/teach-me/references/brief_authoring_playbook.md
+  skills/packs/learning/teach-me/scripts/
+  skills/packs/learning/teach-me/scripts/teach_brief.py
+  skills/packs/studio/
+  skills/packs/studio/doc-and-card-studio/
+  skills/packs/studio/doc-and-card-studio/SKILL.md
+  skills/packs/studio/doc-and-card-studio/references/
+  skills/packs/studio/doc-and-card-studio/references/doc_templates.md
+  skills/packs/studio/doc-and-card-studio/scripts/
+  skills/packs/studio/doc-and-card-studio/scripts/audit_repo_docs.py
+  skills/packs/studio/doc-and-card-studio/scripts/format_image.py
+  skills/packs/studio/visual-studio/
+  skills/packs/studio/visual-studio/SKILL.md
+  skills/packs/studio/visual-studio/scripts/
+  skills/packs/studio/visual-studio/scripts/render_diagram.py
+  skills/packs/voice/
+  skills/packs/voice/author-voice-cadence/
+  skills/packs/voice/author-voice-cadence/SKILL.md
+  skills/packs/voice/author-voice-cadence/corpus_inbox/
+  skills/packs/voice/author-voice-cadence/corpus_inbox/.gitkeep
+  skills/packs/voice/author-voice-cadence/scripts/
+  skills/packs/voice/author-voice-cadence/scripts/extract_voice_cadence.py
+  skills/packs/voice/author-voice-cadence/templates/
+  skills/packs/voice/author-voice-cadence/templates/Cadence_Report_Template.md
+  skills/packs/voice/author-voice-cadence/templates/Voice_Profile_Template.md
   skills/project-memory/
   skills/project-memory/scripts/
-  skills/project-memory/scripts/sync_memory.py
-  skills/project-memory/SKILL.md
   skills/skill-architect/
-  skills/skill-architect/references/
-  skills/skill-architect/references/cleanup_and_builder_walkthroughs.md
-  skills/skill-architect/references/ring0_sudo_protocol.md
   skills/skill-architect/scripts/
-  skills/skill-architect/scripts/audit_skill_hygiene.py
-  skills/skill-architect/SKILL.md
-  skills/subagent-orchestrator/
-  skills/subagent-orchestrator/references/
-  skills/subagent-orchestrator/references/oracle_cli_cheatsheet.md
-  skills/subagent-orchestrator/references/orchestration_playbooks.md
-  skills/subagent-orchestrator/SKILL.md
   skills/teach-me/
-  skills/teach-me/references/
-  skills/teach-me/references/brief_authoring_playbook.md
   skills/teach-me/scripts/
-  skills/teach-me/scripts/teach_brief.py
-  skills/teach-me/SKILL.md
-  skills/visual-studio/
-  skills/visual-studio/scripts/
-  skills/visual-studio/scripts/render_diagram.py
-  skills/visual-studio/SKILL.md
   templates/
+  templates/.gitkeep
   templates/community_sdk/
-  templates/community_sdk/addon_skeleton/
-  templates/community_sdk/addon_skeleton/SKILL.md
   templates/community_sdk/Addon_Memory_Integration_Playbook.md
   templates/community_sdk/README.md
+  templates/community_sdk/addon_skeleton/
+  templates/community_sdk/addon_skeleton/SKILL.md
   templates/diagrams/
   templates/diagrams/Diagram_Blueprints/
   templates/diagrams/Diagram_Blueprints/Benchmark_Progression_Dashboard_Blueprint.md
@@ -190,6 +228,7 @@ Repository: Homunculus | HEAD SHA: b78351274d2b | Tree Hash: b6b8ac5ad1cf
   templates/diagrams/Diagram_Blueprints/Layered_Architecture_Blueprint.md
   templates/diagrams/Diagram_Blueprints/Spatial_Topology_Blueprint.md
   templates/diagrams/Diagram_Palettes.json
+  templates/homunculus_safety.example.json
   templates/hooks/
   templates/hooks/post-worktree-sync.sh
   templates/hooks/pre-commit.sh
@@ -211,24 +250,12 @@ Repository: Homunculus | HEAD SHA: b78351274d2b | Tree Hash: b6b8ac5ad1cf
   templates/memory/Project_Software.md
   templates/memory/Quarantine_Note.md
   templates/memory/Task_Umbrella.md
-  templates/homunculus_safety.example.json
   tests/
-  tests/test_adapters.py
-  tests/test_claim_verification.py
-  tests/test_core_skills.py
-  tests/test_data_safety.py
-  tests/test_foundation.py
-  tests/test_project_memory.py
-  tests/test_teach_me.py
-  tests/test_v030_memory_platform.py
-  tests/test_v037_memory_hygiene.py
-  tests/test_v038_option_d_plus.py
-  .gitignore
-  HOMUNCULUS_START_HERE.md
-  install.ps1
-  install.sh
-  LICENSE.md
-  README.md
+  tests/.gitkeep
+  tests/test_v2_phase1_core_guard.py
+  tests/test_v2_phase2_memory.py
+  tests/test_v2_phase3_engines_mcp.py
+  tests/test_v2_phase4_packaging.py
 ```
 <!-- AUTO-TREE:END -->
 
@@ -278,14 +305,12 @@ Repository: Homunculus | HEAD SHA: b78351274d2b | Tree Hash: b6b8ac5ad1cf
 
 ## 🚀 Session Handoff & Multi-Session Kickstart (`SESSION-HANDOFF`)
 <!-- SESSION-HANDOFF:START -->
-- **Last Session Timestamp**: `2026-11-29`
-- **Checkpoint Provenance**: `HEAD SHA: b78351274d2b` | `Tree Hash: b6b8ac5ad1cf` | `Worktree: clean` | `Last Verification: b783512 | SBX-20261129_164147-2cbba68b PASS (3/3 controls, 3/3 +faults, 0 host mutations) | 97/97 unittest OK (40.377s) | audit_skill_hygiene 0 defects | audit_portability 114 files 0 violations | BOUNDARY_CLEAN | audit_repo_docs 62 files 0 issues | verify-seal PASS (Sealed: True, Seal Signing: required, Leased: 0)`
-- **Where We Stopped (Verified State & Context)**:
-  Decoupled legacy Apprentice sidecar ledger references from Homunculus Ring-0 rules/co-engineering-partner.md (#L29, #L47; -227 B), rebuilt 12 reference adapters (AGENTS.md 14,826/22,500 B), and re-sealed Ring 0 via local /dev/tty OpenSSH h-sudo seal at b783512
-- **Active Project State Ledger & Blockers**: None
-- **Next Session Kickstart & Discussion Points**:
-  1. Optional Phase 6 Visual Studio advancements when needed
-- **Open Discussion / Alignment Questions**: sync_memory.py script:apprentice Option D+ migrator and test_v038_option_d_plus intentionally retained for vault backwards compatibility
+- **Updated:** `2026-12-03`
+- **HEAD SHA:** `117935f`
+- **Summary:** Promoted Homunculus v2.0.0-alpha.1 (117935f) from v2-remodel to main, re-synced locked Antigravity plugin from Alchemical3D/Homunculus, removed temporary Homunculus-v2 worktree, and verified 20/20 unit tests plus 7/7 Day2Day E2E coexistence with Apprentice 1.0.1 (26-vector [GATE: PASS]).
+- **Next Steps:**
+- Fix 7 legacy homunculus_paths / memory_gateway imports across the 5 optional pack scripts in skills/packs/*/scripts/ so homunculus_audit(mode='portability') passes 0/118
+- Consider pushing Apprentice main (8042bdd) when ready
 <!-- SESSION-HANDOFF:END -->
 
 ## 🎯 Active Tasks

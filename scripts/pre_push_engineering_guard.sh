@@ -19,6 +19,24 @@ else
     exit 1
 fi
 
+# Homunculus v2 Fast-Path (preferred whenever ~/.gemini/config/plugins/homunculus is installed)
+V2_PLUGIN="${HOMUNCULUS_INSTALLED_ROOT:-${HOME}/.gemini/config/plugins/homunculus}"
+if [[ -f "${V2_PLUGIN}/homunculus/safety/_boundary_engine.py" ]]; then
+    if [[ -z "${HOMUNCULUS_BOUNDARY_CONFIG:-}" ]]; then
+        if [[ -f "${REPO_ROOT}/homunculus_safety.json" ]]; then
+            export HOMUNCULUS_BOUNDARY_CONFIG="${REPO_ROOT}/homunculus_safety.json"
+        elif [[ -f "${HOME}/Projects/Engineering/homunculus_safety.json" ]]; then
+            export HOMUNCULUS_BOUNDARY_CONFIG="${HOME}/Projects/Engineering/homunculus_safety.json"
+        fi
+    fi
+    exec env PYTHONPATH="${V2_PLUGIN}" "$PYTHON_BIN" -B -c \
+        "import sys; from homunculus.safety import _boundary_engine as eng; sys.exit(eng.main(sys.argv[1:]))" \
+        --repo "$REPO_ROOT" \
+        --push-stdin \
+        --remote-name "${1:-origin}" \
+        --remote-url "${2:-}"
+fi
+
 HOMUNCULUS_ROOT="$("$PYTHON_BIN" - "$REPO_ROOT" << 'PY'
 import json, os, sys
 from pathlib import Path

@@ -1,5 +1,5 @@
 {
-  "avg_doc_len": 237.51,
+  "avg_doc_len": 233.53,
   "compartment": "cleanroom",
   "decision_profile_tier0": [
     "1. **Accuracy & Truth (`#1`)**: Source-verified facts, dimensional math, and structural integrity supersede all else. Never trade truth or disable `verify_claims.py` for speed.",
@@ -12,7 +12,7 @@
     "- **`TIER0`\u2013`TIER5` Memory Gravity**: Organize lessons by importance (`TIER0` pinned laws/repeat offenders $\\rightarrow$ `TIER1` subsystem invariants $\\rightarrow$ `TIER2` active dev-cycle full-context window $\\le 12$ unscoped / $\\le 6$ per-scope / $\\le 30$ total across paginated `Pages/*_Vol_NN.md` + `Host_Runtime/` Shelf 1B $\\rightarrow$ `TIER3`..."
   ],
   "entity": "Alchemical-3D",
-  "last_synced": "2026-11-29",
+  "last_synced": "2026-12-03",
   "projects": {
     "A3DP_Gantry_Assembly": {
       "compartment": "public",
@@ -508,19 +508,50 @@
             "_host_gate.json",
             "install.sh"
           ]
+        },
+        {
+          "governing_lls": [
+            "LL-32"
+          ],
+          "must_keep": "Fail-closed unrepresented_files (any(ln.strip()) check); 0-GPU backstop (slice-boundary & secret-redaction safe, no fabricated hits); 1-file 4800B/8-item parity; <=1200B/<=12-row table grace with real separator",
+          "retired_bloat": "Relaxing host trust on partial summaries; flat 4800B multi-file caps; silent coverage=complete when requested files return 0 blocks",
+          "scope": "",
+          "subsystem": "Multi-File Grounding & Hunk Budget (B1-F1..F4)",
+          "tier": "TIER1",
+          "touched_files": [
+            "Apprentice_Software.md",
+            "core.py",
+            "grounding.py",
+            "test_b1_multifile_and_table_grounding.py"
+          ]
+        },
+        {
+          "governing_lls": [
+            "LL-33"
+          ],
+          "must_keep": "Compaction reset & GENERIC spoof immunity on latest_ctx_tokens; <16KB memory & active project hubs exempt; /brain/ excluded from scratch_drafts; case-insensitive MEDIA_EXEMPT_EXTS; >=2-slot gate & cooldown on parallel hint; [APPRENTICE READY] priority preserved",
+          "retired_bloat": "Blanket /memory/ and /.system_generated/ exemptions regardless of file size; binary PNG reads triggering wide-read nudges; unguarded silent high-context commits",
+          "scope": "",
+          "subsystem": "Hook Telemetry, Context Compact & Parallel Routing (B2/B3/B4)",
+          "tier": "TIER1",
+          "touched_files": [
+            "Apprentice_Software.md",
+            "hook.py",
+            "test_b234_hook_hardening.py"
+          ]
         }
       ],
       "lessons": [
         {
           "archetype": "dead-end",
           "capsule_1line": "[DEAD-END] Pre-v3.0 monolithic sidecar design combined restrictive Two-Posture host-tier byte walls (<25KB / 4-sliver... -> Default all 4 tools to fast STANDARD with structured JSON + <1ms deterministic line-anchor/quote verification (including ordered elided-segment matching), never clamp compact GPU models to CPU defaults, and preserve deep-search lineage: trace cross-cutting pre-v3.0 lessons via Principles PRIN-06, PRIN-08, PRIN-09 (--trace-lineage)...",
-          "end_line": 64,
+          "end_line": 73,
           "file": "Projects/Apprentice/Apprentice_Lessons_Learned.md",
           "id": "LL-03",
-          "line_range": "#L59-L64",
+          "line_range": "#L68-L73",
           "location": "main",
           "scope": "",
-          "start_line": 59,
+          "start_line": 68,
           "tier": "TIER2",
           "title": "Pre-v3.0 monolithic sidecar design combined restrictive Two-Posture host-tier byte walls (<25KB / 4-sliver... (`2026-11-19`)",
           "touched_files": [
@@ -533,13 +564,13 @@
         {
           "archetype": "trap",
           "capsule_1line": "Parallel same-turn async_job=True and collect MCP calls stalled 45-50s behind blocking reads on Frontier... -> Keep ThreadPoolExecutor(max_workers=4) tools/call dispatch with locked _write_reply() (no unlocked tracking set), keep inline initialize/ping ordering, surface tasks=[<= max_slots sync] / async_job=True, and route scratch-script nudges to apprentice_draft (verified 406.22s Frontier SUCCESS, -37.1% MCP wait) (`apprentice/mcp_stdio.py`...",
-          "end_line": 71,
+          "end_line": 80,
           "file": "Projects/Apprentice/Apprentice_Lessons_Learned.md",
           "id": "LL-05",
-          "line_range": "#L66-L71",
+          "line_range": "#L75-L80",
           "location": "main",
           "scope": "",
-          "start_line": 66,
+          "start_line": 75,
           "tier": "TIER2",
           "title": "Parallel same-turn async_job=True and collect MCP calls stalled 45-50s behind blocking reads on Frontier... (`2026-11-20`)",
           "touched_files": [
@@ -550,13 +581,13 @@
         {
           "archetype": "trade-off",
           "capsule_1line": "[TRADE-OFF] Sidecar plugin architectures drift toward overlapping monolithic tools, bloated prompt surfaces, and... -> Enforce Apprentice 4 Core Goals (1. Reduce Quota Usage -> 2. Provide Accuracy Support -> 3. Help With Simple Tasks -> 4. Agile-Sprint Parallelism) under Accuracy & Truth > Simplicity = Portability > Efficiency > Speed: exactly 4 orthogonal tools (read, draft, review, runtime; <=26 params, 24 active), pure Python 3.10+ stdlib zero-venv...",
-          "end_line": 78,
+          "end_line": 87,
           "file": "Projects/Apprentice/Apprentice_Lessons_Learned.md",
           "id": "LL-27",
-          "line_range": "#L73-L78",
+          "line_range": "#L82-L87",
           "location": "main",
           "scope": "",
-          "start_line": 73,
+          "start_line": 82,
           "tier": "TIER0",
           "title": "Sidecar plugin architectures drift toward overlapping monolithic tools, bloated prompt surfaces, and... (`2026-11-27`)",
           "touched_files": [
@@ -785,6 +816,132 @@
             "AGENTS.md",
             "hook.py",
             "install.sh"
+          ]
+        },
+        {
+          "archetype": "win",
+          "capsule_1line": "[WIN] Multi-file GPU-M reads (conv:4f9a0239 Calls 1/3/6) dropped requested files silently or chopped Markdown... -> Ship B1-F1..F4: fail-closed unrepresented_files (whitespace-only exempt), deterministic 0-GPU backstop splice, multi-file budget/max_items scaling, and bounded table-aware trim grace (`apprentice/core.py` (`Apprentice_Software.md`), `apprentice/grounding.py` (`Apprentice_Software.md`), `tests/test_b1_multifile_and_table_grounding.py`...",
+          "end_line": 77,
+          "file": "Projects/Apprentice/Pages/Apprentice_Lessons_Vol_03.md",
+          "id": "LL-32",
+          "line_range": "#L74-L77",
+          "location": "main",
+          "scope": "",
+          "start_line": 74,
+          "tier": "TIER2",
+          "title": "Multi-file GPU-M reads (conv:4f9a0239 Calls 1/3/6) dropped requested files silently or chopped Markdown... (`2026-11-30`)",
+          "touched_files": [
+            "core.py",
+            "grounding.py",
+            "test_b1_multifile_and_table_grounding.py"
+          ]
+        },
+        {
+          "archetype": "win",
+          "capsule_1line": "[WIN] conv:4f9a0239 suffered +344k WTok5x overnight cold-cache re-ingest, 607.5k WTok5x upfront bulk-memory... -> Enforce B4-F1..F3 (/compact hint >=180K commit / >=300K ceiling, >=16KB bulk memory gate, repo scripts/ draft), B3-F1..F2 (MEDIA_EXEMPT_EXTS + >=12KB step-output sieve), and B2-F1 (2-slot tasks=[...] parallel hint) (`apprentice/hook.py` (`Apprentice_Software.md`), `tests/test_b234_hook_hardening.py` (`Apprentice_Software.md`)).",
+          "end_line": 82,
+          "file": "Projects/Apprentice/Pages/Apprentice_Lessons_Vol_03.md",
+          "id": "LL-33",
+          "line_range": "#L79-L82",
+          "location": "main",
+          "scope": "",
+          "start_line": 79,
+          "tier": "TIER2",
+          "title": "conv:4f9a0239 suffered +344k WTok5x overnight cold-cache re-ingest, 607.5k WTok5x upfront bulk-memory... (`2026-11-30`)",
+          "touched_files": [
+            "hook.py",
+            "test_b234_hook_hardening.py"
+          ]
+        },
+        {
+          "archetype": "trade-off",
+          "capsule_1line": "[TRADE-OFF] Post-freeze Tier M drift raised questions about opening draft.bounded, enabling review_error_only... -> Keep draft.bounded in MEDIUM_PLUS_TIERS, keep review_error_only=False and schema_include_summary=True on Tier S, and leave read_pipeline.py 1ch->2ch untouched; default to INACTION unless live 12K+16K e4b data proves failure. (apprentice/tiers/tier_s.py (`SBX-20261130_104803-11dd07bc`)).",
+          "end_line": 22,
+          "file": "Projects/Apprentice/Pages/Apprentice_Lessons_Vol_04.md",
+          "id": "LL-34",
+          "line_range": "#L18-L22",
+          "location": "main",
+          "scope": "subsys:tier_s",
+          "start_line": 18,
+          "tier": "TIER2",
+          "title": "Post-freeze Tier M drift raised questions about opening draft.bounded, enabling review_error_only... (`2026-11-30`)",
+          "touched_files": [
+            "read_pipeline.py",
+            "tier_s.py"
+          ]
+        },
+        {
+          "archetype": "trap",
+          "capsule_1line": "install.sh ran unconditional find -exec rm -rf on any positional TARGET_DIR and interpolated unquoted... -> Delegate install.sh and install.ps1 to pure-Python scripts/install.py with validate_target_dir() dangerous-path/ownership firewall, BOM-free json.dumps, shlex/Windows path quoting, and manifest-tracked --uninstall; verified by tests/test_installer_safety.py. (`Apprentice.md`...",
+          "end_line": 27,
+          "file": "Projects/Apprentice/Pages/Apprentice_Lessons_Vol_04.md",
+          "id": "LL-35",
+          "line_range": "#L24-L27",
+          "location": "main",
+          "scope": "",
+          "start_line": 24,
+          "tier": "TIER2",
+          "title": "install.sh ran unconditional find -exec rm -rf on any positional TARGET_DIR and interpolated unquoted... (`2026-11-30`)",
+          "touched_files": [
+            "install.ps1",
+            "install.py",
+            "install.sh",
+            "test_installer_safety.py"
+          ]
+        },
+        {
+          "archetype": "trap",
+          "capsule_1line": "Windows git autocrlf=true clones fail BASELINE_SEAL.json verify-seal; nvidia-smi [N/A] aborts all NVIDIA... -> Keep .gitattributes LF rules and CRLF-normalized hashing in compute_manifest(); isolate OS GPU probes in apprentice/gpu_probe.py (keeping backends+safety < 80,000 B and LOC <= 11,000); parse nvidia-smi per-line tolerating [N/A]; keep include_nvidia=True in _detect_hw_fingerprint()....",
+          "end_line": 32,
+          "file": "Projects/Apprentice/Pages/Apprentice_Lessons_Vol_04.md",
+          "id": "LL-36",
+          "line_range": "#L29-L32",
+          "location": "main",
+          "scope": "",
+          "start_line": 29,
+          "tier": "TIER2",
+          "title": "Windows git autocrlf=true clones fail BASELINE_SEAL.json verify-seal; nvidia-smi [N/A] aborts all NVIDIA... (`2026-11-30`)",
+          "touched_files": [
+            "BASELINE_SEAL.json",
+            "backends.py",
+            "benchmark_suite.py",
+            "gpu_probe.py",
+            "test_cross_hardware_portability.py"
+          ]
+        },
+        {
+          "archetype": "trap",
+          "capsule_1line": "Cold prefill dropped -35% to -48% under --cache-ram 0; FA=off crept +4.38 GiB VRAM to 23.86/23.91 GiB... -> Never pass --cache-ram 0 with --kv-unified (use host-RAM-tiered 512/1024/2048/4096 MiB); keep --flash-attn on as multi-slot default and never promote FA=off from single-prompt llama-bench alone; benchmark q8_0 KV against f16 before enabling. Champion: FA=on -b 2048 -ub 1024 --cache-ram 4096 f16/f16 (616.8s [GATE: PASS], 17.76 GiB flat...",
+          "end_line": 38,
+          "file": "Projects/Apprentice/Pages/Apprentice_Lessons_Vol_04.md",
+          "id": "LL-37",
+          "line_range": "#L34-L38",
+          "location": "main",
+          "scope": "subsys:llama_runtime",
+          "start_line": 34,
+          "tier": "TIER2",
+          "title": "Cold prefill dropped -35% to -48% under --cache-ram 0; FA=off crept +4.38 GiB VRAM to 23.86/23.91 GiB... (`2026-12-01`)",
+          "touched_files": [
+            "APPRENTICE_GPU_OPTIMIZATION_GUIDE.md"
+          ]
+        },
+        {
+          "archetype": "trade-off",
+          "capsule_1line": "[TRADE-OFF] 8 GB Tier S 4B models (gemma-4-E4B-it-Q4_K_M) suffered 62.5% read recall, 76.0% VRF, 66.7% bug recall, and... -> Keep official Tier S floor at 8 GB (<=6.5 GiB VRAM delta, 16384 ctx, -ub 1024, f16 KV on SWA / q8_0 fallback, 1 slot) with tier_s.py S2 settings (repack=18000 auto-clamped, targeted<=3, untargeted<=2, arch_c_max_out=1536, schema_include_summary=False, review_error_only=True, review_max_out=768) verified via...",
+          "end_line": 44,
+          "file": "Projects/Apprentice/Pages/Apprentice_Lessons_Vol_04.md",
+          "id": "LL-38",
+          "line_range": "#L40-L44",
+          "location": "main",
+          "scope": "subsys:tier_s",
+          "start_line": 40,
+          "tier": "TIER2",
+          "title": "8 GB Tier S 4B models (gemma-4-E4B-it-Q4_K_M) suffered 62.5% read recall, 76.0% VRF, 66.7% bug recall, and... (`2026-12-03`)",
+          "touched_files": [
+            "APPRENTICE_GPU_OPTIMIZATION_GUIDE.md",
+            "tier_m_benchmark.py",
+            "tier_s.py",
+            "tier_s_benchmark.py"
           ]
         },
         {
@@ -1155,8 +1312,8 @@
           ]
         }
       ],
-      "proj_avg_doc_len": 233.3,
-      "proj_total_docs": 33,
+      "proj_avg_doc_len": 220.2,
+      "proj_total_docs": 40,
       "project": "Apprentice"
     },
     "Brand": {
@@ -3472,14 +3629,14 @@
       "sha256": "cd4d3ad44e6628ab"
     },
     "Projects/Apprentice/Apprentice.md": {
-      "lines": 248,
+      "lines": 249,
       "sections": 0,
-      "sha256": "7dc0a1410aeb1c79"
+      "sha256": "c68becc3da20a05e"
     },
     "Projects/Apprentice/Apprentice_Lessons_Learned.md": {
-      "lines": 85,
+      "lines": 94,
       "sections": 3,
-      "sha256": "39276971d3e68be9"
+      "sha256": "5445b0625a581703"
     },
     "Projects/Apprentice/Apprentice_Playbooks.md": {
       "lines": 33,
@@ -3487,9 +3644,9 @@
       "sha256": "436f1914b014e93b"
     },
     "Projects/Apprentice/Apprentice_Software.md": {
-      "lines": 184,
+      "lines": 213,
       "sections": 0,
-      "sha256": "f316f7d50432c45a"
+      "sha256": "88bb59001db288a0"
     },
     "Projects/Apprentice/Archive/Apprentice_Lessons_Archive.md": {
       "lines": 109,
@@ -3507,9 +3664,14 @@
       "sha256": "3d91e2f6a1be296c"
     },
     "Projects/Apprentice/Pages/Apprentice_Lessons_Vol_03.md": {
-      "lines": 72,
-      "sections": 10,
-      "sha256": "0902253c53c76856"
+      "lines": 82,
+      "sections": 12,
+      "sha256": "068186d9728a564b"
+    },
+    "Projects/Apprentice/Pages/Apprentice_Lessons_Vol_04.md": {
+      "lines": 44,
+      "sections": 5,
+      "sha256": "2ce3e5ef8f3148a9"
     },
     "Projects/Brand/Brand.md": {
       "lines": 138,
@@ -3707,7 +3869,7 @@
       "sha256": "c9fd0f112f120949"
     }
   },
-  "total_docs": 132,
+  "total_docs": 139,
   "vectors_cache_rel": ".cache/Alchemical-3D_scoring_vectors.json",
-  "vectors_digest": "3c285aa62a1b2467"
+  "vectors_digest": "7719c31759845548"
 }

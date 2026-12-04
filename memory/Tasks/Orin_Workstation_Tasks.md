@@ -3,7 +3,7 @@ title: "Orin Workstation — Domain Task Umbrella"
 entity: "Orin_Workstation"
 compartment: "private"
 note_type: "task_umbrella"
-last_synced: "2026-11-19"
+last_synced: "2026-12-03"
 ---
 
 # 🖥️ Orin_Workstation — Active Engineering Task Umbrella (`Tasks/Orin_Workstation_Tasks.md`)
@@ -19,7 +19,7 @@ last_synced: "2026-11-19"
 
 | Project | Checkpoint (`HEAD` · `Worktree`) | Open Tasks | Open `[TBD]`s | Latest Handoff / Next Kickstart |
 | :--- | :--- | :---: | :---: | :--- |
-| [`Workstation_Operations`](../Projects/Workstation_Operations/Workstation_Operations.md) (`#L28`) | `UNTRACKED` (`untracked`, `2026-11-19`) | `1` | `0` | Blocker: None (Ring-0/0444 Governance_and_Constraint_Architecture.md#L71 pending optional human turnkey) · Next: Review remaining... |
+| [`Workstation_Operations`](../Projects/Workstation_Operations/Workstation_Operations.md) (`#L28`) | `UNTRACKED` (`untracked`, `2026-11-30`) | `1` | `0` | Blocker: None (Ring-0/0444 Governance_and_Constraint_Architecture.md#L71 pending optional human turnkey) · Next: Review remaining... |
 <!-- AUTO-ROLLUP:END -->
 
 ---

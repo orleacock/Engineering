@@ -6,12 +6,12 @@ project_type: "software"
 status: "active"
 local_path: "../scripts"
 repo_head_sha: "UNTRACKED"
-tree_hash: "9a76b6a0b860"
+tree_hash: "69c5621ed72c"
 checkpoint_head_sha: "UNTRACKED"
 checkpoint_tree_hash: "9a76b6a0b860"
 checkpoint_worktree: "untracked"
 task_umbrella: "../../Tasks/Orin_Workstation_Tasks.md"
-last_synced: "2026-11-19"
+last_synced: "2026-11-30"
 checkpoint_lessons_digest: "4418ca8ea34107f4"
 ---
 
@@ -71,7 +71,7 @@ checkpoint_lessons_digest: "4418ca8ea34107f4"
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: scripts | HEAD SHA: UNTRACKED | Tree Hash: 9a76b6a0b860
+Repository: scripts | HEAD SHA: UNTRACKED | Tree Hash: 69c5621ed72c
   gmail_mcp/
   gmail_mcp/gmail-workspace-assistant/
   gmail_mcp/gmail-workspace-assistant/SKILL.md
@@ -87,6 +87,7 @@ Repository: scripts | HEAD SHA: UNTRACKED | Tree Hash: 9a76b6a0b860
   git_pre_commit_boundary.sh
   h_sudo.sh
   homunculus_version.json
+  model_db.py
   pre_push_engineering_guard.sh
   snapshot_homunculus_version.py
   telemetry_pulse_history.jsonl

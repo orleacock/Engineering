@@ -12,7 +12,7 @@
     "- **`TIER0`\u2013`TIER5` Memory Gravity**: Organize lessons by importance (`TIER0` pinned laws/repeat offenders $\\rightarrow$ `TIER1` subsystem invariants $\\rightarrow$ `TIER2` active dev-cycle full-context window $\\le 12$ unscoped / $\\le 6$ per-scope / $\\le 30$ total across paginated `Pages/*_Vol_NN.md` + `Host_Runtime/` Shelf 1B $\\rightarrow$ `TIER3`..."
   ],
   "entity": "Orin_Workstation",
-  "last_synced": "2026-11-22",
+  "last_synced": "2026-11-30",
   "projects": {
     "Workstation_Operations": {
       "compartment": "private",
@@ -657,9 +657,9 @@
       "sha256": "1b8e6290a189a553"
     },
     "Projects/Workstation_Operations/Workstation_Operations.md": {
-      "lines": 107,
+      "lines": 108,
       "sections": 0,
-      "sha256": "10a7fa8a47013ff4"
+      "sha256": "3b1d399639b0f02d"
     },
     "Projects/Workstation_Operations/Workstation_Operations_Lessons_Learned.md": {
       "lines": 75,
@@ -679,5 +679,5 @@
   },
   "total_docs": 32,
   "vectors_cache_rel": ".cache/Orin_Workstation_scoring_vectors.json",
-  "vectors_digest": "0117a037e81b55d5"
+  "vectors_digest": "b5a0191421f811c9"
 }

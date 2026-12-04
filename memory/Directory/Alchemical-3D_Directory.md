@@ -3,8 +3,8 @@ title: "Alchemical-3D — Memory & Repository Directory Tree"
 entity: "Alchemical-3D"
 compartment: "cleanroom"
 type: "entity-directory"
-tree_hash: "1135430baefb"
-last_synced: "2026-11-29"
+tree_hash: "0f4422b684df"
+last_synced: "2026-12-03"
 ---
 
 # 🗂️ `Alchemical-3D` — Directory Lookup Map (`entity: Alchemical-3D`)
@@ -67,7 +67,8 @@ last_synced: "2026-11-29"
 │   │   │   └── Apprentice_Lessons_Archive_Vol_02.md
 │   │   ├── Pages/
 │   │   │   ├── Apprentice_Lessons_Vol_02.md
-│   │   │   └── Apprentice_Lessons_Vol_03.md
+│   │   │   ├── Apprentice_Lessons_Vol_03.md
+│   │   │   └── Apprentice_Lessons_Vol_04.md
 │   │   ├── Quarantine/
 │   │   │   └── Quarantine_README.md
 │   │   ├── Apprentice.md
@@ -348,7 +349,7 @@ last_synced: "2026-11-29"
 +------------------------------------------------------------+
 ```
 
-### [`Apprentice`](../Projects/Apprentice/Apprentice.md) (`software` | `HEAD: 5dbdb61a71e1` | `Tree: 9c638604c5d0`)
+### [`Apprentice`](../Projects/Apprentice/Apprentice.md) (`software` | `HEAD: 113b0b300ef6` | `Tree: b18c58046b8a`)
 - **Repository Location**: `../../Alchemical3D/Apprentice`
 
 ```text
@@ -367,11 +368,13 @@ last_synced: "2026-11-29"
 │   │   └── tier_s.py
 │   ├── __init__.py
 │   ├── __main__.py
+│   ├── backend_probes.py
 │   ├── backends.py
 │   ├── capabilities.py
 │   ├── core.py
 │   ├── draft_engine.py
 │   ├── extractors.py
+│   ├── gpu_probe.py
 │   ├── grounding.py
 │   ├── hook.py
 │   ├── mcp_stdio.py
@@ -395,6 +398,9 @@ last_synced: "2026-11-29"
 │   │       ├── hardware_bom.md
 │   │       └── print_settings.md
 │   ├── results/
+│   │   ├── compare_20261130_190058_gemma-4-26b-a4b-it-ud_q4_k_xl_Q4_K_XL_aa3dcac_vs_arc_b60_vulkan_f16_kv_49k_h5_slim_8566fb3_gemma4_ud_q4_k_xl/
+│   │   │   ├── comparison_summary.json
+│   │   │   └── metrics_ledger.txt
 │   │   ├── compare_arc_b60_vulkan_f16_kv_49k_h5_slim_29b416c_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/
 │   │   │   ├── chart1_speed_wallclock_reasoning.png
 │   │   │   ├── chart1_speed_wallclock_reasoning.svg
@@ -512,12 +518,7 @@ last_synced: "2026-11-29"
 │   │   │   ├── chart3_flat_relative_performance_scorecard.svg
 │   │   │   ├── comparison_summary.json
 │   │   │   └── metrics_ledger.txt
-│   │   ├── h2h_arc_b60_qwen3coder_vs_gemma4_iq3s_golden/
-│   │   │   ├── chart1_speed_wallclock_reasoning.png
-│   │   │   ├── chart1_speed_wallclock_reasoning.svg
-│   │   │   ├── chart2_efficiency_accuracy_comparison.png
-│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
-│   │   │   └── ... (truncated at 160 entries)
+│   │   └── ... (truncated at 160 entries)
 +------------------------------------------------------------+
 ```
 

@@ -5,7 +5,7 @@ entity: "Alchemical-3D"
 compartment: "public"
 note_type: "lessons_learned_page"
 volume: 3
-last_synced: "2026-11-29"
+last_synced: "2026-11-30"
 ---
 # Apprentice — Lessons Learned — Volume 03
 
@@ -70,3 +70,13 @@ last_synced: "2026-11-29"
 - **Symptom / Trap:** Mid-Deep sessions logged 0.0s GPU across 176 MCP calls despite ONLINE_READY and SECOND-EYES hook banners after MCP restarts
 - **Root Cause:** Four interlocking defects: (1) hook.py sorted session_ids alphabetically [-8:], immediately evicting live sessions like SES-23bcc440 and SES-a823a19d behind older SES-c0..f9 entries so dead-PID rebind never fired; (2) resolve_gpu_gate defaulted to ask while AGENTS.md hardcoded GPU OFF, causing Mid-Deep models to route around the ask round-trip onto 0-GPU; (3) one-shot rebind_notified_ts==ctrl_ts suppressed repeat restart rebinds; (4) Turn-1 Light/Fast hosts had empty bound_sids under gpu_gate=auto
 - **Verified Resolution & Permanent Guardrail:** Default resolve_gpu_gate() to auto (invalid non-empty fails closed to ask), preserve chronological LRU order via _merge_recent_ids (never alphabetical sort on session_ids/owned_job_ids), persist atomic _host_gate.json for Turn-1 Light/Fast/unknown cutoff and Mid-Deep auto-resume (honoring explicit 0gpu declined=True), key ask-mode rebind by active_sid:ctrl_ts, keep AGENTS.md <=800B stating GPU AUTO, and run install.sh to sync live plugin copies (plugin/rules/AGENTS.md (`5dbdb61 | SBX-20261129_182813-bd8ab7e1 PASS (3/3 controls, 4/4 +faults, 0 host mutations) | 189/189 unittest OK | live B60 GPU Second-Eyes SPR-697cce10 18.45s +52.4K tok 100% VRF | AGENTS 780/800B | SKILL 2262/2300B | prod_loc 10616/11000L | BASELINE SEAL OK | BOUNDARY_CLEAN | install.sh OK`)).
+
+### `LL-32` [TIER2] [WIN] — Multi-file GPU-M reads (conv:4f9a0239 Calls 1/3/6) dropped requested files silently or chopped Markdown... (`2026-11-30`)
+- **Bottleneck / Challenge:** Multi-file GPU-M reads (conv:4f9a0239 Calls 1/3/6) dropped requested files silently or chopped Markdown tables at row 1, forcing 11 native re-reads
+- **Mechanism & Measured Gain:** Flat 4800B max_hunk_budget, fixed arch_c_max_items=8 per chunk, mid-table byte cuts, and missing unrepresented_files tracking in build_verbatim_hunks
+- **Reusable Pattern & Integration Blueprint:** Ship B1-F1..F4: fail-closed unrepresented_files (whitespace-only exempt), deterministic 0-GPU backstop splice, multi-file budget/max_items scaling, and bounded table-aware trim grace (`apprentice/core.py` ([`Apprentice_Software.md`](../Apprentice_Software.md)), `apprentice/grounding.py` ([`Apprentice_Software.md`](../Apprentice_Software.md)), `tests/test_b1_multifile_and_table_grounding.py` ([`Apprentice_Software.md`](../Apprentice_Software.md))).
+
+### `LL-33` [TIER2] [WIN] — conv:4f9a0239 suffered +344k WTok5x overnight cold-cache re-ingest, 607.5k WTok5x upfront bulk-memory... (`2026-11-30`)
+- **Bottleneck / Challenge:** conv:4f9a0239 suffered +344k WTok5x overnight cold-cache re-ingest, 607.5k WTok5x upfront bulk-memory reads, false PNG wide-read nudges, un-sieved 40KB step logs, and serialized 2-slot GPU batches
+- **Mechanism & Measured Gain:** hook.py lacked context-token tracking for /compact hints, blanket-exempted >=16KB bulk memory files and >=12KB step outputs, lacked MEDIA_EXEMPT_EXTS for binary images, and did not detect >=2 separate sync apprentice_read calls in one turn
+- **Reusable Pattern & Integration Blueprint:** Enforce B4-F1..F3 (/compact hint >=180K commit / >=300K ceiling, >=16KB bulk memory gate, repo scripts/ draft), B3-F1..F2 (MEDIA_EXEMPT_EXTS + >=12KB step-output sieve), and B2-F1 (2-slot tasks=[...] parallel hint) (`apprentice/hook.py` ([`Apprentice_Software.md`](../Apprentice_Software.md)), `tests/test_b234_hook_hardening.py` ([`Apprentice_Software.md`](../Apprentice_Software.md))).
