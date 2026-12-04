@@ -47,4 +47,4 @@ Linked Parent Note: [`Extras`](Extras.md) | Hub: [`README.md`](../../README.md)
 <!-- AUTO-HARDWARE-CFG:END -->
 
 ## 4. Verified Fasteners, Inserts & BOM Schedule
-- Populate verified hardware counts from authoritative assembly sources (`verify_claims.py` whitelist).
+- Populate verified hardware counts from authoritative assembly sources (`homunculus_verify` whitelist).

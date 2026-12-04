@@ -1,19 +1,19 @@
 ---
 title: "Memory & Workspace Directory Index"
 type: "directory-index"
-tree_hash: "bf21d6383c7b"
-last_synced: "2026-11-19"
+tree_hash: "1b57f5db70bb"
+last_synced: "2026-12-04"
 ---
 
 # 🗂️ Engineering Memory — Directory Lookup Hub (`Directory/`)
 
-> **Turn-1 Location Lookup (`Zero Shell Recon`)**: Maintained automatically by `sync_memory.py` (`--sync-trees` / `--sync-visuals` at `pre-commit-gate` Stage X). Agents read [`Directory_Index.md`](Directory_Index.md) or the active entity's `<Entity>_Directory.md` map on Turn 1 to locate standards, templates, dossiers, and repository files without `ls`, `find`, or `os.listdir` probes.
+> **Visual Vault & Repository Map (Homunculus v2)**: Open [`Directory_Index.md`](Directory_Index.md) or the active entity's `<Entity>_Directory.md` in Obsidian or on Turn 1 to see every tracked vault note and repository file without blind `ls`/`find` probes. Indexed automatically by `homunculus_memory` FTS5.
 
 - **Memory Hub**: [`README.md`](../README.md) | **Global Standards**: [`Standards_Index.md`](../Standards_and_Specs/Standards_Index.md)
 
 ---
 
-## 1. Shared `<memory_root>/` Directory Structure
+## 1. Shared `<memory_root>/` Visual Directory Tree
 
 ```text
 +------------------------------------------------------------+
@@ -32,6 +32,8 @@ last_synced: "2026-11-19"
 │   └── Host_Runtime_Lessons.md
 ├── Principles/
 │   └── Engineering_Principles.md
+├── Profile/
+│   └── Decision_Profile.md
 ├── Standards_and_Specs/
 │   ├── Alchemical_Ecosystem_Links_and_Brand.md
 │   ├── Alchemical_Style_and_Voice_Guide.md

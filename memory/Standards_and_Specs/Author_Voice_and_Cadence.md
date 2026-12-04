@@ -2,12 +2,12 @@
 title: "Author Voice, Cadence & Editorial Lexicon"
 entity: "Alchemical-3D"
 compartment: "private"
-last_synced: "2026-11-06"
+last_synced: "2026-12-04"
 ---
 
 # ✍️ Author Voice, Cadence & Editorial Lexicon
 
-Part of [`README.md`](../README.md), paired with [`Verifiable_Accuracy_and_Anti_Hallucination`](Verifiable_Accuracy_and_Anti_Hallucination.md) and [`Image_and_Style_Rules`](Image_and_Style_Rules.md), and enforced by `/home/orin/Projects/Alchemical3D/Homunculus/addons/author-voice-cadence/SKILL.md` (`~/.gemini/config/skills/author-voice-cadence/SKILL.md`) and `/home/orin/Projects/Alchemical3D/Homunculus/skills/doc-and-card-studio/SKILL.md`.
+Part of [`README.md`](../README.md), paired with [`Verifiable_Accuracy_and_Anti_Hallucination`](Verifiable_Accuracy_and_Anti_Hallucination.md) and [`Image_and_Style_Rules`](Image_and_Style_Rules.md), and enforced by `/home/orin/Projects/Alchemical3D/Homunculus/skills/packs/voice/author-voice-cadence/SKILL.md` (`~/.gemini/config/plugins/homunculus/skills/author-voice-cadence/SKILL.md`) and `/home/orin/Projects/Alchemical3D/Homunculus/skills/packs/studio/doc-and-card-studio/SKILL.md`.
 
 > [!IMPORTANT]
 > **Active Baseline (`2026-10-29` — Pure Maker Corpus Telemetry, Zero Mixed-Repo Drift)**:
@@ -30,7 +30,7 @@ flowchart TD
     Exemplars -->|"Few-Shot Anchors"| Gate
     Gate -->|"Mode A1/A2: Blog & R&D"| Devlog["Narrative & R&D Trade-Off Voice (#83A598)"]
     Gate -->|"Mode B1/B2: Manuals & Ref"| Manual["Concise Imperative / Instructor Voice (#83A598)"]
-    Devlog -->|"End-of-Pass Gate"| Verifier["verify_claims.py + [TBD] Audit (#8EC07C)"]
+    Devlog -->|"End-of-Pass Gate"| Verifier["homunculus_verify + [TBD] Audit (#8EC07C)"]
     Manual -->|"End-of-Pass Gate"| Verifier
     Verifier -->|"User Edits Draft"| DiffLoop["Continuous Edit-Diff Loop (#B8BB26)"]
     DiffLoop -->|"Writes Back Verified Edits"| VaultSpec
@@ -82,7 +82,7 @@ Use the author's verified recurring collocations rather than generic LLM transit
 - `"Keep in mind (though)..."` (`82x`) • `"playing with..."` (`78x`) • `"make sure..."` (`78x`) • `"for now / for the time being"` (`65x`) • `"this is why..."` (`60x`) • `"in the meantime"` (`49x`) • `"at some point"` (`44x`) • `"as you can see"` (`42x`) • `"more will come / more to come"` (`19x`) • `"be sure to"` (`17x`) • `"in regards to"` (`12x`) • `"down the road"` (`10x`) • `"at the cost of"` (`8x`) • `"on the fly"` (`5x`).
 
 ### 2.5 Closed-World Engineering Truth, Source Provenance & Anti-Parroting Guardrails
-- **Enforce [`Verifiable_Accuracy_and_Anti_Hallucination`](Verifiable_Accuracy_and_Anti_Hallucination.md) (*No Silent Qualitative Dodging or Cross-Material Borrowing*)**: Every quantitative figure, COTS designator, material grade, pin/port, and relational pairing (`[Part] -> [Fastener] -> [Target]`) must exist in vetted Tier 1 project sources (`Projects/<Project>/<Project>_Hardware.md`, `.cfg`s, locked standards, clean human-authored `git HEAD` commits, or explicit user input). **Never** write smoothly around a missing expected spec, copy `ABS/ASA` parameters onto `TPU`, drop fastener lengths/head-styles in build steps, or silently pick one side of a source discrepancy—insert explicit **`[TBD: <specific_missing_variable>]`** or **`[TBD: CONFLICT — ...]`** markers inline and validate drafts at the end of the pass via `verify_claims.py` (without `--fail-on-tbd` until final release).
+- **Enforce [`Verifiable_Accuracy_and_Anti_Hallucination`](Verifiable_Accuracy_and_Anti_Hallucination.md) (*No Silent Qualitative Dodging or Cross-Material Borrowing*)**: Every quantitative figure, COTS designator, material grade, pin/port, and relational pairing (`[Part] -> [Fastener] -> [Target]`) must exist in vetted Tier 1 project sources (`Projects/<Project>/<Project>_Hardware.md`, `.cfg`s, locked standards, clean human-authored `git HEAD` commits, or explicit user input). **Never** write smoothly around a missing expected spec, copy `ABS/ASA` parameters onto `TPU`, drop fastener lengths/head-styles in build steps, or silently pick one side of a source discrepancy—insert explicit **`[TBD: <specific_missing_variable>]`** or **`[TBD: CONFLICT — ...]`** markers inline and validate drafts at the end of the pass via `homunculus_verify` (without `fail_on_tbd` until final release).
 - **Source Provenance Triage**: Before grounding on any existing `.md` file that contains uncommitted/dirty edits or unreceipted AI prose, alert the user and decide together whether to **skip it** or **work it in parallel** to separate verified core truth from unbacked claims.
 - **Acoustic Rhythm Over Phrase Parroting**: Emulate the *cadence and syntactic structure* of Section 4.2 and [`Author_Voice_Verbatim_Exemplars.md`](Author_Voice_Verbatim_Exemplars.md)—never copy-paste their specific metaphors (`"sledgehammer"`/`"scalpel"`, `"magical rubber"`, `"caveman art"`, `"spreadsheets..."`) or hardware-specific lines into unrelated documents.
 
@@ -121,12 +121,12 @@ Use the author's verified recurring collocations rather than generic LLM transit
 
 ## 5. Re-Running or Updating the Corpus
 
-1. Drop additional Discord exports or standalone human-authored drafts into `/home/orin/Projects/Alchemical3D/Homunculus/addons/author-voice-cadence/corpus_inbox/`.
+1. Drop additional Discord exports or standalone human-authored drafts into `/home/orin/Projects/Alchemical3D/Homunculus/skills/packs/voice/author-voice-cadence/corpus_inbox/`.
 2. Run the deep stylometric extractor:
    ```bash
-   python3 /home/orin/Projects/Alchemical3D/Homunculus/addons/author-voice-cadence/scripts/extract_voice_cadence.py \
-     --inbox /home/orin/Projects/Alchemical3D/Homunculus/addons/author-voice-cadence/corpus_inbox \
+   python3 /home/orin/Projects/Alchemical3D/Homunculus/skills/packs/voice/author-voice-cadence/scripts/extract_voice_cadence.py \
+     --inbox /home/orin/Projects/Alchemical3D/Homunculus/skills/packs/voice/author-voice-cadence/corpus_inbox \
      --scope maker \
      --output /home/orin/Projects/Engineering/memory/Standards_and_Specs/Author_Voice_Cadence_Telemetry_Report.md
    ```
-3. Verify quantitative parity of this standard against [`Author_Voice_Cadence_Telemetry_Report.md`](Author_Voice_Cadence_Telemetry_Report.md) via `verify_claims.py` and run `sync_memory.py --memory-root <memory_root> --audit`.
+3. Verify quantitative parity of this standard against [`Author_Voice_Cadence_Telemetry_Report.md`](Author_Voice_Cadence_Telemetry_Report.md) via `homunculus_verify` and run `homunculus_memory(action="audit")`.

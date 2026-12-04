@@ -3,13 +3,13 @@ title: "Alchemical-3D — Memory & Repository Directory Tree"
 entity: "Alchemical-3D"
 compartment: "cleanroom"
 type: "entity-directory"
-tree_hash: "0f4422b684df"
-last_synced: "2026-12-03"
+tree_hash: "2a8349bb6aa9"
+last_synced: "2026-12-04"
 ---
 
 # 🗂️ `Alchemical-3D` — Directory Lookup Map (`entity: Alchemical-3D`)
 
-> **Turn-1 Cold-Start Location Map (`pre-commit-gate` Stage X)**: Read this note on Turn 1 to resolve exact file paths across `<memory_root>/` and `Alchemical-3D` repositories without running `ls`, `find`, or `os.listdir` probes. Cross-entity repositories outside `Alchemical-3D` are strictly excluded (`CROSS_ENTITY_CONTAMINATION` firewall).
+> **Visual Obsidian & Turn-1 Location Map (Homunculus v2)**: Every active file in `<memory_root>/` and every `Alchemical-3D` repository accounted for in one clean view. Cross-entity repositories outside `Alchemical-3D` are strictly excluded.
 
 - **Directory Index**: [`Directory_Index.md`](Directory_Index.md) | **Task Umbrella**: [`Alchemical-3D_Tasks.md`](../Tasks/Alchemical-3D_Tasks.md)
 
@@ -26,9 +26,7 @@ last_synced: "2026-12-03"
 ├── Diagrams/
 │   └── Project_Ecosystem_Map.canvas
 ├── Directory/
-│   ├── Alchemical-3D_Decision_Router.md
 │   ├── Alchemical-3D_Directory.md
-│   ├── Alchemical-3D_memory_index.json
 │   └── Directory_Index.md
 ├── Host_Runtime/
 │   ├── Pages/
@@ -99,33 +97,12 @@ last_synced: "2026-12-03"
 │   │   │   ├── Homunculus_Lessons_Archive_Vol_05.md
 │   │   │   ├── Homunculus_Lessons_Archive_Vol_06.md
 │   │   │   └── Homunculus_Lessons_Archive_Vol_07.md
-│   │   ├── Pages/
-│   │   │   └── Homunculus_Lessons_Vol_02.md
 │   │   ├── Quarantine/
 │   │   │   └── Quarantine_README.md
-│   │   ├── Version_Logs/
-│   │   │   ├── 2026-11-12_Claude_Sonnet_Memory_Retrieval_Weight_Balance_Audit_Rev3.md
-│   │   │   ├── 2026-11-12_Gemini_Carbon_Security_and_Performance_Audit.md
-│   │   │   ├── v0.1.0_to_v0.3.0_Foundation_and_Gateway_Worklog.md
-│   │   │   ├── v0.3.1_Teach_Me_and_Turnkey_Worklog.md
-│   │   │   ├── v0.3.2_Unified_Audit_and_Graduation_Worklog.md
-│   │   │   ├── v0.3.3_Wave2_Performance_and_Pulse_Worklog.md
-│   │   │   ├── v0.3.4_Wave3_OpenSSH_Seal_Signatures_Worklog.md
-│   │   │   ├── v0.3.5_Efficiency_FastPath_and_Quarantine_Worklog.md
-│   │   │   ├── v0.3.6_to_v0.3.7_Hydrogen_and_Memory_Hygiene_Worklog.md
-│   │   │   ├── v0.3.8_Option_D_Plus_and_Apprentice_v2_6_1_Worklog.md
-│   │   │   └── Version_Logs_and_Artifact_Registry.md
 │   │   ├── Homunculus.md
-│   │   ├── Homunculus_Cleanroom_Promotion_Diff.md
 │   │   ├── Homunculus_Lessons_Learned.md
-│   │   ├── Homunculus_Memory_Weight_and_Scoring_Reference.md
 │   │   ├── Homunculus_Playbooks.md
-│   │   ├── Homunculus_Script_Skill_Interaction_Matrix.md
-│   │   ├── Homunculus_Software.md
-│   │   ├── Homunculus_Stateful_Memory_Deployment_Plan.md
-│   │   ├── Homunculus_Talking_Points.md
-│   │   ├── Homunculus_Teach_Me_Sandbox_Dossier.md
-│   │   └── Homunculus_Version_and_Benchmark_Ledger.md
+│   │   └── Homunculus_Software.md
 │   ├── Maker-Tools/
 │   │   ├── Archive/
 │   │   │   └── Maker-Tools_Lessons_Archive.md
@@ -190,7 +167,7 @@ last_synced: "2026-12-03"
 
 ## 2. `Alchemical-3D` Repository Directory Trees (`11` Indexed)
 
-### [`A3DP_Gantry_Assembly`](../Projects/A3DP_Gantry_Assembly/A3DP_Gantry_Assembly.md) (`hardware` | `HEAD: 2f33452de3c6` | `Tree: 26262283bb41`)
+### [`A3DP_Gantry_Assembly`](../Projects/A3DP_Gantry_Assembly/A3DP_Gantry_Assembly.md) (`hardware` | `HEAD: 2f33452` | `Tree: f42648277cb0`)
 - **Repository Location**: `/home/orin/Projects/Alchemical3D/A3DP_Gantry_Assembly`
 
 ```text
@@ -222,7 +199,6 @@ last_synced: "2026-12-03"
 │       ├── XY_RHS_Bearing.png
 │       ├── XY_RHS_F.png
 │       └── XY_RHS_R.png
-├── .git/ (excluded)
 ├── Assembly_Guide.md
 ├── BOM.md
 ├── LICENSE
@@ -232,7 +208,7 @@ last_synced: "2026-12-03"
 +------------------------------------------------------------+
 ```
 
-### [`Alchemical_Web_Docs`](../Projects/Alchemical_Web_Docs/Alchemical_Web_Docs.md) (`software` | `HEAD: 55b4795b1e8d` | `Tree: ca85ba29ef7a`)
+### [`Alchemical_Web_Docs`](../Projects/Alchemical_Web_Docs/Alchemical_Web_Docs.md) (`software` | `HEAD: 55b4795` | `Tree: 10a81205601c`)
 - **Repository Location**: `/home/orin/Projects/Alchemical3D/alchemical-3d.github.io`
 
 ```text
@@ -248,8 +224,15 @@ last_synced: "2026-12-03"
 │   ├── assets/
 │   │   └── images/
 │   │       ├── img_core/
+│   │       │   └── alchemical-3d_core.png
 │   │       ├── img_pestle/
+│   │       │   ├── Pestle Wallpaper Dark.png
+│   │       │   ├── pestle_kit.png
+│   │       │   └── PestleExploded3.png
 │   │       ├── img_retort/
+│   │       │   ├── 3dprofilefront.png
+│   │       │   ├── 3dprofilerear.png
+│   │       │   └── 3dprofileside.png
 │   │       ├── !Alchemical-3D-Badge-Gradient-PRIMARY.png
 │   │       ├── !Alchemical-3D-Badge-Gradient-PRIMARY.svg
 │   │       ├── alchemical-3d-icon.png
@@ -263,7 +246,6 @@ last_synced: "2026-12-03"
 │   ├── index.md
 │   ├── pestle.md
 │   └── retort.md
-├── .git/ (excluded)
 ├── .gitignore
 ├── mkdocs.yml
 ├── README.md
@@ -271,7 +253,7 @@ last_synced: "2026-12-03"
 +------------------------------------------------------------+
 ```
 
-### [`Alembic_Toolhead`](../Projects/Alembic_Toolhead/Alembic_Toolhead.md) (`hardware` | `HEAD: c7eaca69624a` | `Tree: 78ce7aae3619`)
+### [`Alembic_Toolhead`](../Projects/Alembic_Toolhead/Alembic_Toolhead.md) (`hardware` | `HEAD: c7eaca6` | `Tree: 2052442c3d63`)
 - **Repository Location**: `/home/orin/Projects/Alchemical3D/Alembic_Toolhead`
 
 ```text
@@ -339,7 +321,6 @@ last_synced: "2026-12-03"
 │   ├── Sensor_Retainer_Dragon-MZE.stl
 │   ├── Shim_06mm_BDsensor.stl
 │   └── Shim_56_BDsensor_Dragon-MZE.stl
-├── .git/ (excluded)
 ├── ALPHA_&_DIRECTION.md
 ├── Assembly_Guide.md
 ├── BOM.md
@@ -349,7 +330,7 @@ last_synced: "2026-12-03"
 +------------------------------------------------------------+
 ```
 
-### [`Apprentice`](../Projects/Apprentice/Apprentice.md) (`software` | `HEAD: 113b0b300ef6` | `Tree: b18c58046b8a`)
+### [`Apprentice`](../Projects/Apprentice/Apprentice.md) (`software` | `HEAD: 8042bdd` | `Tree: 0b135db5b7c4`)
 - **Repository Location**: `../../Alchemical3D/Apprentice`
 
 ```text
@@ -397,132 +378,84 @@ last_synced: "2026-12-03"
 │   │       ├── assembly_guide.md
 │   │       ├── hardware_bom.md
 │   │       └── print_settings.md
-│   ├── results/
-│   │   ├── compare_20261130_190058_gemma-4-26b-a4b-it-ud_q4_k_xl_Q4_K_XL_aa3dcac_vs_arc_b60_vulkan_f16_kv_49k_h5_slim_8566fb3_gemma4_ud_q4_k_xl/
-│   │   │   ├── comparison_summary.json
-│   │   │   └── metrics_ledger.txt
-│   │   ├── compare_arc_b60_vulkan_f16_kv_49k_h5_slim_29b416c_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/
-│   │   │   ├── chart1_speed_wallclock_reasoning.png
-│   │   │   ├── chart1_speed_wallclock_reasoning.svg
-│   │   │   ├── chart2_efficiency_accuracy_comparison.png
-│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
-│   │   │   ├── chart3_flat_relative_performance_scorecard.png
-│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
-│   │   │   ├── comparison_summary.json
-│   │   │   └── metrics_ledger.txt
-│   │   ├── compare_arc_b60_vulkan_f16_kv_49k_h5_slim_8566fb3_gemma4_ud_q4_k_xl_vs_arc_b60_vulkan_f16_kv_49k_gemma4_ud_q4_k_xl/
-│   │   │   ├── chart1_speed_wallclock_reasoning.png
-│   │   │   ├── chart1_speed_wallclock_reasoning.svg
-│   │   │   ├── chart2_efficiency_accuracy_comparison.png
-│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
-│   │   │   ├── chart3_flat_relative_performance_scorecard.png
-│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
-│   │   │   ├── comparison_summary.json
-│   │   │   └── metrics_ledger.txt
-│   │   ├── compare_exp_f16_kv_49k_final_combined_f1d97f7_gemma4_ud_iq3_s_vs_golden_v5_wave3b_gemma4_ud_iq3_s/
-│   │   │   ├── comparison_summary.json
-│   │   │   └── metrics_ledger.txt
-│   │   ├── compare_exp_f16_kv_49k_gap1_rebalanced_gemma4_ud_iq3_s_vs_golden_v5_wave3b_gemma4_ud_iq3_s/
-│   │   │   ├── comparison_summary.json
-│   │   │   └── metrics_ledger.txt
-│   │   ├── compare_post_d2d_rootfixes_gemma4_ud_iq3_s_vs_exp_f16_kv_49k_final_combined_f1d97f7_gemma4_ud_iq3_s/
-│   │   │   ├── comparison_summary.json
-│   │   │   └── metrics_ledger.txt
-│   │   ├── h2h_452a086_run2_vs_run1/
-│   │   │   ├── chart1_speed_wallclock_reasoning.png
-│   │   │   ├── chart1_speed_wallclock_reasoning.svg
-│   │   │   ├── chart2_efficiency_accuracy_comparison.png
-│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
-│   │   │   ├── chart3_flat_relative_performance_scorecard.png
-│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
-│   │   │   ├── comparison_summary.json
-│   │   │   └── metrics_ledger.txt
-│   │   ├── h2h_arc_b60_gemma4_iq4nl_vs_golden_9070xt/
-│   │   │   ├── chart1_speed_wallclock_reasoning.png
-│   │   │   ├── chart1_speed_wallclock_reasoning.svg
-│   │   │   ├── chart2_efficiency_accuracy_comparison.png
-│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
-│   │   │   ├── chart3_flat_relative_performance_scorecard.png
-│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
-│   │   │   ├── comparison_summary.json
-│   │   │   └── metrics_ledger.txt
-│   │   ├── h2h_arc_b60_gemma4_iq4nl_vs_latest_9070xt/
-│   │   │   ├── chart1_speed_wallclock_reasoning.png
-│   │   │   ├── chart1_speed_wallclock_reasoning.svg
-│   │   │   ├── chart2_efficiency_accuracy_comparison.png
-│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
-│   │   │   ├── chart3_flat_relative_performance_scorecard.png
-│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
-│   │   │   ├── comparison_summary.json
-│   │   │   └── metrics_ledger.txt
-│   │   ├── h2h_arc_b60_gemma4_iq4nl_vs_qwen36_b60/
-│   │   │   ├── chart1_speed_wallclock_reasoning.png
-│   │   │   ├── chart1_speed_wallclock_reasoning.svg
-│   │   │   ├── chart2_efficiency_accuracy_comparison.png
-│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
-│   │   │   ├── chart3_flat_relative_performance_scorecard.png
-│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
-│   │   │   ├── comparison_summary.json
-│   │   │   └── metrics_ledger.txt
-│   │   ├── h2h_arc_b60_gemma4_q4kxl_vs_golden_9070xt/
-│   │   │   ├── chart1_speed_wallclock_reasoning.png
-│   │   │   ├── chart1_speed_wallclock_reasoning.svg
-│   │   │   ├── chart2_efficiency_accuracy_comparison.png
-│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
-│   │   │   ├── chart3_flat_relative_performance_scorecard.png
-│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
-│   │   │   ├── comparison_summary.json
-│   │   │   └── metrics_ledger.txt
-│   │   ├── h2h_arc_b60_gemma4_q4kxl_vs_iq4nl_b60/
-│   │   │   ├── chart1_speed_wallclock_reasoning.png
-│   │   │   ├── chart1_speed_wallclock_reasoning.svg
-│   │   │   ├── chart2_efficiency_accuracy_comparison.png
-│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
-│   │   │   ├── chart3_flat_relative_performance_scorecard.png
-│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
-│   │   │   ├── comparison_summary.json
-│   │   │   └── metrics_ledger.txt
-│   │   ├── h2h_arc_b60_gemma4_q4kxl_vs_latest_9070xt/
-│   │   │   ├── chart1_speed_wallclock_reasoning.png
-│   │   │   ├── chart1_speed_wallclock_reasoning.svg
-│   │   │   ├── chart2_efficiency_accuracy_comparison.png
-│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
-│   │   │   ├── chart3_flat_relative_performance_scorecard.png
-│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
-│   │   │   ├── comparison_summary.json
-│   │   │   └── metrics_ledger.txt
-│   │   ├── h2h_arc_b60_gemma4_q4kxl_vs_qwen36_b60/
-│   │   │   ├── chart1_speed_wallclock_reasoning.png
-│   │   │   ├── chart1_speed_wallclock_reasoning.svg
-│   │   │   ├── chart2_efficiency_accuracy_comparison.png
-│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
-│   │   │   ├── chart3_flat_relative_performance_scorecard.png
-│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
-│   │   │   ├── comparison_summary.json
-│   │   │   └── metrics_ledger.txt
-│   │   ├── h2h_arc_b60_qwen36_f16_vs_golden_9070xt/
-│   │   │   ├── chart1_speed_wallclock_reasoning.png
-│   │   │   ├── chart1_speed_wallclock_reasoning.svg
-│   │   │   ├── chart2_efficiency_accuracy_comparison.png
-│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
-│   │   │   ├── chart3_flat_relative_performance_scorecard.png
-│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
-│   │   │   ├── comparison_summary.json
-│   │   │   └── metrics_ledger.txt
-│   │   ├── h2h_arc_b60_qwen36_f16_vs_latest_9070xt/
-│   │   │   ├── chart1_speed_wallclock_reasoning.png
-│   │   │   ├── chart1_speed_wallclock_reasoning.svg
-│   │   │   ├── chart2_efficiency_accuracy_comparison.png
-│   │   │   ├── chart2_efficiency_accuracy_comparison.svg
-│   │   │   ├── chart3_flat_relative_performance_scorecard.png
-│   │   │   ├── chart3_flat_relative_performance_scorecard.svg
-│   │   │   ├── comparison_summary.json
-│   │   │   └── metrics_ledger.txt
-│   │   └── ... (truncated at 160 entries)
+│   ├── BASELINE_SEAL.json
+│   ├── benchmark_suite.py
+│   ├── compare_runs.py
+│   ├── README.md
+│   ├── tier_m_benchmark.py
+│   └── tier_s_benchmark.py
+├── docs/
+│   ├── images/
+│   │   ├── chart_quota_shrinkage.svg
+│   │   ├── chart_real_world_proof_dashboard.svg
+│   │   ├── chart_time_and_parallel_savings.svg
+│   │   ├── chart_zero_gpu_vs_local_gpu.svg
+│   │   └── diagram_how_apprentice_works.svg
+│   ├── Benchmarks_and_Savings_Explained.md
+│   ├── FAQ.md
+│   ├── Modularity_and_Customization_Guide.md
+│   └── Quick_Start_and_Setup_Guide.md
+├── plugin/
+│   ├── rules/
+│   │   └── AGENTS.md
+│   ├── skills/
+│   │   └── apprentice/
+│   │       └── SKILL.md
+│   ├── claude_hooks.json.template
+│   ├── hooks.json.template
+│   ├── mcp_config.json.template
+│   └── plugin.json
+├── scripts/
+│   └── install.py
+├── tests/
+│   ├── test_b1_multifile_and_table_grounding.py
+│   ├── test_b234_hook_hardening.py
+│   ├── test_backends_and_planner.py
+│   ├── test_benchmark_vram_telemetry.py
+│   ├── test_cross_hardware_portability.py
+│   ├── test_engagement_nudges.py
+│   ├── test_error_hardening.py
+│   ├── test_grounding.py
+│   ├── test_installer_safety.py
+│   ├── test_mcp_and_hook.py
+│   ├── test_r101_headless_runtime.py
+│   ├── test_safety.py
+│   ├── test_security_hardening.py
+│   ├── test_sprint_and_core.py
+│   ├── test_tier_s_phase1.py
+│   ├── test_tier_strategies.py
+│   ├── test_wave0_capabilities_and_locks.py
+│   ├── test_wave0_extractors.py
+│   ├── test_wave0_validators.py
+│   ├── test_wave1_brick1a_planner.py
+│   ├── test_wave1_brick1b_grounding.py
+│   ├── test_wave1_brick1c_read.py
+│   ├── test_wave1_brick1d_surface_and_locks.py
+│   ├── test_wave2_brick2a_async.py
+│   ├── test_wave2_brick2b_lifecycle.py
+│   ├── test_wave2_brick2c_review.py
+│   ├── test_wave2_brick2d_surface_and_locks.py
+│   ├── test_wave2_brick2e_profiles_and_hardening.py
+│   ├── test_wave2_sprint2_hardening.py
+│   ├── test_wave2_tier_cutoffs_and_matrix.py
+│   ├── test_wave3a_tier_m_multislot_and_review.py
+│   └── test_wave3b_bounded_draft.py
+├── .gitattributes
+├── .gitignore
+├── APPRENTICE_GPU_OPTIMIZATION_GUIDE.md
+├── APPRENTICE_START_HERE.md
+├── APPRENTICE_UPDATE.md
+├── ARCHITECTURE.md
+├── CHANGELOG.md
+├── install.ps1
+├── install.sh
+├── LICENSE.md
+├── README.md
+└── TIER_CAPABILITY_MATRIX.md
 +------------------------------------------------------------+
 ```
 
-### [`Brand`](../Projects/Brand/Brand.md) (`software` | `HEAD: 49354b32094e` | `Tree: d0509ca37b2c`)
+### [`Brand`](../Projects/Brand/Brand.md) (`software` | `HEAD: 49354b3` | `Tree: b36ada7871e2`)
 - **Repository Location**: `/home/orin/Projects/Alchemical3D/Brand`
 
 ```text
@@ -570,12 +503,11 @@ last_synced: "2026-12-03"
 │       └── Alchemical-3D-Logo-WoB.svg
 ├── images/
 │   └── alchemical-cd-master-guideline.png
-├── .git/ (excluded)
 └── README.md
 +------------------------------------------------------------+
 ```
 
-### [`Extras`](../Projects/Extras/Extras.md) (`hardware` | `HEAD: cfef0fdbfcc8` | `Tree: 40edca68895b`)
+### [`Extras`](../Projects/Extras/Extras.md) (`hardware` | `HEAD: cfef0fd` | `Tree: e809d28313d1`)
 - **Repository Location**: `/home/orin/Projects/Alchemical3D/Extras`
 
 ```text
@@ -584,14 +516,13 @@ last_synced: "2026-12-03"
 +------------------------------------------------------------+
 
 ./
-├── .git/ (excluded)
 ├── Alch_Cube_20mm_V4.stl
 ├── Alchemical_20mm_Cube.stl
 └── README.md
 +------------------------------------------------------------+
 ```
 
-### [`Homunculus`](../Projects/Homunculus/Homunculus.md) (`software` | `HEAD: b78351274d2b` | `Tree: b6b8ac5ad1cf`)
+### [`Homunculus`](../Projects/Homunculus/Homunculus.md) (`software` | `HEAD: f58cff7` | `Tree: dc653062523a`)
 - **Repository Location**: `/home/orin/Projects/Alchemical3D/Homunculus`
 
 ```text
@@ -600,116 +531,117 @@ last_synced: "2026-12-03"
 +------------------------------------------------------------+
 
 ./
-├── adapters/
-│   ├── agents_md/
-│   │   ├── AGENTS.md
-│   │   └── README.md
-│   ├── antigravity/
-│   │   ├── hooks.json
-│   │   └── README.md
-│   ├── claude_code/
-│   │   ├── CLAUDE.md
-│   │   ├── README.md
-│   │   └── settings.json
-│   ├── claude_cowork/
-│   │   └── README.md
-│   └── cursor/
-│       ├── rules/
-│       │   ├── homunculus-co-engineering-partner.mdc
-│       │   ├── homunculus-data-and-credential-safety.mdc
-│       │   └── homunculus-verifiable-accuracy.mdc
-│       └── README.md
-├── addons/
-│   ├── author-voice-cadence/
-│   │   ├── corpus_inbox/
-│   │   ├── scripts/
-│   │   │   └── extract_voice_cadence.py
-│   │   ├── templates/
-│   │   │   ├── Cadence_Report_Template.md
-│   │   │   └── Voice_Profile_Template.md
-│   │   └── SKILL.md
-│   └── hardware-cad-inspector/
-│       ├── scripts/
-│       │   └── inspect_hardware_ecosystem.py
-│       └── SKILL.md
 ├── docs/
-│   ├── Capabilities_and_Architecture_Guide.md
-│   ├── Commands_and_Prompts_Reference.md
-│   ├── Developer_Data_Safety_Guidelines.md
-│   ├── FAQ.md
-│   ├── Memory_Setup_README.md
-│   ├── Quick_Start_and_Setup_Guide.md
-│   └── Release_and_Community_Guide.md
-├── hooks/
-│   └── hooks.json
-├── rules/
-│   ├── co-engineering-partner.md
-│   ├── data-and-credential-safety.md
-│   └── verifiable-accuracy.md
+│   ├── Architecture_and_Memory_Guide.md
+│   └── Data_Safety_and_Packs_Guide.md
+├── homunculus/
+│   ├── claims/
+│   │   ├── __init__.py
+│   │   ├── _engine.py
+│   │   └── verify.py
+│   ├── memory/
+│   │   ├── __init__.py
+│   │   ├── embeddings.py
+│   │   ├── fts_index.py
+│   │   ├── hygiene.py
+│   │   ├── migrate.py
+│   │   ├── recall.py
+│   │   ├── store.py
+│   │   └── tree.py
+│   ├── packs/
+│   │   └── __init__.py
+│   ├── safety/
+│   │   ├── __init__.py
+│   │   ├── _boundary_engine.py
+│   │   ├── _portability_engine.py
+│   │   ├── boundary.py
+│   │   └── portability.py
+│   ├── sandbox/
+│   │   ├── __init__.py
+│   │   ├── _runner_engine.py
+│   │   └── runner.py
+│   ├── __init__.py
+│   ├── __main__.py
+│   ├── _compat_gateway.py
+│   ├── _compat_paths.py
+│   ├── config.py
+│   ├── hook.py
+│   └── mcp_stdio.py
+├── plugin/
+│   ├── rules/
+│   │   └── homunculus.md
+│   ├── claude_hooks.json.template
+│   ├── hooks.json.template
+│   ├── mcp_config.json.template
+│   └── plugin.json
 ├── scripts/
-│   ├── audit_data_boundary.py
-│   ├── audit_portability.py
-│   ├── build_adapters.py
-│   ├── homunculus_paths.py
-│   ├── kernel_seal.json
-│   ├── memory_gateway.py
-│   └── script_contracts.json
+│   ├── .gitkeep
+│   └── install.py
 ├── skills/
 │   ├── claim-verification/
-│   │   ├── scripts/
-│   │   │   └── verify_claims.py
-│   │   └── SKILL.md
-│   ├── doc-and-card-studio/
-│   │   ├── references/
-│   │   │   └── doc_templates.md
-│   │   ├── scripts/
-│   │   │   ├── audit_repo_docs.py
-│   │   │   └── format_image.py
-│   │   └── SKILL.md
-│   ├── engineering-sandbox/
-│   │   ├── references/
-│   │   │   └── frame_playbooks.md
-│   │   ├── scripts/
-│   │   │   └── sandbox_runner.py
-│   │   └── SKILL.md
-│   ├── memory-hygiene/
-│   │   ├── scripts/
-│   │   │   └── audit_memory_hygiene.py
-│   │   └── SKILL.md
-│   ├── pre-commit-gate/
-│   │   └── SKILL.md
-│   ├── project-memory/
-│   │   ├── scripts/
-│   │   │   └── sync_memory.py
-│   │   └── SKILL.md
-│   ├── skill-architect/
-│   │   ├── references/
-│   │   │   ├── cleanup_and_builder_walkthroughs.md
-│   │   │   └── ring0_sudo_protocol.md
-│   │   ├── scripts/
-│   │   │   └── audit_skill_hygiene.py
-│   │   └── SKILL.md
-│   ├── subagent-orchestrator/
-│   │   ├── references/
-│   │   │   ├── oracle_cli_cheatsheet.md
-│   │   │   └── orchestration_playbooks.md
-│   │   └── SKILL.md
-│   ├── teach-me/
-│   │   ├── references/
-│   │   │   └── brief_authoring_playbook.md
-│   │   ├── scripts/
-│   │   │   └── teach_brief.py
-│   │   └── SKILL.md
-│   └── visual-studio/
-│       ├── scripts/
-│       │   └── render_diagram.py
-│       └── SKILL.md
-├── templates/
-│   ├── community_sdk/
-│   │   ├── addon_skeleton/
+│   │   └── scripts/
+│   ├── core/
+│   │   ├── claim-verification/
 │   │   │   └── SKILL.md
-│   │   ├── Addon_Memory_Integration_Playbook.md
-│   │   └── README.md
+│   │   ├── engineering-sandbox/
+│   │   │   └── SKILL.md
+│   │   ├── pre-commit-gate/
+│   │   │   └── SKILL.md
+│   │   ├── project-memory/
+│   │   │   └── SKILL.md
+│   │   ├── skill-architect/
+│   │   │   └── SKILL.md
+│   │   └── subagent-orchestrator/
+│   │       └── SKILL.md
+│   ├── doc-and-card-studio/
+│   │   └── scripts/
+│   ├── engineering-sandbox/
+│   │   └── scripts/
+│   ├── memory-hygiene/
+│   │   └── scripts/
+│   ├── packs/
+│   │   ├── hardware/
+│   │   │   └── hardware-cad-inspector/
+│   │   │       ├── scripts/
+│   │   │       │   └── inspect_hardware_ecosystem.py
+│   │   │       └── SKILL.md
+│   │   ├── learning/
+│   │   │   └── teach-me/
+│   │   │       ├── references/
+│   │   │       │   └── brief_authoring_playbook.md
+│   │   │       ├── scripts/
+│   │   │       │   └── teach_brief.py
+│   │   │       └── SKILL.md
+│   │   ├── studio/
+│   │   │   ├── doc-and-card-studio/
+│   │   │   │   ├── references/
+│   │   │   │   │   └── doc_templates.md
+│   │   │   │   ├── scripts/
+│   │   │   │   │   ├── audit_repo_docs.py
+│   │   │   │   │   └── format_image.py
+│   │   │   │   └── SKILL.md
+│   │   │   └── visual-studio/
+│   │   │       ├── scripts/
+│   │   │       │   └── render_diagram.py
+│   │   │       └── SKILL.md
+│   │   └── voice/
+│   │       └── author-voice-cadence/
+│   │           ├── corpus_inbox/
+│   │           │   └── .gitkeep
+│   │           ├── scripts/
+│   │           │   └── extract_voice_cadence.py
+│   │           ├── templates/
+│   │           │   ├── Cadence_Report_Template.md
+│   │           │   └── Voice_Profile_Template.md
+│   │           └── SKILL.md
+│   ├── project-memory/
+│   │   └── scripts/
+│   ├── skill-architect/
+│   │   └── scripts/
+│   ├── teach-me/
+│   │   └── scripts/
+│   └── .gitkeep
+├── templates/
 │   ├── diagrams/
 │   │   ├── Diagram_Blueprints/
 │   │   │   ├── Benchmark_Progression_Dashboard_Blueprint.md
@@ -727,34 +659,17 @@ last_synced: "2026-12-03"
 │   │   ├── .claudeignore
 │   │   ├── .cursorignore
 │   │   └── .geminiignore
-│   ├── memory/
-│   │   ├── AGENTS.md
-│   │   ├── Decision_Profile.md
-│   │   ├── Engineering_Principles.md
-│   │   ├── Global_Standards_Index.md
-│   │   ├── Memory_Map_README.md
-│   │   ├── Project_Hardware.md
-│   │   ├── Project_Hub.md
-│   │   ├── Project_Lessons_Learned.md
-│   │   ├── Project_Playbooks.md
-│   │   ├── Project_Software.md
-│   │   ├── Quarantine_Note.md
-│   │   └── Task_Umbrella.md
+│   ├── .gitkeep
 │   └── homunculus_safety.example.json
 ├── tests/
-│   ├── test_adapters.py
-│   ├── test_claim_verification.py
-│   ├── test_core_skills.py
-│   ├── test_data_safety.py
-│   ├── test_foundation.py
-│   ├── test_project_memory.py
-│   ├── test_teach_me.py
-│   ├── test_v030_memory_platform.py
-│   ├── test_v037_memory_hygiene.py
-│   └── test_v038_option_d_plus.py
-├── .git/ (excluded)
+│   ├── .gitkeep
+│   ├── test_v2_phase1_core_guard.py
+│   ├── test_v2_phase2_memory.py
+│   ├── test_v2_phase3_engines_mcp.py
+│   └── test_v2_phase4_packaging.py
 ├── .gitignore
 ├── HOMUNCULUS_START_HERE.md
+├── HOMUNCULUS_UPDATE.md
 ├── install.ps1
 ├── install.sh
 ├── LICENSE.md
@@ -762,7 +677,7 @@ last_synced: "2026-12-03"
 +------------------------------------------------------------+
 ```
 
-### [`Maker-Tools`](../Projects/Maker-Tools/Maker-Tools.md) (`software` | `HEAD: 29641c5802f8` | `Tree: 9c7d9625f4e2`)
+### [`Maker-Tools`](../Projects/Maker-Tools/Maker-Tools.md) (`software` | `HEAD: 29641c5` | `Tree: c63d3aa067dc`)
 - **Repository Location**: `/home/orin/Projects/Alchemical3D/Maker-Tools`
 
 ```text
@@ -771,14 +686,13 @@ last_synced: "2026-12-03"
 +------------------------------------------------------------+
 
 ./
-├── .git/ (excluded)
 ├── Filament_Guide.md
 ├── README.md
 └── Tools_and_Hardware.md
 +------------------------------------------------------------+
 ```
 
-### [`Organization_Profile`](../Projects/Organization_Profile/Organization_Profile.md) (`software` | `HEAD: b74920e09eed` | `Tree: 2c1bd93b5b77`)
+### [`Organization_Profile`](../Projects/Organization_Profile/Organization_Profile.md) (`software` | `HEAD: b74920e` | `Tree: 46d806951bc2`)
 - **Repository Location**: `/home/orin/Projects/Alchemical3D/.github`
 
 ```text
@@ -787,13 +701,12 @@ last_synced: "2026-12-03"
 +------------------------------------------------------------+
 
 ./
-├── profile/
-│   └── README.md
-└── .git/ (excluded)
+└── profile/
+    └── README.md
 +------------------------------------------------------------+
 ```
 
-### [`Pestle_Rotational_Bowden`](../Projects/Pestle_Rotational_Bowden/Pestle_Rotational_Bowden.md) (`hardware` | `HEAD: 7197d2bed1fd` | `Tree: ac67baacbab6`)
+### [`Pestle_Rotational_Bowden`](../Projects/Pestle_Rotational_Bowden/Pestle_Rotational_Bowden.md) (`hardware` | `HEAD: 7197d2b` | `Tree: 7aeccd3c0927`)
 - **Repository Location**: `/home/orin/Projects/Alchemical3D/Pestle_Rotational_Bowden`
 
 ```text
@@ -827,14 +740,13 @@ last_synced: "2026-12-03"
 │           ├── pestle_motor_plate.stl
 │           ├── pestle_top_plate.stl
 │           └── README.md
-├── .git/ (excluded)
 ├── .gitignore
 ├── LICENSE.md
 └── README.md
 +------------------------------------------------------------+
 ```
 
-### [`Pneuma_Remote_Air`](../Projects/Pneuma_Remote_Air/Pneuma_Remote_Air.md) (`hardware` | `HEAD: 0702c9c1c541` | `Tree: c37739a571b2`)
+### [`Pneuma_Remote_Air`](../Projects/Pneuma_Remote_Air/Pneuma_Remote_Air.md) (`hardware` | `HEAD: 0702c9c` | `Tree: 31d157046e61`)
 - **Repository Location**: `/home/orin/Projects/Alchemical3D/Pneuma_Remote_Air`
 
 ```text
@@ -881,7 +793,6 @@ last_synced: "2026-12-03"
 │   ├── Pneuma_201 parts - Front_Cover.stl
 │   ├── Pneuma_201 parts - Main_Body.stl
 │   └── Pneuma_201 parts - Rear_Cover.stl
-├── .git/ (excluded)
 ├── Assembly_Guide.md
 ├── BOM.md
 ├── LICENSE.md

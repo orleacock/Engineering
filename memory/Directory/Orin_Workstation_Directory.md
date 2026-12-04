@@ -3,13 +3,13 @@ title: "Orin_Workstation — Memory & Repository Directory Tree"
 entity: "Orin_Workstation"
 compartment: "private"
 type: "entity-directory"
-tree_hash: "71871e9928cb"
-last_synced: "2026-11-30"
+tree_hash: "dc59f5219194"
+last_synced: "2026-12-04"
 ---
 
 # 🗂️ `Orin_Workstation` — Directory Lookup Map (`entity: Orin_Workstation`)
 
-> **Turn-1 Cold-Start Location Map (`pre-commit-gate` Stage X)**: Read this note on Turn 1 to resolve exact file paths across `<memory_root>/` and `Orin_Workstation` repositories without running `ls`, `find`, or `os.listdir` probes. Cross-entity repositories outside `Orin_Workstation` are strictly excluded (`CROSS_ENTITY_CONTAMINATION` firewall).
+> **Visual Obsidian & Turn-1 Location Map (Homunculus v2)**: Every active file in `<memory_root>/` and every `Orin_Workstation` repository accounted for in one clean view. Cross-entity repositories outside `Orin_Workstation` are strictly excluded.
 
 - **Directory Index**: [`Directory_Index.md`](Directory_Index.md) | **Task Umbrella**: [`Orin_Workstation_Tasks.md`](../Tasks/Orin_Workstation_Tasks.md)
 
@@ -27,9 +27,7 @@ last_synced: "2026-11-30"
 │   └── Project_Ecosystem_Map.canvas
 ├── Directory/
 │   ├── Directory_Index.md
-│   ├── Orin_Workstation_Decision_Router.md
-│   ├── Orin_Workstation_Directory.md
-│   └── Orin_Workstation_memory_index.json
+│   └── Orin_Workstation_Directory.md
 ├── Host_Runtime/
 │   ├── Pages/
 │   └── Host_Runtime_Lessons.md
@@ -79,7 +77,7 @@ last_synced: "2026-11-30"
 
 ## 2. `Orin_Workstation` Repository Directory Trees (`1` Indexed)
 
-### [`Workstation_Operations`](../Projects/Workstation_Operations/Workstation_Operations.md) (`software` | `HEAD: UNTRACKED` | `Tree: 69c5621ed72c`)
+### [`Workstation_Operations`](../Projects/Workstation_Operations/Workstation_Operations.md) (`software` | `HEAD: 4416485` | `Tree: e35178b99c77`)
 - **Repository Location**: `../scripts`
 
 ```text
@@ -97,17 +95,9 @@ last_synced: "2026-11-30"
 ├── umbrella_configs/
 │   ├── Home.homunculus.json
 │   └── Projects.homunculus.json
-├── benchmark_history.jsonl
-├── benchmark_homunculus.py
 ├── bootstrap_workstation.sh
 ├── git_pre_commit_boundary.sh
-├── h_sudo.sh
-├── homunculus_version.json
 ├── model_db.py
-├── pre_push_engineering_guard.sh
-├── snapshot_homunculus_version.py
-├── telemetry_pulse_history.jsonl
-├── verified_fastpath.py
-└── version_manager.py
+└── pre_push_engineering_guard.sh
 +------------------------------------------------------------+
 ```

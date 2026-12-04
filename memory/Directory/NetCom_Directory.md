@@ -3,13 +3,13 @@ title: "NetCom — Memory & Repository Directory Tree"
 entity: "NetCom"
 compartment: "private"
 type: "entity-directory"
-tree_hash: "7edd22b4d3b2"
-last_synced: "2026-11-19"
+tree_hash: "a9f23935be73"
+last_synced: "2026-12-04"
 ---
 
 # 🗂️ `NetCom` — Directory Lookup Map (`entity: NetCom`)
 
-> **Turn-1 Cold-Start Location Map (`pre-commit-gate` Stage X)**: Read this note on Turn 1 to resolve exact file paths across `<memory_root>/` and `NetCom` repositories without running `ls`, `find`, or `os.listdir` probes. Cross-entity repositories outside `NetCom` are strictly excluded (`CROSS_ENTITY_CONTAMINATION` firewall).
+> **Visual Obsidian & Turn-1 Location Map (Homunculus v2)**: Every active file in `<memory_root>/` and every `NetCom` repository accounted for in one clean view. Cross-entity repositories outside `NetCom` are strictly excluded.
 
 - **Directory Index**: [`Directory_Index.md`](Directory_Index.md) | **Task Umbrella**: [`NetCom_Tasks.md`](../Tasks/NetCom_Tasks.md)
 
@@ -29,9 +29,7 @@ last_synced: "2026-11-19"
 │   └── Project_Ecosystem_Map.canvas
 ├── Directory/
 │   ├── Directory_Index.md
-│   ├── NetCom_Decision_Router.md
-│   ├── NetCom_Directory.md
-│   └── NetCom_memory_index.json
+│   └── NetCom_Directory.md
 ├── Host_Runtime/
 │   ├── Pages/
 │   └── Host_Runtime_Lessons.md
@@ -79,7 +77,7 @@ last_synced: "2026-11-19"
 
 ## 2. `NetCom` Repository Directory Trees (`1` Indexed)
 
-### [`NetCom_Engineering_Assistant`](../Projects/NetCom_Engineering_Assistant/NetCom_Engineering_Assistant.md) (`software` | `HEAD: UNTRACKED` | `Tree: 8744fdc518bf`)
+### [`NetCom_Engineering_Assistant`](../Projects/NetCom_Engineering_Assistant/NetCom_Engineering_Assistant.md) (`software` | `HEAD: 4416485` | `Tree: 8b2d7c00b54f`)
 - **Repository Location**: `/home/orin/Projects/Engineering/NEA_v2.2.3`
 
 ```text
@@ -88,6 +86,10 @@ last_synced: "2026-11-19"
 +------------------------------------------------------------+
 
 ./
+├── .agents/
+│   └── skills/
+│       └── nea-copilot-builder/
+│           └── SKILL.md
 ├── Copilot_Agents/
 │   ├── NEA_BOM_Builder/
 │   │   ├── Knowledge/
@@ -173,12 +175,14 @@ last_synced: "2026-11-19"
 │   │   └── SKILL.md
 │   └── Skills_Deployment_Guide.md
 ├── Templates/
+│   ├── .nea_inspect_cache.json
 │   ├── BOM_Materials_Master_Template.xlsx
 │   ├── Cable_Running_List_Template.xlsx
 │   ├── Project_Cover_Sheet_Template.xlsx
 │   └── Timesheet_Template.xlsx
 ├── Testbeds/
 │   └── 307-2/
+│       ├── .nea_inspect_cache.json
 │       ├── BOM_Materials_Master_Template.xlsx
 │       ├── Cable_Running_List_Template.xlsx
 │       └── Project_Cover_Sheet_Template.xlsx

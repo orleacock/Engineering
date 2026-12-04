@@ -10,7 +10,7 @@ last_synced: "2026-12-03"
 
 # Apprentice — Software, CLI & Schema Telemetry (`_Software.md`)
 
-> **Authoritative Software Truth Ledger (`sync_software_telemetry`)**: Populated via `sync_memory.py --sync-software --project Apprentice`. Used by `verify_claims.py` as primary software/CLI/schema ground truth for `Apprentice` (`entity: Alchemical-3D`).
+> **Authoritative Software Truth Ledger (`sync_software_telemetry`)**: Indexed by `homunculus_memory` FTS5 and verified by `homunculus_verify` as primary software/CLI/schema ground truth for `Apprentice` (`entity: Alchemical-3D`).
 
 ---
 

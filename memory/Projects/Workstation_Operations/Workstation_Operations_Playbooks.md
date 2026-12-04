@@ -4,22 +4,26 @@ entity: "Orin_Workstation"
 compartment: "private"
 note_type: "procedural_playbooks"
 authoritative: false
-last_synced: "2026-11-18"
+last_synced: "2026-12-04"
 ---
 
 # Workstation_Operations — Procedural Engineering Playbooks (`PB-xx`)
 
-> **Portable Procedural Memory (`entity: Orin_Workstation` | `authoritative: false`)**: Stores verified, multi-step **"How to Execute"** engineering workflows (`Trigger / Task Pattern -> Ordered Execution Steps -> Verification Gate`) for `Workstation_Operations` and its `Orin_Workstation` ecosystem companions. Playbooks are indexed as 1-line `[PLAYBOOK]` radar capsules in `<Entity>_memory_index.json` (`0` Turn-1 token overhead) and expanded on demand via `sync_memory.py --project Workstation_Operations --playbook-id <PB-xx>`. Quantitative hardware/software specifications must still be verified against primary repository sources via `verify_claims.py`.
+> **Portable Procedural Memory (`entity: Orin_Workstation` | `authoritative: false`)**: Stores verified, multi-step **"How to Execute"** workstation workflows (`Trigger / Task Pattern -> Ordered Execution Steps -> Verification Gate`). Indexed automatically via `homunculus_memory` FTS5.
 
 ---
 
-## 1. Procedural Playbooks Ledger (`Trigger -> Ordered Procedure -> Verification Gate`)
+## 1. Procedural Playbooks Ledger
 
-| ID | Tier | Date | Trigger / Task Pattern | Verification Gate | Target Files / Anchor |
+| ID | Status | Date | Trigger / Task Pattern | Verification Gate | Target Files / Anchor |
 | :--- | :---: | :--- | :--- | :--- | :--- |
-| `PB-WS-01` | `TIER2` | `2026-11-18` | Workstation Homunculus v0.Y.Z release promotion, full-system-suite benchmark gate, and immutable 0444 RAID... | benchmark_homunculus.py verdict PASS + version_manager.py LOCKED_RELEASE_TAG + snapshot_homunculus_version.py... | `benchmark_homunculus.py` ([`Workstation_Operations_Software.md`](Workstation_Operations_Software.md)), `version_manager.py` ([`Workstation_Operations_Software.md`](Workstation_Operations_Software.md)), `snapshot_homunculus_version.py` ([`Workstation_Operations_Software.md`](Workstation_Operations_Software.md)) |
+| `PB-WS-01` | `active` | `2026-12-04` | Workstation Homunculus v2 / Apprentice plugin upgrade, release cutover, and git hook verification | Unit tests OK, `homunculus_audit(boundary + portability)` 0 violations, `bootstrap_workstation.sh --check` OK | `scripts/bootstrap_workstation.sh`, `scripts/git_pre_commit_boundary.sh`, `scripts/pre_push_engineering_guard.sh` |
 
-### `PB-WS-01` [TIER2] — Workstation Homunculus v0.Y.Z release promotion, full-system-suite benchmark gate, and immutable 0444 RAID... (`2026-11-18`)
-- **Trigger / Task Pattern:** Workstation Homunculus v0.Y.Z release promotion, full-system-suite benchmark gate, and immutable 0444 RAID deliverable cut
-- **Ordered Execution Procedure:** 1. Run pre-commit-gate Stage X/Y/Z (homunculus_paths.py --sync-maps, sync_memory.py --sync-software, audit_portability.py, audit_data_boundary.py --worktree, sync_memory.py --audit --verify-checkpoints, sync_memory.py --lock-memory-rules, homunculus_paths.py --sudo-seal / h_sudo.sh seal-all) and benchmark_homunculus.py --profile full-system-suite. 2. Commit clean worktrees locally and run version_manager.py --bump minor\|patch --reason "...". 3. Cut a single write-once 0444/0555 RAID deliverable via snapshot_homunculus_version.py --label <milestone> (never mutate prior locked RAID snapshots in place; hold remote git push until explicit user confirmation).
-- **Verification Gate:** benchmark_homunculus.py verdict PASS + version_manager.py LOCKED_RELEASE_TAG + snapshot_homunculus_version.py SHA256SUMS.txt PASS (`benchmark_homunculus.py` ([`Workstation_Operations_Software.md`](Workstation_Operations_Software.md)), `version_manager.py` ([`Workstation_Operations_Software.md`](Workstation_Operations_Software.md)), `snapshot_homunculus_version.py` ([`Workstation_Operations_Software.md`](Workstation_Operations_Software.md))). (`benchmark_homunculus.py` ([`Workstation_Operations_Software.md`](Workstation_Operations_Software.md)), `version_manager.py` ([`Workstation_Operations_Software.md`](Workstation_Operations_Software.md)), `snapshot_homunculus_version.py` ([`Workstation_Operations_Software.md`](Workstation_Operations_Software.md))).
+### `PB-WS-01` [active] — Workstation Plugin Upgrade & Release Verification (`2026-12-04`)
+- **Trigger / Task Pattern:** Upgrading or cutting over Homunculus v2 or Apprentice on the workstation, or auditing multi-repo boundary hooks.
+- **Ordered Execution Procedure:**
+  1. Run unit tests (`python3 -B -m unittest discover -s tests -p "test_*.py"`) and `homunculus_audit(mode="portability")` + `homunculus_audit(mode="boundary_worktree")` on the target repository.
+  2. Re-sync installed plugins using single unchained installer invocations (`Alchemical3D/Homunculus/scripts/install.py --client antigravity --packs all` and/or `Alchemical3D/Apprentice/scripts/install.py --sync-installed`).
+  3. Run `bash /home/orin/Projects/Engineering/scripts/bootstrap_workstation.sh --check` to verify hooks, umbrella configs, and Obsidian vault registration.
+  4. Run `pre-commit-gate` (`homunculus_memory(sync_tree + handoff + audit)` and `homunculus_audit(boundary_staged)`), commit cleanly, and push only after explicit user confirmation.
+- **Verification Gate:** Unit suites pass, `0` boundary/portability violations, `CoreGuard: ON`, and `bootstrap_workstation.sh --check` exits `0`.

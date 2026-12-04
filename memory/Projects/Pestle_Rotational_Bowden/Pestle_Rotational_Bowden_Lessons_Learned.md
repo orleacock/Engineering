@@ -13,7 +13,7 @@ Part of the [`README.md`](../../README.md) and project-scoped troubleshooting le
 
 > [!IMPORTANT]
 > **Containment, Failed-Attempt Quarantine & Role Separation**
-> 1. **Failed-Attempt Quarantine (`verify_claims.py` Auto-Exclusion):** Automatically excluded (`excluded_lessons_learned_sources`) when scanning `--sources`. Canonical specifications and active `Mode B1` assembly rules live in [`Pestle_Rotational_Bowden`](Pestle_Rotational_Bowden.md) and [`Pestle_Rotational_Bowden_Hardware`](Pestle_Rotational_Bowden_Hardware.md).
+> 1. **Failed-Attempt Quarantine (`homunculus_verify` Auto-Exclusion):** Automatically excluded (`excluded_lessons_learned_sources`) when scanning `--sources`. Canonical specifications and active `Mode B1` assembly rules live in [`Pestle_Rotational_Bowden`](Pestle_Rotational_Bowden.md) and [`Pestle_Rotational_Bowden_Hardware`](Pestle_Rotational_Bowden_Hardware.md).
 > 2. **Role Separation:** Active `Open [TBD]` items are tracked exclusively in [`Pestle_Rotational_Bowden`](Pestle_Rotational_Bowden.md) (`## 🔍 Provenance Status & Open [TBD] / [CONFLICT] Ledger`). This file records **only** historical post-mortems, mechanical fracture root causes, and coupled Bowden trajectory lessons.
 
 ---
@@ -34,7 +34,7 @@ Part of the [`README.md`](../../README.md) and project-scoped troubleshooting le
 | ID | Date | Symptom / Failure Observed | Root Cause | Permanent Guardrail / Rule or Code Fix | Verification Anchor |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `LL-PST-01` | `2026-11-05` | Top-side pivot insert binding, unbraced `PC4-M6` arm shear & bracket fracture | Top-side ridge enters swing plane; unbraced press loads Z-layers in shear | Press lever `M3x5x4mm` insert bottom-flush; brace `PC4-M6` arm; compress spring on lever | [`Pestle_Rotational_Bowden.md`](Pestle_Rotational_Bowden.md) |
-| `LL-PST-02` | `2026-11-05` | Monolithic `README.md` table-to-step fastener & insert count drift | Single-file manual editing prior to `verify_claims.py` & Check `#7b` | Enforce `verify_claims.py` + `audit_repo_docs.py` Check `#7b` on table/step edits | [`Pestle_Rotational_Bowden.md`](Pestle_Rotational_Bowden.md) |
+| `LL-PST-02` | `2026-11-05` | Monolithic `README.md` table-to-step fastener & insert count drift | Single-file manual editing prior to `homunculus_verify` & Check `#7b` | Enforce `homunculus_verify` + `audit_repo_docs.py` Check `#7b` on table/step edits | [`Pestle_Rotational_Bowden.md`](Pestle_Rotational_Bowden.md) |
 | `LL-PST-03` | `2026-11-05` | Fixed frame Bowden S-curve capstan drag (`~508mm` PTFE) | Fixed exit angles force tight radii across X/Y travel extremes | Swivel `BMG`+`NEMA 14` on `F5-12M` thrust bearing (`< 228.6mm` PTFE, `0.95mm` retract) | [`Pestle_Rotational_Bowden.md`](Pestle_Rotational_Bowden.md) |
 
 ### `LL-PST-01` [TIER2] [TRAP] — Top-Side Pivot Insert Binding & Cantilevered Support-Arm Shear Fractures
@@ -44,7 +44,7 @@ Part of the [`README.md`](../../README.md) and project-scoped troubleshooting le
 
 ### `LL-PST-02` [TIER2] [TRAP] — Monolithic `README.md` Table-to-Step Drift
 - **Symptom / Trap:** Maintaining the BOM and 12-step assembly guide inside a single monolithic `README.md` without automated cross-checking allowed fastener head-styles (`SHCS` vs. `BHCS`) and insert/bearing counts (`7` vs. `6` heat-sets; `1` `F5-12M` 3-piece thrust bearing vs. Steps `10 & 12`) to drift between the table and steps.
-- **Root Cause:** Single-file manual editing prior to deterministic `verify_claims.py` and `audit_repo_docs.py` (Check `#7b` fastener-dodging gate).
+- **Root Cause:** Single-file manual editing prior to deterministic `homunculus_verify` and `audit_repo_docs.py` (Check `#7b` fastener-dodging gate).
 - **Verified Resolution & Permanent Guardrail:** Enforced in `doc-and-card-studio` (`4+1` modular split + Check `#7b`); the `4` unresolved fastener/bearing conflicts are quarantined in [`Pestle_Rotational_Bowden`](Pestle_Rotational_Bowden.md)'s `Open [TBD] Ledger` for resolution during the modular split.
 
 ### `LL-PST-03` [TIER2] [TRAP] — Rotational Bowden Pivot vs. Fixed Frame Bowden Capstan Drag (`Alembic_Toolhead` Coupled)

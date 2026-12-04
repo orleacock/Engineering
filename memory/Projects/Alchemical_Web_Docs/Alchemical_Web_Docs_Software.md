@@ -10,7 +10,7 @@ last_synced: "2026-11-05"
 
 # Alchemical_Web_Docs — Software, CLI & Schema Telemetry (`_Software.md`)
 
-> **Authoritative Software Truth Ledger (`sync_software_telemetry`)**: Populated via `sync_memory.py --sync-software --project Alchemical_Web_Docs`. Used by `verify_claims.py` as primary software/CLI/schema ground truth for `Alchemical_Web_Docs` (`entity: Alchemical-3D`).
+> **Authoritative Software Truth Ledger (`sync_software_telemetry`)**: Indexed by `homunculus_memory` FTS5 and verified by `homunculus_verify` as primary software/CLI/schema ground truth for `Alchemical_Web_Docs` (`entity: Alchemical-3D`).
 
 ---
 

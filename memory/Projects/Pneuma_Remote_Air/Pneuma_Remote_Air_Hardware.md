@@ -79,4 +79,4 @@ Linked Parent Note: [`Pneuma_Remote_Air`](Pneuma_Remote_Air.md) | Hub: [`README.
 <!-- AUTO-HARDWARE-CFG:END -->
 
 ## 4. Verified Fasteners, Inserts & BOM Schedule
-- Populate verified hardware counts from authoritative assembly sources (`verify_claims.py` whitelist).
+- Populate verified hardware counts from authoritative assembly sources (`homunculus_verify` whitelist).

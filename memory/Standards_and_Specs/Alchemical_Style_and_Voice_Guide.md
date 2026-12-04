@@ -2,14 +2,14 @@
 title: "Alchemical-3D Brand, Storefront & Visual Card Addendum"
 entity: "Alchemical-3D"
 compartment: "public"
-last_synced: "2026-11-11"
+last_synced: "2026-12-04"
 ---
 
 # Alchemical-3D Brand, Storefront & Visual Card Addendum
 
 Defines **Alchemical-3D**-specific audience calibration, brand voice anchors, storefront structure, and card dimensions across all **Alchemical-3D** GitHub repositories.
-- **Generic Author Voice & Stylometrics (`Mode A1`/`A2`/`B1`/`B2`)**: Governed by [`Author_Voice_and_Cadence.md`](Author_Voice_and_Cadence.md) and `/home/orin/Projects/Alchemical3D/Homunculus/addons/author-voice-cadence/SKILL.md`.
-- **Automated Markdown, Alert & Card Pipeline**: Enforced by [`Image_and_Style_Rules.md`](Image_and_Style_Rules.md) and `/home/orin/Projects/Alchemical3D/Homunculus/skills/doc-and-card-studio/SKILL.md` (`audit_repo_docs.py` + `format_image.py`).
+- **Generic Author Voice & Stylometrics (`Mode A1`/`A2`/`B1`/`B2`)**: Governed by [`Author_Voice_and_Cadence.md`](Author_Voice_and_Cadence.md) and `/home/orin/Projects/Alchemical3D/Homunculus/skills/packs/voice/author-voice-cadence/SKILL.md`.
+- **Automated Markdown, Alert & Card Pipeline**: Enforced by [`Image_and_Style_Rules.md`](Image_and_Style_Rules.md) and `/home/orin/Projects/Alchemical3D/Homunculus/skills/packs/studio/doc-and-card-studio/SKILL.md` (`audit_repo_docs.py` + `format_image.py`).
 
 ---
 

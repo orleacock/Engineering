@@ -10,7 +10,7 @@ last_synced: "2026-11-05"
 
 # A3DP_Gantry_Assembly — Hardware, CAD & Firmware Telemetry (`_Hardware.md`)
 
-> **Authoritative Hardware Truth Ledger (`sync_hardware_telemetry`)**: Populated via `sync_memory.py --sync-hardware --project A3DP_Gantry_Assembly` (and `inspect_hardware_ecosystem.py`). Used by `verify_claims.py` as primary physical/electronic ground truth for `A3DP_Gantry_Assembly` (`entity: Alchemical-3D`).
+> **Authoritative Hardware Truth Ledger (`sync_hardware_telemetry`)**: Populated via `sync_memory.py --sync-hardware --project A3DP_Gantry_Assembly` (and `inspect_hardware_ecosystem.py`). Used by `homunculus_verify` as primary physical/electronic ground truth for `A3DP_Gantry_Assembly` (`entity: Alchemical-3D`).
 
 ---
 
