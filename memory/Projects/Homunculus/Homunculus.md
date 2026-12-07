@@ -3,12 +3,12 @@ project: "Homunculus"
 entity: "Alchemical-3D"
 compartment: "cleanroom"
 project_type: "software"
-status: "v2.0.0-alpha.1 (Engine-vs-Data Separation, FTS5 Dynamic Memory, MCP Server & Modular Packs)"
+status: "r1.0.1 (Engine-vs-Data Separation, FTS5+Nomic Dynamic Memory, MCP Server, CoreGuard & Modular Packs)"
 local_path: "/home/orin/Projects/Alchemical3D/Homunculus"
-repo_head_sha: "f58cff7"
-tree_hash: "ce51732b594d"
+repo_head_sha: "cac84dd73a6d"
+tree_hash: "ba16c3a22058"
 task_umbrella: "../../Tasks/Alchemical-3D_Tasks.md"
-last_synced: "2026-12-04"
+last_synced: "2026-12-06"
 ---
 
 ## 🧭 Homunculus Companion Notes & Project Navigation
@@ -52,20 +52,34 @@ Part of [`README.md`](../../README.md)
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: Homunculus | HEAD SHA: f58cff7eb1d0 | Tree Hash: ce51732b594d
+Repository: Homunculus | HEAD SHA: cac84dd73a6d | Tree Hash: ba16c3a22058
+  .github/
+  .github/workflows/
+  .github/workflows/ci.yml
   .gitignore
+  ARCHITECTURE.md
+  CHANGELOG.md
   HOMUNCULUS_START_HERE.md
   HOMUNCULUS_UPDATE.md
   LICENSE.md
   README.md
   docs/
-  docs/Architecture_and_Memory_Guide.md
-  docs/Data_Safety_and_Packs_Guide.md
+  docs/FAQ.md
+  docs/Memory_and_Obsidian_Guide.md
+  docs/Quick_Start_and_Setup_Guide.md
+  docs/Workflows_and_Skill_Packs_Guide.md
+  docs/images/
+  docs/images/diagram_how_homunculus_works.svg
+  docs/images/diagram_kickstart_handoff_loop.svg
+  docs/images/diagram_memory_fts5_vs_nomic.svg
+  docs/images/diagram_obsidian_neural_graph.svg
+  docs/images/diagram_workflows_and_packs.svg
   homunculus/
   homunculus/__init__.py
   homunculus/__main__.py
   homunculus/_compat_gateway.py
   homunculus/_compat_paths.py
+  homunculus/_shell.py
   homunculus/claims/
   homunculus/claims/__init__.py
   homunculus/claims/_engine.py
@@ -119,6 +133,8 @@ Repository: Homunculus | HEAD SHA: f58cff7eb1d0 | Tree Hash: ce51732b594d
   skills/core/pre-commit-gate/SKILL.md
   skills/core/project-memory/
   skills/core/project-memory/SKILL.md
+  skills/core/session-handoff/
+  skills/core/session-handoff/SKILL.md
   skills/core/skill-architect/
   skills/core/skill-architect/SKILL.md
   skills/core/subagent-orchestrator/
@@ -196,6 +212,10 @@ Repository: Homunculus | HEAD SHA: f58cff7eb1d0 | Tree Hash: ce51732b594d
   tests/test_v2_phase2_memory.py
   tests/test_v2_phase3_engines_mcp.py
   tests/test_v2_phase4_packaging.py
+  tests/test_v2_phase5_pack_runtime.py
+  tests/test_v2_phase6_cross_os.py
+  tests/test_v2_phase7_install_safety.py
+  tests/test_wave22_handoff_and_verify.py
 ```
 <!-- AUTO-TREE:END -->
 
@@ -203,9 +223,11 @@ Repository: Homunculus | HEAD SHA: f58cff7eb1d0 | Tree Hash: ce51732b594d
 
 ## Session Handoff
 <!-- SESSION-HANDOFF:START -->
-- **Updated:** `2026-12-04`
-- **Summary:** Enabled dedicated CPU Nomic Embed v1.5 (homunculus-embed.service on :8085, 0 VRAM), hardened embeddings.py/recall.py/fts_index.py (adaptive cosine filter, Nomic prefixes, N1 hyphenated IDs, query-first fail-fast, NaN/corrupt-blob guards, archive opt-in weight), and red-team hardened Antigravity/Claude hook.py + hooks.json.template (once-per-conversation banner dedup, Windows-safe hook exec, 14/14 CoreGuard attack vectors blocked). Verified 24/24 unit tests, 0/86 portability, 33/33 Suite 2, Apprentice 26-vector [GATE: PASS] (+0.1%), 3/3 Suite 3 cold-agent coexistence, and 2/2 live agy hook red-team tests.
+- **Updated:** `2026-12-05`
+- **HEAD SHA:** `7fc26c287855`
+- **Summary:** Implemented and committed 1B+2B+3A MCP reliability and thread-safety fixes on main @ 7fc26c287855 (12 files, +303/-74): isolated subprocess execution in homunculus/packs/__init__.py (run_repo_docs_audit) + main(argv=None) parity across all 4 pack scripts, safe_cwd() + repo_path/target_file hint discovery + repo_root forwarding against stale/unlinked CWD ENOENT, and thread-safe verify_target(use_cache) + boundary.py RLock. Verified 46/46 tests PASS, boundary_staged/worktree 0 findings, portability 0/100 violations, repo-docs 32/32 MD files 0 issues on Homunculus and 18/18 on Apprentice, and 12/12 modified files GPU-reviewed.
 - **Next Steps:**
-- Commit and push hardened Homunculus v2 hook/memory changes and Engineering embedding configs
-- Start fresh agy session so live MCP server reloads schema v3 cleanly
+- Optional: push main @ 7fc26c287855 to origin when ready
+- Open a fresh chat so the newly synced Homunculus MCP server loads the fixed repo_docs wrapper, safe_cwd guards, and thread-safe facades
+- Windows tester pulls main @ 7fc26c287855, runs install.ps1 -SyncInstalled, and verifies the 46-test suite + live homunculus_audit(mode='repo_docs')
 <!-- SESSION-HANDOFF:END -->
