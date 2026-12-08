@@ -3,7 +3,7 @@ title: "NetCom — Domain Task Umbrella"
 entity: "NetCom"
 compartment: "private"
 note_type: "task_umbrella"
-last_synced: "2026-11-17"
+last_synced: "2026-12-08"
 ---
 
 # 🏢 NetCom — Active Engineering Task Umbrella (`Tasks/NetCom_Tasks.md`)
@@ -15,11 +15,11 @@ last_synced: "2026-11-17"
 ---
 
 <!-- AUTO-ROLLUP:START -->
-**Progress Summary**: `8 / 9` Tasks Complete (`88.9%`) | Open Tasks: `1` | Open `[TBD]`s: `1`
+**Progress Summary**: `8 / 9` Tasks Complete (`88.9%`) | Open Tasks: `1` | Open `[TBD]`s: `0`
 
 | Project | Checkpoint (`HEAD` · `Worktree`) | Open Tasks | Open `[TBD]`s | Latest Handoff / Next Kickstart |
 | :--- | :--- | :---: | :---: | :--- |
-| [`NetCom_Engineering_Assistant`](../Projects/NetCom_Engineering_Assistant/NetCom_Engineering_Assistant.md) (`#L35`) | `UNTRACKED` (`untracked`, `2026-11-17`) | `1` | `1` | Next: Execute [P2] CRL -> Project BOM takeoff & rollup engine (GOV-001, GOV-008) in NetCom_Tasks.md · Stage pre-commit-gate & commit... |
+| [`NetCom_Engineering_Assistant`](../Projects/NetCom_Engineering_Assistant/NetCom_Engineering_Assistant.md) (`#L35`) | `6dbf3e8` (`clean`, `2026-12-08`) | `1` | `0` | Next: Execute [P2] CRL -> Project BOM takeoff & rollup engine (GOV-001, GOV-008) in NetCom_Tasks.md |
 <!-- AUTO-ROLLUP:END -->
 
 ---

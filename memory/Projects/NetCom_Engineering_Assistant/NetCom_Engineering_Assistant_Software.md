@@ -5,12 +5,12 @@ compartment: "private"
 telemetry_domain: "software"
 local_path: "/home/orin/Projects/Engineering/NEA_v2.2.3"
 inventory_sha256: "db1956669ebb"
-last_synced: "2026-11-17"
+last_synced: "2026-12-08"
 ---
 
 # NetCom_Engineering_Assistant — Software, CLI & Schema Telemetry (`_Software.md`)
 
-> **Authoritative Software Truth Ledger (`sync_software_telemetry`)**: Populated via `sync_memory.py --sync-software --project NetCom_Engineering_Assistant`. Used by `verify_claims.py` as primary software/CLI/schema ground truth for `NetCom_Engineering_Assistant` (`entity: NetCom`).
+> **Authoritative Software Truth Ledger (`homunculus_memory`)**: Indexed automatically by `homunculus_memory` FTS5 and used by `homunculus_verify` as primary software/CLI/schema ground truth for `NetCom_Engineering_Assistant` (`entity: NetCom`).
 
 ---
 

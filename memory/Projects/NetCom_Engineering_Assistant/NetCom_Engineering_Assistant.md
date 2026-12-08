@@ -5,13 +5,13 @@ compartment: "private"
 project_type: "software"
 status: "v2.2.3 Hardened"
 local_path: "/home/orin/Projects/Engineering/NEA_v2.2.3"
-repo_head_sha: "UNTRACKED"
-tree_hash: "8744fdc518bf"
-checkpoint_head_sha: "UNTRACKED"
+repo_head_sha: "6dbf3e8a7f5f"
+tree_hash: "49dadd3a3682"
+checkpoint_head_sha: "6dbf3e8a7f5f"
 checkpoint_tree_hash: "8744fdc518bf"
-checkpoint_worktree: "untracked"
+checkpoint_worktree: "clean"
 task_umbrella: "../../Tasks/NetCom_Tasks.md"
-last_synced: "2026-11-17"
+last_synced: "2026-12-08"
 checkpoint_lessons_digest: "1aabdc7e19bec61a"
 ---
 
@@ -53,7 +53,7 @@ checkpoint_lessons_digest: "1aabdc7e19bec61a"
   - `NEA_Timesheet_Consolidator/` (`NEA-AGT-006`, `6,206 / 8,000` chars `77.6%`, `5` `Knowledge/*.txt` files: `Behavior_v2.2.3.txt`, `Formatting_Standards_v2.2.3.txt`, `Workbook_Types_v2.2.3.txt`, `Timesheet_Standards_v2.2.3.txt` `NEA-STD-007`, `Timesheet_Consolidation_Workflow_v2.2.3.txt` `NEA-WF-006`)
 - **Core Guardrail Skill Suite (`Skills/` — `NEA-SKL-001`..`003` + `3` Packaged `<skill-name>.zip` Archives with Bundled `scripts/*.py`):**
   - Each `Skills/<skill-name>/` directory (`nea-anti-hallucination`, `nea-workbook-entry-guard`, `nea-verification-and-receipt`) contains root-level `SKILL.md` + `scripts/inspect_nea_workbooks.py` (with `nea-workbook-entry-guard` also bundling `scripts/edit_nea_workbooks.py`) alongside `<skill-name>.zip` per Microsoft's Declarative Agent Skills specification, documented in `Skills/Skills_Deployment_Guide.md`.
-  - `Skills/nea-anti-hallucination/SKILL.md` (`NEA-SKL-001`): Closed-world parametric lock, fail-closed gate, `[TBD: <var>]` / `[CONFLICT: <A> vs <B>]` abstention, and structural topology verification (uploaded to all 6 agents).
+  - `Skills/nea-anti-hallucination/SKILL.md` (`NEA-SKL-001`): Closed-world parametric lock, fail-closed gate, `TBD` / `CONFLICT` abstention tags, and structural topology verification (uploaded to all 6 agents).
   - `Skills/nea-workbook-entry-guard/SKILL.md` (`NEA-SKL-002`): Safe `.xlsx` data entry, `preserve_openxml_extensions()` (prevents `openpyxl.save()` from stripping `<extLst>` `x14:dataValidations` cross-sheet dropdowns), formula locks (`D`..`I` on `Project BOM`, `B17:B38` on `CRL Summary`, `AG17:AK38` on `Timesheet`), and 3-tier catalog `--lookup` gate (uploaded to the 5 Mode-2 Builder/Catalog/Repair/Timesheet agents).
   - `Skills/nea-verification-and-receipt/SKILL.md` (`NEA-SKL-003`): Pre/Post deterministic audit, `--verify-write ORIG EDITED`, `NEA-VRF-<12hex>` Review Receipts, `NEA-WRT-<12hex>` Write Receipts, and Gate C (`Cross-Duty Agent Advisories`, uploaded to all 6 agents).
 - **Deterministic Telemetry, Catalog, Repair, Timesheet Consolidation & Cross-Duty Routing Engine (`Scripts/` — `NEA-SCR-001` `v2.2.3`):** `Scripts/inspect_nea_workbooks.py` (automatically bundled into each skill package at `scripts/inspect_nea_workbooks.py`) — role-based workbook discovery (`BOM`, `CRL`, `COVER`, `TIMESHEET`), dynamic `Row 2` CRL header resolution & Row-2/Row-7 unmapped-column checks, label-driven `find_cover_sheet_coords()` parity, OpenXML `<dataValidation>` & `_FilterDatabase` audit (`[4E]`), `preserve_openxml_extensions()`, `--repair [--out-dir <dir>]` non-destructive formula/OpenXML repair, `--consolidate MANIFEST_JSON --template ... --out Week_of_MM-DD_to_MM-DD.xlsx` (`Weekly Summary` Tab 1 + `Job Summary` Tab 2 + alphabetical `Last, First` employee tabs), `--scope timesheet`, `--verify-write ORIG EDITED` (`NEA-WRT-<12hex>`), `SECTION 7: CROSS-DUTY AGENT ROUTING & HANDOFF ADVISORIES` (`🔄 [CROSS-DUTY -> <Agent>]`), `Pre/Post SHA-256` source immutability verification (`0 bytes modified`), 3-tier catalog audit (`tblMaterials` + `Fiber Assemblies` + `Cable Harness`), `Run ID` sequence continuity checks, duplicate `NE/FE` endpoint detection, and cryptographic `NEA-VRF-<12hex>` receipts
@@ -62,30 +62,27 @@ checkpoint_lessons_digest: "1aabdc7e19bec61a"
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: NEA_v2.2.3 | HEAD SHA: UNTRACKED | Tree Hash: 8744fdc518bf
+Repository: NEA_v2.2.3 | HEAD SHA: 6dbf3e8a7f5f | Tree Hash: 49dadd3a3682
+  .agents/
+  .agents/skills/
+  .agents/skills/nea-copilot-builder/
+  .agents/skills/nea-copilot-builder/SKILL.md
+  CHANGELOG.md
   Copilot_Agents/
+  Copilot_Agents/Agent_Builder_Guide.md
   Copilot_Agents/NEA_BOM_Builder/
+  Copilot_Agents/NEA_BOM_Builder/Agent_Config.md
+  Copilot_Agents/NEA_BOM_Builder/Instructions.txt
   Copilot_Agents/NEA_BOM_Builder/Knowledge/
-  Copilot_Agents/NEA_BOM_Builder/Knowledge/Behavior_v2.2.3.txt
   Copilot_Agents/NEA_BOM_Builder/Knowledge/BOM_Standards_v2.2.3.txt
+  Copilot_Agents/NEA_BOM_Builder/Knowledge/Behavior_v2.2.3.txt
   Copilot_Agents/NEA_BOM_Builder/Knowledge/Formatting_Standards_v2.2.3.txt
   Copilot_Agents/NEA_BOM_Builder/Knowledge/Project_BOM_Build_Workflow_v2.2.3.txt
   Copilot_Agents/NEA_BOM_Builder/Knowledge/Project_Metadata_Standard_v2.2.3.txt
   Copilot_Agents/NEA_BOM_Builder/Knowledge/Workbook_Types_v2.2.3.txt
-  Copilot_Agents/NEA_BOM_Builder/Agent_Config.md
-  Copilot_Agents/NEA_BOM_Builder/Instructions.txt
-  Copilot_Agents/NEA_Catalog_Manager/
-  Copilot_Agents/NEA_Catalog_Manager/Knowledge/
-  Copilot_Agents/NEA_Catalog_Manager/Knowledge/Behavior_v2.2.3.txt
-  Copilot_Agents/NEA_Catalog_Manager/Knowledge/BOM_Standards_v2.2.3.txt
-  Copilot_Agents/NEA_Catalog_Manager/Knowledge/Formatting_Standards_v2.2.3.txt
-  Copilot_Agents/NEA_Catalog_Manager/Knowledge/Material_Catalog_Workflow_v2.2.3.txt
-  Copilot_Agents/NEA_Catalog_Manager/Knowledge/Material_Master_Standards_v2.2.3.txt
-  Copilot_Agents/NEA_Catalog_Manager/Knowledge/NEA_Governance_Register_v2.2.3.txt
-  Copilot_Agents/NEA_Catalog_Manager/Knowledge/Workbook_Types_v2.2.3.txt
-  Copilot_Agents/NEA_Catalog_Manager/Agent_Config.md
-  Copilot_Agents/NEA_Catalog_Manager/Instructions.txt
   Copilot_Agents/NEA_CRL_Builder/
+  Copilot_Agents/NEA_CRL_Builder/Agent_Config.md
+  Copilot_Agents/NEA_CRL_Builder/Instructions.txt
   Copilot_Agents/NEA_CRL_Builder/Knowledge/
   Copilot_Agents/NEA_CRL_Builder/Knowledge/Behavior_v2.2.3.txt
   Copilot_Agents/NEA_CRL_Builder/Knowledge/CRL_Build_Workflow_v2.2.3.txt
@@ -93,18 +90,29 @@ Repository: NEA_v2.2.3 | HEAD SHA: UNTRACKED | Tree Hash: 8744fdc518bf
   Copilot_Agents/NEA_CRL_Builder/Knowledge/Formatting_Standards_v2.2.3.txt
   Copilot_Agents/NEA_CRL_Builder/Knowledge/Project_Metadata_Standard_v2.2.3.txt
   Copilot_Agents/NEA_CRL_Builder/Knowledge/Workbook_Types_v2.2.3.txt
-  Copilot_Agents/NEA_CRL_Builder/Agent_Config.md
-  Copilot_Agents/NEA_CRL_Builder/Instructions.txt
+  Copilot_Agents/NEA_Catalog_Manager/
+  Copilot_Agents/NEA_Catalog_Manager/Agent_Config.md
+  Copilot_Agents/NEA_Catalog_Manager/Instructions.txt
+  Copilot_Agents/NEA_Catalog_Manager/Knowledge/
+  Copilot_Agents/NEA_Catalog_Manager/Knowledge/BOM_Standards_v2.2.3.txt
+  Copilot_Agents/NEA_Catalog_Manager/Knowledge/Behavior_v2.2.3.txt
+  Copilot_Agents/NEA_Catalog_Manager/Knowledge/Formatting_Standards_v2.2.3.txt
+  Copilot_Agents/NEA_Catalog_Manager/Knowledge/Material_Catalog_Workflow_v2.2.3.txt
+  Copilot_Agents/NEA_Catalog_Manager/Knowledge/Material_Master_Standards_v2.2.3.txt
+  Copilot_Agents/NEA_Catalog_Manager/Knowledge/NEA_Governance_Register_v2.2.3.txt
+  Copilot_Agents/NEA_Catalog_Manager/Knowledge/Workbook_Types_v2.2.3.txt
   Copilot_Agents/NEA_Package_Reviewer/
+  Copilot_Agents/NEA_Package_Reviewer/Agent_Config.md
+  Copilot_Agents/NEA_Package_Reviewer/Instructions.txt
   Copilot_Agents/NEA_Package_Reviewer/Knowledge/
   Copilot_Agents/NEA_Package_Reviewer/Knowledge/Behavior_v2.2.3.txt
   Copilot_Agents/NEA_Package_Reviewer/Knowledge/Project_Review_Workflow_v2.2.3.txt
   Copilot_Agents/NEA_Package_Reviewer/Knowledge/Review_Report_Template_v2.2.3.txt
   Copilot_Agents/NEA_Package_Reviewer/Knowledge/Review_Standards_v2.2.3.txt
   Copilot_Agents/NEA_Package_Reviewer/Knowledge/Workbook_Types_v2.2.3.txt
-  Copilot_Agents/NEA_Package_Reviewer/Agent_Config.md
-  Copilot_Agents/NEA_Package_Reviewer/Instructions.txt
   Copilot_Agents/NEA_Repair_Tool/
+  Copilot_Agents/NEA_Repair_Tool/Agent_Config.md
+  Copilot_Agents/NEA_Repair_Tool/Instructions.txt
   Copilot_Agents/NEA_Repair_Tool/Knowledge/
   Copilot_Agents/NEA_Repair_Tool/Knowledge/Behavior_v2.2.3.txt
   Copilot_Agents/NEA_Repair_Tool/Knowledge/Formatting_Standards_v2.2.3.txt
@@ -112,55 +120,53 @@ Repository: NEA_v2.2.3 | HEAD SHA: UNTRACKED | Tree Hash: 8744fdc518bf
   Copilot_Agents/NEA_Repair_Tool/Knowledge/Project_Metadata_Standard_v2.2.3.txt
   Copilot_Agents/NEA_Repair_Tool/Knowledge/Workbook_Repair_Workflow_v2.2.3.txt
   Copilot_Agents/NEA_Repair_Tool/Knowledge/Workbook_Types_v2.2.3.txt
-  Copilot_Agents/NEA_Repair_Tool/Agent_Config.md
-  Copilot_Agents/NEA_Repair_Tool/Instructions.txt
   Copilot_Agents/NEA_Timesheet_Consolidator/
+  Copilot_Agents/NEA_Timesheet_Consolidator/Agent_Config.md
+  Copilot_Agents/NEA_Timesheet_Consolidator/Instructions.txt
   Copilot_Agents/NEA_Timesheet_Consolidator/Knowledge/
   Copilot_Agents/NEA_Timesheet_Consolidator/Knowledge/Behavior_v2.2.3.txt
   Copilot_Agents/NEA_Timesheet_Consolidator/Knowledge/Formatting_Standards_v2.2.3.txt
   Copilot_Agents/NEA_Timesheet_Consolidator/Knowledge/Timesheet_Consolidation_Workflow_v2.2.3.txt
   Copilot_Agents/NEA_Timesheet_Consolidator/Knowledge/Timesheet_Standards_v2.2.3.txt
   Copilot_Agents/NEA_Timesheet_Consolidator/Knowledge/Workbook_Types_v2.2.3.txt
-  Copilot_Agents/NEA_Timesheet_Consolidator/Agent_Config.md
-  Copilot_Agents/NEA_Timesheet_Consolidator/Instructions.txt
-  Copilot_Agents/Agent_Builder_Guide.md
+  NEA_Governance_Register_v2.2.3.md
+  NEA_User_and_DevOps_Manual.md
+  README.md
   Scripts/
   Scripts/build_copilot_agents.py
   Scripts/edit_nea_workbooks.py
   Scripts/inspect_nea_workbooks.py
   Scripts/package_nea_delivery.py
   Skills/
+  Skills/Skills_Deployment_Guide.md
   Skills/nea-anti-hallucination/
+  Skills/nea-anti-hallucination/SKILL.md
+  Skills/nea-anti-hallucination/nea-anti-hallucination.zip
   Skills/nea-anti-hallucination/scripts/
   Skills/nea-anti-hallucination/scripts/inspect_nea_workbooks.py
-  Skills/nea-anti-hallucination/nea-anti-hallucination.zip
-  Skills/nea-anti-hallucination/SKILL.md
   Skills/nea-verification-and-receipt/
+  Skills/nea-verification-and-receipt/SKILL.md
+  Skills/nea-verification-and-receipt/nea-verification-and-receipt.zip
   Skills/nea-verification-and-receipt/scripts/
   Skills/nea-verification-and-receipt/scripts/inspect_nea_workbooks.py
-  Skills/nea-verification-and-receipt/nea-verification-and-receipt.zip
-  Skills/nea-verification-and-receipt/SKILL.md
   Skills/nea-workbook-entry-guard/
+  Skills/nea-workbook-entry-guard/SKILL.md
+  Skills/nea-workbook-entry-guard/nea-workbook-entry-guard.zip
   Skills/nea-workbook-entry-guard/scripts/
   Skills/nea-workbook-entry-guard/scripts/edit_nea_workbooks.py
   Skills/nea-workbook-entry-guard/scripts/inspect_nea_workbooks.py
-  Skills/nea-workbook-entry-guard/nea-workbook-entry-guard.zip
-  Skills/nea-workbook-entry-guard/SKILL.md
-  Skills/Skills_Deployment_Guide.md
   Templates/
+  Templates/.nea_inspect_cache.json
   Templates/BOM_Materials_Master_Template.xlsx
   Templates/Cable_Running_List_Template.xlsx
   Templates/Project_Cover_Sheet_Template.xlsx
   Templates/Timesheet_Template.xlsx
   Testbeds/
   Testbeds/307-2/
+  Testbeds/307-2/.nea_inspect_cache.json
   Testbeds/307-2/BOM_Materials_Master_Template.xlsx
   Testbeds/307-2/Cable_Running_List_Template.xlsx
   Testbeds/307-2/Project_Cover_Sheet_Template.xlsx
-  CHANGELOG.md
-  NEA_Governance_Register_v2.2.3.md
-  NEA_User_and_DevOps_Manual.md
-  README.md
 ```
 <!-- AUTO-TREE:END -->
 
@@ -186,7 +192,7 @@ Full benchmark telemetry (`Runs #1`–`#7`) is archived in `2026-10-28_NEA_v1.3_
 
 ## 🔍 Provenance Status & Open [TBD] / [CONFLICT] Ledger
 > [!NOTE]
-> Figures inside this ledger are quarantined by `verify_claims.py` and are **not** treated as authorized source truth until resolved.
+> Figures inside this ledger are quarantined by `homunculus_verify` and are **not** treated as authorized source truth until resolved.
 
 - **Provenance Baseline:** Phase A `v1.3` $\rightarrow$ `v2.0.0` $\rightarrow$ `v2.2.3` Markdown, `Scripts/inspect_nea_workbooks.py` (`v2.2.3`), and 6-Agent `Copilot_Agents/` + `3` bundled-script `<skill-name>.zip` packages (`NEA-SCR-002` `v2.2.3`) verified across `7` cold-start blind sandboxes + two `5-Agent Parallel Cold-Start Blind Swarms` (`d871f794`..`93fb6f80` and Option 2 bundled-script swarm `0bf07258`, `f2291fdf`, `df1a3651`, `ebe27285`, `1f8cc443`, `0` hallucinations, `0` custom OpenXML parser code needed) + `NEA Timesheet Consolidator` Cold-Start `Blind-Light` (`24831c6b`) and `OS Dry-Run (+faults)` (`SBX-20261103_131300-7cb27db8` & `SBX-20261104_125900-8d70fad1`: `1/1` injected faults caught, `0` live host mutations, 100% ECMA-376 `xmllint` compliance); Phase B (`GOV-002`/`006`/`009`) sanitized `Templates/*.xlsx` to clean blank baselines (`NEA-VRF-B8758592E52D`, live remote NetCom M365 Copilot validated) while preserving seeded `307-2` workbooks in `Testbeds/307-2/` (`NEA-VRF-31A37EEFB1DF`), followed by `10/10` Phase C adversarial/delta-cache `OS Dry-Run` passes.
 - **Open Documentation `[TBD]` Items:** `None` (`open_tbd_count: 0` on controlled `v2.2.3` Markdown/Python baseline).
@@ -198,15 +204,13 @@ Full benchmark telemetry (`Runs #1`–`#7`) is archived in `2026-10-28_NEA_v1.3_
 
 ## 🚀 Session Handoff & Multi-Session Kickstart (`SESSION-HANDOFF`)
 <!-- SESSION-HANDOFF:START -->
-- **Last Session Timestamp**: `2026-11-17`
-- **Checkpoint Provenance**: `HEAD SHA: UNTRACKED` | `Tree Hash: 8744fdc518bf` | `Worktree: untracked` | `Last Verification: NEA-VRF-B8758592E52D / VRF-audit-0-violations`
-- **Where We Stopped (Verified State & Context)**:
-  Completed full NetCom memory decontamination & governance re-seal: LL-NEA-03 retired to TIER5 (0.0x recall), LL-NEA-05 in TIER3, LL-NEA-08 & LL-NEA-09 active, LL-NEA-02/Flowchart SVG/AUTO-TREE/_Software.md synced (8744fdc518bf, db1956669ebb), and Scripts/edit_nea_workbooks.py shipped (5/5 + 15 faults).
-- **Active Project State Ledger & Blockers**: None
-- **Next Session Kickstart & Discussion Points**:
-  1. Execute [P2] CRL -> Project BOM takeoff & rollup engine (GOV-001, GOV-008) in NetCom_Tasks.md
-  2. Stage pre-commit-gate & commit NEA_v2.2.3 + NetCom memory updates when ready
-- **Open Discussion / Alignment Questions**: NetCom memory & governance seal are clean; ready to build GOV-001/008 CRL->BOM takeoff engine or commit current baseline.
+- **Updated:** `2026-12-08`
+- **Latest Handoff:** [`2026-12-08_0820_netcom-nea-homunculus-v2-memory.md`](../../Handoffs/NetCom_Engineering_Assistant/2026-12-08_0820_netcom-nea-homunculus-v2-memory.md)
+- **HEAD SHA:** `6dbf3e8a7f5f`
+- **Summary:** Modernized NetCom_Engineering_Assistant memory dossier, lessons, archive, playbooks, launchpad, tasks, flowchart, and palette to Homunculus v2 (HEAD 6dbf3e8a7f5f, Tree 49dadd3a3682).
+- **Next Steps:**
+- Commit modernized NetCom memory updates in /home/orin/Projects/Engineering after pre-commit-gate boundary audit
+- Execute [P2] CRL -> Project BOM takeoff & rollup engine (GOV-001, GOV-008) or onboard a new NEA Copilot module
 <!-- SESSION-HANDOFF:END -->
 
 ---
@@ -214,7 +218,7 @@ Full benchmark telemetry (`Runs #1`–`#7`) is archived in `2026-10-28_NEA_v1.3_
 ## 🔒 Quarantine Zone (Unverified Notes, Scratch Specs & Open `[TBD]`s)
 
 > [!WARNING]
-> **`[QUARANTINED — DO NOT CITE AS FACT]`**: Everything inside this section (and inside [`Quarantine/`](Quarantine/Quarantine_README.md)) is explicitly unverified holding data. Downstream documentation, BOMs, calculations, and `verify_claims.py` must **never** treat items in this section as verified ground truth until empirically verified.
+> **`[QUARANTINED — DO NOT CITE AS FACT]`**: Everything inside this section (and inside [`Quarantine/`](Quarantine/Quarantine_README.md)) is explicitly unverified holding data. Downstream documentation, BOMs, calculations, and `homunculus_verify` must **never** treat items in this section as verified ground truth until empirically verified.
 
 <!-- QUARANTINE-ZONE:START -->
 - `None` *(Controlled `v2.2.3` baseline verified; place unverified notes here or in [`Quarantine/`](Quarantine/Quarantine_README.md) prior to verification.)*

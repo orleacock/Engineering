@@ -2,7 +2,7 @@
 title: "NetCom Engineering Assistant — M365 Copilot Execution Flowchart"
 entity: "NetCom"
 compartment: "private"
-last_synced: "2026-11-17"
+last_synced: "2026-12-08"
 ---
 
 # 🏢 NetCom Engineering Assistant (`NEA v2.2.3`) — M365 Copilot & Guardrail Execution Flowchart
@@ -21,7 +21,7 @@ Operational multi-layer execution flowchart for [`NetCom_Engineering_Assistant`]
 ## 🔄 Single-Command Re-Render (Strict Layout Gate, NetCom Corporate Palette)
 
 ```bash
-python3 /home/orin/.gemini/config/skills/visual-studio/scripts/render_diagram.py \
+python3 /home/orin/.gemini/config/plugins/homunculus/skills/visual-studio/scripts/render_diagram.py \
   --spec /home/orin/Projects/Engineering/memory/Diagrams/NEA_v2_Copilot_Execution_Flowchart.md \
   --palette netcom_corporate \
   --out-dir /home/orin/Projects/Engineering/memory/Diagrams \

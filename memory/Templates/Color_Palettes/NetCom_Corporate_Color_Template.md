@@ -5,7 +5,7 @@ palette_id: netcom_corporate
 aliases: [netcom_corporate]
 entity: "shared"
 compartment: "public"
-last_synced: "2026-11-05"
+last_synced: "2026-12-08"
 ---
 
 # 🎨 NetCom Corporate & Structured Cabling Color Template
@@ -19,7 +19,7 @@ Extracted from `netcom1989.com` corporate branding and standardized for `NetCom_
 
 ## 0. Machine-Readable Semantic Token Schema (`visual-studio`)
 
-*(Auto-discovered by `/home/orin/.gemini/config/skills/visual-studio/scripts/render_diagram.py` via `--palette netcom_corporate`.)*
+*(Auto-discovered by `/home/orin/.gemini/config/plugins/homunculus/skills/visual-studio/scripts/render_diagram.py` via `--palette netcom_corporate`.)*
 
 ```json palette_tokens
 {
