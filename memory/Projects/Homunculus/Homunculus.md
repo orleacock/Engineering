@@ -3,12 +3,12 @@ project: "Homunculus"
 entity: "Alchemical-3D"
 compartment: "cleanroom"
 project_type: "software"
-status: "r1.0.1 (Engine-vs-Data Separation, FTS5+Nomic Dynamic Memory, MCP Server, CoreGuard & Modular Packs)"
+status: "r1.1.0 (Engine-vs-Data Separation, FTS5+Nomic Dynamic Memory, Session Handoff, /problem-solve, MCP Server, CoreGuard & Modular Packs)"
 local_path: "/home/orin/Projects/Alchemical3D/Homunculus"
-repo_head_sha: "cac84dd73a6d"
-tree_hash: "ba16c3a22058"
+repo_head_sha: "9710dacbe2c5"
+tree_hash: "b485bbcdc685"
 task_umbrella: "../../Tasks/Alchemical-3D_Tasks.md"
-last_synced: "2026-12-06"
+last_synced: "2026-12-07"
 ---
 
 ## 🧭 Homunculus Companion Notes & Project Navigation
@@ -40,8 +40,8 @@ Part of [`README.md`](../../README.md)
   - `homunculus_audit` (`boundary_staged`, `boundary_worktree`, `boundary_paths`, `portability`, `memory_hygiene`, `repo_docs`)
   - `homunculus_sandbox` (cross-OS Copy-on-Write `bwrap`/APFS/`copytree` isolated validation bench)
 - **Modular Skill Packs (`skills/core/` + `skills/packs/`):**
-  - `core`: `project-memory`, `claim-verification`, `pre-commit-gate`, `engineering-sandbox`, `subagent-orchestrator`, `skill-architect`
-  - Optional packs: `studio` (`doc-and-card-studio`, `visual-studio`), `hardware` (`hardware-cad-inspector`), `learning` (`teach-me`), `voice` (`author-voice-cadence`).
+  - `core` (`8` skills): `project-memory`, `session-handoff`, `claim-verification`, `pre-commit-gate`, `engineering-sandbox`, `subagent-orchestrator`, `skill-architect`, `problem-solve`
+  - Optional packs (`4` packs): `studio` (`doc-and-card-studio`, `visual-studio`), `hardware` (`hardware-cad-inspector`), `learning` (`teach-me`), `voice` (`author-voice-cadence`).
 
 ---
 
@@ -52,16 +52,18 @@ Part of [`README.md`](../../README.md)
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: Homunculus | HEAD SHA: cac84dd73a6d | Tree Hash: ba16c3a22058
+Repository: Homunculus | HEAD SHA: 9710dacbe2c5 | Tree Hash: b485bbcdc685
   .github/
   .github/workflows/
   .github/workflows/ci.yml
+  .github/workflows/publish-pypi.yml
   .gitignore
   ARCHITECTURE.md
   CHANGELOG.md
   HOMUNCULUS_START_HERE.md
   HOMUNCULUS_UPDATE.md
   LICENSE.md
+  MANIFEST.in
   README.md
   docs/
   docs/FAQ.md
@@ -74,6 +76,8 @@ Repository: Homunculus | HEAD SHA: cac84dd73a6d | Tree Hash: ba16c3a22058
   docs/images/diagram_memory_fts5_vs_nomic.svg
   docs/images/diagram_obsidian_neural_graph.svg
   docs/images/diagram_workflows_and_packs.svg
+  docs/images/homunculus_hero_card.png
+  docs/images/homunculus_hero_card.svg
   homunculus/
   homunculus/__init__.py
   homunculus/__main__.py
@@ -116,10 +120,13 @@ Repository: Homunculus | HEAD SHA: cac84dd73a6d | Tree Hash: ba16c3a22058
   plugin/mcp_config.json.template
   plugin/plugin.json
   plugin/rules/
-  plugin/rules/homunculus.md
+  plugin/rules/AGENTS.md
+  pyproject.toml
   scripts/
   scripts/.gitkeep
+  scripts/check_docs_drift.py
   scripts/install.py
+  server.json
   skills/
   skills/.gitkeep
   skills/claim-verification/
@@ -131,6 +138,12 @@ Repository: Homunculus | HEAD SHA: cac84dd73a6d | Tree Hash: ba16c3a22058
   skills/core/engineering-sandbox/SKILL.md
   skills/core/pre-commit-gate/
   skills/core/pre-commit-gate/SKILL.md
+  skills/core/problem-solve/
+  skills/core/problem-solve/SKILL.md
+  skills/core/problem-solve/references/
+  skills/core/problem-solve/references/playbook.md
+  skills/core/problem-solve/scripts/
+  skills/core/problem-solve/scripts/problem_solve.py
   skills/core/project-memory/
   skills/core/project-memory/SKILL.md
   skills/core/session-handoff/
@@ -208,6 +221,7 @@ Repository: Homunculus | HEAD SHA: cac84dd73a6d | Tree Hash: ba16c3a22058
   templates/ignore/.geminiignore
   tests/
   tests/.gitkeep
+  tests/test_problem_solve.py
   tests/test_v2_phase1_core_guard.py
   tests/test_v2_phase2_memory.py
   tests/test_v2_phase3_engines_mcp.py

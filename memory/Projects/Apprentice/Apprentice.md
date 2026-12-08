@@ -5,13 +5,13 @@ compartment: "public"
 project_type: "software"
 status: "active"
 local_path: "../../Alchemical3D/Apprentice"
-repo_head_sha: "25ad93eed24b"
-tree_hash: "9bc0d679f1d7"
+repo_head_sha: "b5211c65fbb9"
+tree_hash: "89bfb33f2467"
 checkpoint_head_sha: "8042bdd2a0e6"
 checkpoint_tree_hash: "b18c58046b8a"
 checkpoint_worktree: "clean"
 task_umbrella: "../../Tasks/Alchemical-3D_Tasks.md"
-last_synced: "2026-12-06"
+last_synced: "2026-12-07"
 checkpoint_lessons_digest: "501a1c8a6e1b261d"
 ---
 
@@ -70,8 +70,11 @@ checkpoint_lessons_digest: "501a1c8a6e1b261d"
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: Apprentice | HEAD SHA: 25ad93eed24b | Tree Hash: 9bc0d679f1d7
+Repository: Apprentice | HEAD SHA: b5211c65fbb9 | Tree Hash: 89bfb33f2467
   .gitattributes
+  .github/
+  .github/workflows/
+  .github/workflows/publish-pypi.yml
   .gitignore
   APPRENTICE_GPU_OPTIMIZATION_GUIDE.md
   APPRENTICE_START_HERE.md
@@ -79,6 +82,7 @@ Repository: Apprentice | HEAD SHA: 25ad93eed24b | Tree Hash: 9bc0d679f1d7
   ARCHITECTURE.md
   CHANGELOG.md
   LICENSE.md
+  MANIFEST.in
   README.md
   TIER_CAPABILITY_MATRIX.md
   apprentice/
@@ -109,6 +113,7 @@ Repository: Apprentice | HEAD SHA: 25ad93eed24b | Tree Hash: 9bc0d679f1d7
   apprentice/validators.py
   benchmarks/
   benchmarks/BASELINE_SEAL.json
+  benchmarks/PUBLISHED_METRICS.json
   benchmarks/README.md
   benchmarks/benchmark_suite.py
   benchmarks/compare_runs.py
@@ -391,6 +396,8 @@ Repository: Apprentice | HEAD SHA: 25ad93eed24b | Tree Hash: 9bc0d679f1d7
   benchmarks/results/h2h_waves_abc_vs_452a086/comparison_summary.json
   benchmarks/results/h2h_waves_abc_vs_452a086/metrics_ledger.txt
   benchmarks/results/latest.json
+  benchmarks/results/live_e2e_v4_n3_draft_experiment.json
+  benchmarks/results/live_e2e_v4_r1.1.0.json
   benchmarks/results/post_d2d_rootfixes_gemma4_ud_iq3_s.json
   benchmarks/results/post_d2d_round2_final_gemma4_ud_iq3_s.json
   benchmarks/results/post_d2d_round2_gemma4_ud_iq3_s.json
@@ -407,20 +414,13 @@ Repository: Apprentice | HEAD SHA: 25ad93eed24b | Tree Hash: 9bc0d679f1d7
   docs/Modularity_and_Customization_Guide.md
   docs/Quick_Start_and_Setup_Guide.md
   docs/images/
+  docs/images/apprentice_hero_card.png
+  docs/images/apprentice_hero_card.svg
   docs/images/chart_quota_shrinkage.svg
   docs/images/chart_real_world_proof_dashboard.svg
   docs/images/chart_time_and_parallel_savings.svg
   docs/images/chart_zero_gpu_vs_local_gpu.svg
   docs/images/diagram_how_apprentice_works.svg
-  install.ps1
-  install.sh
-  plugin/
-  plugin/claude_hooks.json.template
-  plugin/hooks.json.template
-  plugin/mcp_config.json.template
-  plugin/plugin.json
-  plugin/rules/
-  plugin/rules/AGENTS.md
   ... (truncated)
 ```
 <!-- AUTO-TREE:END -->
