@@ -4,7 +4,7 @@ entity: "Alchemical-3D"
 compartment: "cleanroom"
 note_type: "procedural_playbooks"
 authoritative: false
-last_synced: "2026-12-04"
+last_synced: "2026-12-07"
 ---
 
 # Homunculus — Procedural Engineering Playbooks (`PB-xx`)
@@ -19,6 +19,7 @@ last_synced: "2026-12-04"
 | :--- | :---: | :--- | :--- | :--- | :--- |
 | `PB-HOM-01` | `active` | `2026-12-04` | Extending or refactoring `homunculus/` v2 engine modules, MCP server, hooks, or installer | `unittest discover -s tests` OK, `homunculus_audit(portability + boundary)` 0 violations, `install.py` re-sync | `homunculus/`, `scripts/install.py`, `tests/test_v2_*.py` |
 | `PB-HOM-02` | `active` | `2026-12-04` | Creating or updating an optional skill pack in `skills/packs/<pack>/<skill>/` | `homunculus_audit(portability)` 0 violations, pack loads via `homunculus.packs`, `install.py --packs all` OK | `homunculus/packs/__init__.py`, `skills/packs/`, `homunculus/config.py` |
+| `PB-HOM-03` | `active` | `2026-12-07` | Cutting a release (`rX.Y.Z`), graduating a core skill/pack, or updating published docs, SVGs, or distribution surfaces | `check_docs_drift.py` PASS (`0` stale tokens + `server.json` parity) + full `unittest` PASS + PyPI Trusted Publisher CI green + `Homunculus_Release_Sync_Ledger.md` stamped | [`Homunculus_Release_Sync_Ledger.md`](Homunculus_Release_Sync_Ledger.md), `scripts/check_docs_drift.py`, `plugin/plugin.json`, `homunculus/__init__.py`, `server.json` |
 
 ### `PB-HOM-01` [active] — Modifying & Releasing Homunculus v2 Engine Modules (`2026-12-04`)
 - **Trigger / Task Pattern:** Extending or refactoring `homunculus/` core package modules (`memory/`, `claims/`, `safety/`, `sandbox/`, `hook.py`, `mcp_stdio.py`, `scripts/install.py`).
@@ -38,3 +39,14 @@ last_synced: "2026-12-04"
   3. Ensure `SKILL.md` references v2 `homunculus_*` MCP tools and current `skills/packs/<pack>/<skill>/` paths.
   4. Validate with `homunculus_audit(mode="portability")`, unit tests, and `scripts/install.py --client antigravity --packs all`.
 - **Verification Gate:** `0` `NON_STDLIB_PIP_IMPORT` portability violations, clean standalone + `homunculus.packs` execution, and clean plugin installation.
+
+### `PB-HOM-03` [active] — Release Graduation, Doc/Schema Parity & Multi-Surface Sync (`2026-12-07`)
+- **Trigger / Task Pattern:** Cutting a Homunculus release (`rX.Y.Z`), graduating a core workflow or skill pack, updating published test/workflow counts or SVG cards, or syncing external distribution surfaces.
+- **Ordered Execution Procedure:**
+  1. **Consult Ledger First**: Read [`Homunculus_Release_Sync_Ledger.md`](Homunculus_Release_Sync_Ledger.md) so zero internal, memory, or external surfaces are missed.
+  2. **Version & Packaging Parity**: Bump canonical version in `plugin/plugin.json` and `homunculus/__init__.py`, keep `pyproject.toml` dynamic, sync `server.json` (`version` + `packages[0].version`), and update `CHANGELOG.md` (`Upgrade Impact` table).
+  3. **Docs, SVGs & Anti-Drift Gate**: Update `SUPERSEDED_TOKENS` in `scripts/check_docs_drift.py` (retiring previous version, test count, and core-skill counts), refresh `README.md`, `ARCHITECTURE.md`, `docs/*.md`, and baked `docs/images/*.svg` (+ re-render `homunculus_hero_card.png` via `rsvg-convert` if counts or copy changed).
+  4. **Local Verification & Client Sync**: Run `python3 -B scripts/check_docs_drift.py`, full offline `unittest` suite (`>=63` tests), verify `uv build` sdist/wheel cleanliness (`plugin/plugin.json` included), and re-sync local plugin via `python3 -B scripts/install.py --sync-installed`.
+  5. **Publish & Distribute (A/B/S-Tier Only — Skip C-Tier)**: Push `main` and trigger/publish GitHub Release `rX.Y.Z` (auto-runs `.github/workflows/publish-pypi.yml` PyPI Trusted Publisher OIDC workflow — zero local tokens). Refresh GitHub About/Topics/Social Preview PNG if counts changed, and update A/B-Tier surfaces only (`server.json` → Official MCP Registry, `wong2/awesome-mcp-servers`, `hesreallyhim/awesome-claude-code`; skip C-tier Glama/`punkpeye`/Smithery/`mcp.so` by policy).
+  6. **Memory Closure**: Update [`Homunculus.md`](Homunculus.md) / [`Homunculus_Software.md`](Homunculus_Software.md), stamp **Last Synced** dates across all 3 tables in [`Homunculus_Release_Sync_Ledger.md`](Homunculus_Release_Sync_Ledger.md), and verify FTS5 re-index via `homunculus_memory`.
+- **Verification Gate:** `check_docs_drift.py` PASS (`0` stale tokens + `server.json` version parity) + full offline `unittest` PASS + `install.py --sync-installed` OK + PyPI Trusted Publisher CI green + `Homunculus_Release_Sync_Ledger.md` stamped.

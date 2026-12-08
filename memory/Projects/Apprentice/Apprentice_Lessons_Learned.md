@@ -92,3 +92,9 @@ last_synced: "2026-12-03"
 - **Context**: Initial repository and memory scaffolding for `Apprentice` (`project_type: software`).
 - **Decision**: Governed under Homunculus Governing Priority Law (`1. Accuracy & Truth -> 2. Efficiency -> 3. Data Safety -> 4. Speed`) with strict `entity: Alchemical-3D` isolation.
 - **Consequences**: All quantitative claims require primary source anchors or explicit `[TBD: ...]` tags; unverified notes remain isolated in [`Quarantine/`](Quarantine/Quarantine_README.md).
+
+### `LL-039` [ACTIVE] [WIN] — Restoring apprentice_draft to AGENTS.md under Wave 1 A1-A5 lifts live drafting WTok5x savings to -43.0% and PUBLISHED_METRICS.json prevents doc drift (`2026-12-07`)
+- **Scope:** `apprentice:quota_metrics_and_draft_gate`
+- **Symptom / Trap:** Paired Live Cloud E2E v4 on r1.1.0 showed N3 bounded drafting writing in cloud output (-5.9% billed WTok5x, 0 draft calls) while README/docs/SVGs still quoted stale r1.0.1 E2E v3 numbers (-22.1% to -31.4%).
+- **Root Cause:** Wave 1 A1-A5 hardened bounded local drafting to eliminate needs_review rewrites, but AGENTS.md had not re-exposed apprentice_draft and published docs/SVGs lacked a single-source metrics manifest. Restoring apprentice_draft to AGENTS.md lifted N3 live billed WTok5x savings from -5.9% to -43.0% (-57.2% uncached in, -49.6% total prompt, 1st-pass 77L smoke pass in 3 cloud steps vs 4 Stock), alongside -31.6% billed (-47.6% uncached in) on 3-turn N4.
+- **Guardrail:** Keep apprentice_draft in plugin/rules/AGENTS.md (<=800 B, currently 792 B) for new 30-80L Tier M/L files under Wave 1 A1-A5 draft gating, and run scripts/check_metrics_drift.py against benchmarks/PUBLISHED_METRICS.json before every release or public launch post.
