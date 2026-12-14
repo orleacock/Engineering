@@ -5,7 +5,7 @@ compartment: "cleanroom"
 project_type: "software"
 status: "r1.1.2 (Engine-vs-Data Separation, FTS5+Nomic Dynamic Memory, Session Handoff, Track A+B Context Efficiency, Commands Guide, /problem-solve, MCP Server, CoreGuard & Modular Packs)"
 local_path: "/home/orin/Projects/Alchemical3D/Homunculus"
-repo_head_sha: "a9ce5e7975bc"
+repo_head_sha: "a13d9aa1b5ec"
 tree_hash: "d1d6ecb8ad46"
 task_umbrella: "../../Tasks/Alchemical-3D_Tasks.md"
 last_synced: "2026-12-13"
@@ -35,7 +35,7 @@ Part of [`README.md`](../../README.md)
   - **Protected Engine (`CoreGuard`):** Installed plugin runtime under `~/.gemini/config/plugins/homunculus` is locked read-only (`0444`) and guarded by `PreToolUse` `homunculus hook`. Upgrades run strictly through single, unchained invocations of `scripts/install.py` (`install.sh` / `install.ps1`).
   - **Writable Dynamic Memory (`<memory_root>/`):** 100% writable Git-backed Markdown (Headless or Obsidian Vault mode) indexed automatically into a disposable SQLite FTS5 cache (`.cache/memory_fts.db`) with opt-in local embeddings and 3-state gravity (`pinned`, `active`, `archived`).
 - **4-Tool MCP Server (`homunculus_homunculus`):**
-  - `homunculus_memory` (`kickstart`, `preflight`, `recall`, `add`, `set_status`, `handoff`, `list_handoffs`, `sync_tree`, `audit`, `promote_principle`, `migrate`, `init`, `init_project`)
+  - `homunculus_memory` (`kickstart`, `preflight`, `recall`, `add`, `set_status`, `handoff`, `list_handoffs`, `sync_tree`, `audit`, `weekly_cleanup`, `promote_principle`, `migrate`, `init`, `init_project`)
   - `homunculus_verify` (deterministic quantitative/dimensional `[CALC]` & citation verification -> `VRF-<12hex>`)
   - `homunculus_audit` (`boundary_staged`, `boundary_worktree`, `boundary_paths`, `portability`, `memory_hygiene`, `repo_docs`)
   - `homunculus_sandbox` (cross-OS Copy-on-Write `bwrap`/APFS/`copytree` isolated validation bench)
@@ -52,7 +52,7 @@ Part of [`README.md`](../../README.md)
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: Homunculus | HEAD SHA: a9ce5e7975bc | Tree Hash: d1d6ecb8ad46
+Repository: Homunculus | HEAD SHA: a13d9aa1b5ec | Tree Hash: d1d6ecb8ad46
   .github/
   .github/workflows/
   .github/workflows/ci.yml
