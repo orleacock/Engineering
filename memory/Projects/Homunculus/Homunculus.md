@@ -5,10 +5,10 @@ compartment: "cleanroom"
 project_type: "software"
 status: "r1.1.2 (Engine-vs-Data Separation, FTS5+Nomic Dynamic Memory, Session Handoff, Track A+B Context Efficiency, Commands Guide, /problem-solve, MCP Server, CoreGuard & Modular Packs)"
 local_path: "/home/orin/Projects/Alchemical3D/Homunculus"
-repo_head_sha: "a13d9aa1b5ec"
+repo_head_sha: "24043b207449"
 tree_hash: "d1d6ecb8ad46"
 task_umbrella: "../../Tasks/Alchemical-3D_Tasks.md"
-last_synced: "2026-12-13"
+last_synced: "2026-12-14"
 ---
 
 ## 🧭 Homunculus Companion Notes & Project Navigation
@@ -52,7 +52,7 @@ Part of [`README.md`](../../README.md)
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: Homunculus | HEAD SHA: a13d9aa1b5ec | Tree Hash: d1d6ecb8ad46
+Repository: Homunculus | HEAD SHA: 24043b207449 | Tree Hash: d1d6ecb8ad46
   .github/
   .github/workflows/
   .github/workflows/ci.yml
@@ -239,11 +239,9 @@ Repository: Homunculus | HEAD SHA: a13d9aa1b5ec | Tree Hash: d1d6ecb8ad46
 
 ## Session Handoff
 <!-- SESSION-HANDOFF:START -->
-- **Updated:** `2026-12-05`
-- **HEAD SHA:** `7fc26c287855`
-- **Summary:** Implemented and committed 1B+2B+3A MCP reliability and thread-safety fixes on main @ 7fc26c287855 (12 files, +303/-74): isolated subprocess execution in homunculus/packs/__init__.py (run_repo_docs_audit) + main(argv=None) parity across all 4 pack scripts, safe_cwd() + repo_path/target_file hint discovery + repo_root forwarding against stale/unlinked CWD ENOENT, and thread-safe verify_target(use_cache) + boundary.py RLock. Verified 46/46 tests PASS, boundary_staged/worktree 0 findings, portability 0/100 violations, repo-docs 32/32 MD files 0 issues on Homunculus and 18/18 on Apprentice, and 12/12 modified files GPU-reviewed.
+- **Updated:** `2026-12-14`
+- **HEAD SHA:** `24043b207449`
+- **Summary:** Ported stale `stash@{0}` GFM alert & bold-header blank-line spacing lint into v2 `doc-and-card-studio` (`SKILL.md`, `references/doc_templates.md`, `scripts/audit_repo_docs.py`), fixed `hardware-cad-inspector/SKILL.md:11`, added unit test coverage (`test_audit_repo_docs_gfm_alert_and_bold_header_spacing`), added `## Unreleased` section to `CHANGELOG.md`, dropped `stash@{0}`, and synced the locked Antigravity plugin (`CoreGuard: ON`, `in_sync: true`). Verified `86/86` tests PASS, `check_docs_drift.py` PASS (`14` files), `boundary_worktree` `0` findings, `portability` `0/115` violations, and `audit_repo_docs.py` `0/35` issues.
 - **Next Steps:**
-- Optional: push main @ 7fc26c287855 to origin when ready
-- Open a fresh chat so the newly synced Homunculus MCP server loads the fixed repo_docs wrapper, safe_cwd guards, and thread-safe facades
-- Windows tester pulls main @ 7fc26c287855, runs install.ps1 -SyncInstalled, and verifies the 46-test suite + live homunculus_audit(mode='repo_docs')
+- Decide whether to push `24043b2` to `origin/main` and cut `r1.1.3` (`PB-HOM-03`) or branch the next shippable module cleanly off `main`
 <!-- SESSION-HANDOFF:END -->

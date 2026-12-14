@@ -30,3 +30,6 @@ memory/.cache/hit_telemetry.json
 memory/.cache/verified_fastpath.json
 .cache/
 addon_staging/
+
+# Local problem-solve R&D campaign harnesses & scorecards (keep durable archives in memory/.../Quarantine/)
+problem_solve/

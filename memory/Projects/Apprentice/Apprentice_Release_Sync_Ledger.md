@@ -29,9 +29,9 @@
 
 | Surface | Path / Target | Update Command / Action | Last Synced |
 | :--- | :--- | :--- | :---: |
-| **Installed Local Plugin** | `~/.gemini/config/plugins/apprentice` | `python3 -B scripts/install.py --sync-installed` | `2026-12-08` (`r1.1.1`) |
-| **Local vs. Remote Git Tags** | `Alchemical-3D/Apprentice` (`git tag -l`) | `git fetch --tags` — ensure local tag `r1.1.1` matches `origin/main` & GitHub Release | `2026-12-08` (`r1.1.1`) |
-| **Homunculus Memory** | `memory/Projects/Apprentice/Apprentice_Software.md`, `Apprentice.md` | Refresh `_Software.md` telemetry & tag superseded baselines `(Historical rX.Y.Z)` | `2026-12-07` (`r1.1.0` — refresh pending) |
+| **Installed Local Plugin** | `~/.gemini/config/plugins/apprentice` | `python3 -B scripts/install.py --sync-installed` | `2026-12-14` (`r1.2.0+main @ 18ff541`) |
+| **Local vs. Remote Git Tags** | `Alchemical-3D/Apprentice` (`git tag -l`) | `git fetch --tags` — ensure local tag `r1.2.0` matches GitHub Release (`8` unreleased commits on `main`) | `2026-12-14` (`r1.2.0`) |
+| **Homunculus Memory** | `memory/Projects/Apprentice/Apprentice_Software.md`, `Apprentice.md`, `Tasks/Alchemical-3D_Tasks.md` | Refresh `_Software.md` telemetry & tag superseded baselines `(Historical rX.Y.Z)` | `2026-12-14` (`r1.2.0+main @ 18ff541`) |
 | **Launch Kits & Schedule** | Conversation `Apprentice And Homunculus Release Calendar` (`apprentice_r1.1.1_launch_kit.md`, `llama_cpp_show_and_tell_card.png`) | Option A (`Dec 8–18, 2026`) synced to `r1.1.1` (`280/280`, 0 stale tokens, 6 tweets `<= 280`, HN title `77` chars) | `2026-12-08` (`r1.1.1`) |
 | **Launch Exports** | `Alchemical3D/Exports/Discord_Homunculus_Apprentice_Announcement.md` (`r1.1.1` refreshed); `Apprentice_X_Launch_Media/` (`r1.0.1` legacy — superseded by `apprentice_hero_card.png`) | Refreshed Discord recap to `r1.1.1`; use `r1.1.1` hero cards for X | `2026-12-08` (`r1.1.1`) |
 
