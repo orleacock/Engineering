@@ -1,0 +1,62 @@
+APPRENTICE BENCHMARK DETERMINISTIC METRICS LEDGER
+candidate=Swift-IQ3_S Dual-GPU (262K/3s) (HEAD=48dd875) vs baseline=Swift-IQ3_S Single-B60 (131K/2s) (HEAD=48dd875) wave=3B
+regression_gate=PASS
+vram_gpu: cand=card1(xe, 23.91 GiB) vs base=card1(xe, 23.91 GiB) | mismatch=False
+pp_tok_s: cand=1,777.80 tok/s (1777.8 tok/s) | base=1,202.50 tok/s (1202.5 tok/s) | raw=+47.8% | rel=+47.8% | idx=147.8%
+tg_tok_s: cand=107.78 tok/s (107.78 tok/s) | base=96.68 tok/s (96.68 tok/s) | raw=+11.5% | rel=+11.5% | idx=111.5%
+vram_used_gib: cand=16.75 GiB (16.75 GiB) | base=20.06 GiB (20.06 GiB) | raw=-16.5% | rel=+19.8% | idx=119.8%
+vram_free_gib: cand=7.16 GiB (7.16 GiB) | base=3.85 GiB (3.85 GiB) | raw=+86.0% | rel=+86.0% | idx=186.0%
+calibrate_wall_s: cand=4.95 s (4.947 s) | base=6.72 s (6.723 s) | raw=-26.4% | rel=+35.9% | idx=135.9%
+total_suite_s: cand=367.40 s (367.4 s) | base=441.55 s (441.55 s) | raw=-16.8% | rel=+20.2% | idx=120.2%
+agg_candidate: calls=103 trunc=0 trunc_free=100.0% reas=0.0% usable=100.0%
+agg_baseline: calls=103 trunc=0 trunc_free=100.0% reas=0.0% usable=100.0%
+OV01_exact_symbols: raw=50,079 B | wall_c=2,886.9 ms wall_b=3,376.3 ms raw_wall=-14.5% rel_wall=+17.0% | wire_c=2,365 B wire_b=2,374 B rel_wire=+0.4% | save_c=95.2% save_b=95.1% rel_save=+0.1% | rub_c=100.0% rub_b=100.0% rel_rub=0.0% | vrf_c=100.0% vrf_b=100.0% | think_c=0.0% think_b=0.0%
+OV02_hardware_tables: raw=9,044 B | wall_c=2,389.2 ms wall_b=3,043.3 ms raw_wall=-21.5% rel_wall=+27.4% | wire_c=2,152 B wire_b=2,705 B rel_wire=+25.7% | save_c=75.9% save_b=69.7% rel_save=+8.9% | rub_c=100.0% rub_b=100.0% rel_rub=0.0% | vrf_c=100.0% vrf_b=100.0% | think_c=0.0% think_b=0.0%
+OV03_conceptual_code: raw=48,203 B | wall_c=7,155.4 ms wall_b=8,512.9 ms raw_wall=-15.9% rel_wall=+19.0% | wire_c=7,953 B wire_b=8,416 B rel_wire=+5.8% | save_c=83.1% save_b=82.1% rel_save=+1.2% | rub_c=100.0% rub_b=100.0% rel_rub=0.0% | vrf_c=100.0% vrf_b=100.0% | think_c=0.0% think_b=0.0%
+OV03b_zero_keyword: raw=70,022 B | wall_c=6,639.1 ms wall_b=7,905.7 ms raw_wall=-16.0% rel_wall=+19.1% | wire_c=7,862 B wire_b=7,451 B rel_wire=-5.2% | save_c=88.5% save_b=89.1% rel_save=-0.7% | rub_c=100.0% rub_b=100.0% rel_rub=0.0% | vrf_c=100.0% vrf_b=100.0% | think_c=0.0% think_b=0.0%
+OV04_conceptual_prose: raw=13,926 B | wall_c=4,670.6 ms wall_b=5,470.9 ms raw_wall=-14.6% rel_wall=+17.1% | wire_c=4,830 B wire_b=4,841 B rel_wire=+0.2% | save_c=64.7% save_b=64.6% rel_save=+0.2% | rub_c=100.0% rub_b=100.0% rel_rub=0.0% | vrf_c=100.0% vrf_b=100.0% | think_c=0.0% think_b=0.0%
+OV07_tasks_2slot: raw=50,079 B | wall_c=5,572.1 ms wall_b=5,582.6 ms raw_wall=-0.2% rel_wall=+0.2% | wire_c=6,336 B wire_b=5,566 B rel_wire=-12.2% | save_c=87.0% save_b=88.6% rel_save=-1.8% | rub_c=100.0% rub_b=100.0% rel_rub=0.0% | vrf_c=100.0% vrf_b=100.0% | think_c=0.0% think_b=0.0%
+OV09_diff_shrunk_file: raw=139 B | wall_c=523.3 ms wall_b=547.1 ms raw_wall=-4.4% rel_wall=+4.5% | wire_c=472 B wire_b=478 B rel_wire=+1.3% | save_c=-33.5% save_b=-35.2% rel_save=+4.8% | rub_c=100.0% rub_b=100.0% rel_rub=0.0% | vrf_c=100.0% vrf_b=100.0% | think_c=0.0% think_b=0.0%
+OV10a_diff_15kb: raw=206 B | wall_c=803.4 ms wall_b=837.9 ms raw_wall=-4.1% rel_wall=+4.3% | wire_c=547 B wire_b=553 B rel_wire=+1.1% | save_c=96.4% save_b=96.3% rel_save=+0.1% | rub_c=100.0% rub_b=100.0% rel_rub=0.0% | vrf_c=100.0% vrf_b=100.0% | think_c=0.0% think_b=0.0%
+OV10b_diff_80kb: raw=214 B | wall_c=576.8 ms wall_b=669.1 ms raw_wall=-13.8% rel_wall=+16.0% | wire_c=549 B wire_b=547 B rel_wire=-0.4% | save_c=99.3% save_b=99.3% rel_save=0.0% | rub_c=100.0% rub_b=100.0% rel_rub=0.0% | vrf_c=100.0% vrf_b=100.0% | think_c=0.0% think_b=0.0%
+EXT04_158kb_distant_diff: raw=319 B | wall_c=812.8 ms wall_b=982.3 ms raw_wall=-17.3% rel_wall=+20.9% | wire_c=930 B wire_b=937 B rel_wire=+0.8% | save_c=99.4% save_b=99.4% rel_save=0.0% | rub_c=100.0% rub_b=100.0% rel_rub=0.0% | vrf_c=100.0% vrf_b=100.0% | think_c=0.0% think_b=0.0%
+s1_rollups: wall_gm=2,101.6 ms vs 2,400.9 ms rel=+14.2% | rub=100.0% vs 100.0% rel=0.0% | vrf=100.0% vs 100.0%
+s2_OV11_rv8_wall_ms: 6313.8 ms vs 6412.3 ms raw=-1.5% rel=+1.6%
+s2_OV11_total12_wall_ms: 6989.3 ms vs 7223.0 ms raw=-3.2% rel=+3.3%
+s2_OV11_rv8_wire_bytes: 2496 B vs 2448 B raw=+2.0% rel=-1.9%
+s2_OV11_bug_recall_mean_pct: 100.0% vs 100.0% raw=0.0% rel=0.0%
+s2_OV11_clean_spec_pct: 100.0% vs 100.0% raw=0.0% rel=0.0%
+s2_OV11_reas_share_pct: 0.0% vs 0.0%
+s2_REV_REAL_wall_ms: 1977.7 ms vs 2624.5 ms raw=-24.6% rel=+32.7%
+s2_REV_REAL_wire_bytes: 1201.0 B vs 1209.0 B raw=-0.7% rel=+0.7%
+s2_REV_REAL_save_pct: 13.0% vs 12.4% raw=+4.8% rel=+4.8%
+s2_REV_REAL_bug_recall_mean_pct: 100.0% vs 100.0% raw=0.0% rel=0.0%
+s2_REV_REAL_reas_share_pct: 0.0% vs 0.0%
+s2_OV12_wall_ms: 928.7 ms vs 861.5 ms raw=+7.8% rel=-7.2%
+s2_EXT02_mega_wall_ms: 1413.5 ms vs 1540.2 ms raw=-8.2% rel=+9.0%
+s2_EXT02_500docs_wall_ms: 970.0 ms vs 1099.3 ms raw=-11.8% rel=+13.3%
+s2_ISO04_inj_wall_ms: 862.6 ms vs 918.1 ms raw=-6.0% rel=+6.4%
+s2_combined_bug_recall_pct: 100.0% vs 100.0% raw=0.0% rel=0.0%
+s2_combined_clean_spec_pct: 100.0% vs 100.0% raw=0.0% rel=0.0%
+s2_rollups: wall_gm=1,738.9 ms vs 1,896.7 ms rel=+9.1% | wire_gm=1,731.4 B vs 1,720.4 B
+s3_OV07_speedup: 1.19x vs 1.38x raw=-13.8% rel=-13.8%
+s3_ISO01_1slot_s: 18.104 s vs 23.272 s raw=-22.2% rel=+28.5%
+s3_ISO01_2slot_s: 12.828 s vs 9.108 s raw=+40.8% rel=-29.0%
+s3_ISO01_speedup: 1.41x vs 2.56x raw=-44.9% rel=-44.9%
+s3_ISO02_armA_s: 13.94 s vs 21.959 s raw=-36.5% rel=+57.5%
+s3_ISO02_armC_s: 2.721 s vs 2.9 s raw=-6.2% rel=+6.6%
+s3_ISO02_speedup: 5.12x vs 7.57x raw=-32.4% rel=-32.4%
+s3_ISO04_1slot_s: 7.048 s vs 7.836 s raw=-10.1% rel=+11.2%
+s3_ISO04_2slot_s: 8.039 s vs 6.868 s raw=+17.1% rel=-14.6%
+s3_ISO04_speedup: 0.88x vs 1.14x raw=-22.8% rel=-22.8%
+s3_EXT05_rev_s: 3.077 s vs 3.978 s raw=-22.6% rel=+29.3%
+s4_DR01_unittest_smoke: pass=100.0% vs 100.0% first=100.0% vs 100.0% wall=7,219.5 ms vs 7,783.5 ms rel=+7.8% wtok=+3,040 vs +3,104 rel=-2.1%
+s4_DR02_cli_selftest: pass=100.0% vs 100.0% first=100.0% vs 100.0% wall=7,021.1 ms vs 7,409.4 ms rel=+5.5% wtok=+2,597 vs +2,609 rel=-0.5%
+s4_DR03_json_fixture: pass=100.0% vs 100.0% first=100.0% vs 100.0% wall=8,923.2 ms vs 9,090.8 ms rel=+1.9% wtok=+2,924 vs +2,898 rel=+0.9%
+s4_dr06: 149.6 ms (handoff_to_cloud) vs 143.6 ms (handoff_to_cloud)
+cat_Raw Silicon & VRAM: n=3 rel=+26.4% idx=126.4%
+cat_Wall-Clock Speed: n=4 rel=+12.1% idx=112.1%
+cat_Quota & Token Efficiency: n=5 rel=+0.5% idx=100.5%
+cat_Multi-Slot Scaling: n=2 rel=-1.3% idx=98.7%
+cat_Accuracy & Reliability: n=7 rel=0.0% idx=100.0%
+overall_ops: n=18 rel=+2.8% idx=102.8% | overall_all5: n=21 rel=+7.5% idx=107.5%

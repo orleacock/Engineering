@@ -1,0 +1,22 @@
+[Unit]
+Description=Pi Concurrent llama-server (Gemma-4-26B-IQ3_S / AMD RX 9070 XT / :8081)
+After=network.target
+Conflicts=llama-qwen4-dualgpu.service llama-qwen4-dualgpu-max.service
+
+[Service]
+Type=simple
+Environment=VK_DRIVER_FILES=/usr/share/vulkan/icd.d/radeon_icd.json
+ExecStart=/home/orin/.local/opt/llama.cpp/current/llama-server \
+  --model /home/orin/Documents/Models/unsloth/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-IQ3_S.gguf \
+  --alias gemma-4-26b-pi-rx9070 \
+  --host 127.0.0.1 --port 8081 \
+  --device Vulkan0 --n-gpu-layers 99 \
+  --ctx-size 49152 --parallel 1 \
+  --flash-attn on --batch-size 2048 --ubatch-size 1024 \
+  --cache-type-k f16 --cache-type-v f16 --jinja
+ExecStartPost=/usr/bin/python3 -B /home/orin/.local/opt/llama.cpp/wait_ready.py 8081 90
+Restart=on-failure
+RestartSec=3
+TimeoutStartSec=105
+TimeoutStopSec=15
+KillSignal=SIGTERM

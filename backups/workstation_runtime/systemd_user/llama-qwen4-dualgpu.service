@@ -1,0 +1,23 @@
+[Unit]
+Description=Dual-GPU llama-server (Swift-Qwen4-35B-A3B-IQ3_S / RX9070XT+B60 / 262K f16 / 3 unified slots)
+After=network.target
+Conflicts=llama-server.service llama-qwen4-apprentice.service llama-qwen4-dualgpu-max.service llama-pi-rx9070.service
+
+[Service]
+Type=simple
+ExecStart=/home/orin/.local/opt/llama.cpp/current/llama-server \
+  --model /home/orin/Documents/Models/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF/Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf \
+  --alias swift-qwen4-35b-a3b-dualgpu \
+  --host 127.0.0.1 --port 8080 \
+  --device Vulkan0,Vulkan1 --tensor-split 8.5,11.5 --n-gpu-layers 99 \
+  -ot per_layer_token_embd.weight=CPU \
+  --ctx-size 262144 --parallel 3 --kv-unified \
+  --flash-attn on --batch-size 4096 --ubatch-size 1024 \
+  --cache-type-k f16 --cache-type-v f16 \
+  --spec-type draft-mtp --spec-draft-n-max 2 --jinja
+ExecStartPost=/usr/bin/python3 -B /home/orin/.local/opt/llama.cpp/wait_ready.py 8080 90
+Restart=on-failure
+RestartSec=3
+TimeoutStartSec=105
+TimeoutStopSec=15
+KillSignal=SIGTERM

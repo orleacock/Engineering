@@ -1,0 +1,8 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "lastChangelogVersion": "1.9.1",
+  "radiusIntroShown": true,
+  "defaultProvider": "local-8080",
+  "defaultModel": "swift-qwen4-35b-a3b-gsq-rco-iq3-s",
+  "defaultThinkingLevel": "high"
+}

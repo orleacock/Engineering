@@ -1,0 +1,24 @@
+[Unit]
+Description=Apprentice Pinned llama-server (Vulkan / Intel Arc Pro B60)
+After=network.target
+Conflicts=llama-qwen4-apprentice.service llama-qwen4-dualgpu.service llama-qwen4-dualgpu-max.service
+
+[Service]
+Type=simple
+Environment=VK_DRIVER_FILES=/usr/share/vulkan/icd.d/intel_icd.json
+ExecStart=/home/orin/.local/opt/llama.cpp/current/llama-server \
+  --model /home/orin/Documents/Models/unsloth/gemma-4-26B-A4B-it-UD-Q4_K_XL-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf \
+  --alias gemma-4-26b-a4b-it-ud \
+  --host 127.0.0.1 --port 8080 \
+  --device Vulkan0 --n-gpu-layers 99 \
+  --ctx-size 49152 --parallel 2 --kv-unified \
+  --cache-ram 4096 --flash-attn on --batch-size 2048 --ubatch-size 1024 --cache-type-k f16 --cache-type-v f16 --jinja
+ExecStartPost=/usr/bin/python3 -B /home/orin/.local/opt/llama.cpp/wait_ready.py 8080 45
+Restart=on-failure
+RestartSec=3
+TimeoutStartSec=60
+TimeoutStopSec=15
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=default.target

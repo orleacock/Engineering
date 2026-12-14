@@ -1,7 +1,7 @@
 ---
 title: "Alchemical-3D Directory"
 entity: "Alchemical-3D"
-last_synced: "2026-12-13"
+last_synced: "2026-12-14"
 ---
 
 # Alchemical-3D — Project Directory

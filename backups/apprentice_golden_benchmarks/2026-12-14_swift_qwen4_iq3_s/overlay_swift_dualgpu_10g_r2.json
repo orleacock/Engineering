@@ -1,0 +1,111 @@
+{
+  "suite": "tier_l_wave4",
+  "timestamp_utc": "2026-12-14T15:31:43.420823+00:00",
+  "passed": true,
+  "total_elapsed_s": 67.42,
+  "gates": {
+    "S0_cold_day1": true,
+    "L1_sync_deep_reject": true,
+    "L2_deep_review_race": true,
+    "L3_deep_read_overlap": true,
+    "L4_rt5_ceiling_guard": true,
+    "L5_draft_large_120l": true,
+    "L6_draft_anti_overwrite": true,
+    "L7_wide_review_12f": true,
+    "L8_sync_tasks_160kb": true,
+    "L9_autoscaling_2_to_3": true
+  },
+  "section_0_discovery": {
+    "model_id": "swift-qwen4-35b-a3b-dualgpu",
+    "backend": "llamacpp",
+    "tier": "L",
+    "context_length": 262144,
+    "max_slots": 3,
+    "effective_slots": 3,
+    "vram_regime": "full_vram",
+    "vram_warning": null,
+    "is_thinking_model": true,
+    "cold_day1_ok": true,
+    "gpu": {
+      "used_gib": 16.92,
+      "total_gib": 23.91,
+      "free_gib": 6.99,
+      "driver": "xe",
+      "card": "card1",
+      "gpu_count": 2
+    }
+  },
+  "section_1_deep": {
+    "L1": {
+      "passed": true,
+      "read_status": "async_required",
+      "review_status": "async_required"
+    },
+    "L2": {
+      "passed": true,
+      "status": "ok",
+      "gpu_s": 2.839,
+      "findings": 1,
+      "caught_lock_leak": true,
+      "vrf_pct": 100.0
+    },
+    "L3": {
+      "passed": true,
+      "status": "ok",
+      "gpu_s": 12.869,
+      "fast_overlap_status": "ok",
+      "fast_overlap_gpu_s": 1.073,
+      "combined_wall_s": 16.81,
+      "rubric": "3/3",
+      "vrf_pct": 100.0
+    },
+    "L4": {
+      "passed": true,
+      "status": "handoff_to_cloud",
+      "est_input_tokens": 39254,
+      "max_input_tokens": 28000,
+      "elapsed_ms": 10.8
+    }
+  },
+  "section_2_draft_large": {
+    "L5": {
+      "passed": true,
+      "status": "ok",
+      "lines": 116,
+      "healed": true,
+      "smoke_ok": true,
+      "elapsed_s": 36.35,
+      "gpu_s": 34.067
+    },
+    "L6": {
+      "passed": true,
+      "apply_skipped": "target_exists"
+    }
+  },
+  "section_3_wide_review": {
+    "L7": {
+      "passed": true,
+      "status": "ok",
+      "files_reviewed": 12,
+      "bug_recall": "3/3",
+      "fp_count": 0,
+      "vrf_pct": 100.0,
+      "elapsed_s": 7.61
+    }
+  },
+  "section_4_tasks_and_scale": {
+    "L8": {
+      "passed": true,
+      "status": "ok",
+      "raw_input_bytes": 87850,
+      "slots_used": 2,
+      "vrf_pct": 100.0,
+      "elapsed_s": 6.5
+    },
+    "L9": {
+      "passed": true,
+      "b60_65k_2slot": 2,
+      "card48g_131k_3slot": 3
+    }
+  }
+}

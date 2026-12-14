@@ -3,11 +3,13 @@
 Cold_Storage Local AI Model Database CLI (model_db.py)
 
 Manages the detachable Cold_Storage model library (/run/media/orin/Cold_Storage/mod_lib):
-  - Canonical zero-symlink store: store/<format>/<runtime-compat>/<publisher>/<model-repo>/
+  - Canonical zero-symlink store:
+      * store/gguf/<runtime-compat>/<publisher>/<model-repo>/
+      * store/safetensors/<publisher>/<model-repo>/
   - Machine-readable catalog: CATALOG.json
   - Auto-generated human index: MANIFEST.md
   - Auto-generated relative-symlink browse trees: views/{by-tier,by-gpu,by-status}/
-  - Fail-closed LM Studio Bionic staging & eviction bridge (~/.lmstudio/models/)
+  - Fail-closed local NVMe model staging & eviction bridge (~/Documents/Models/)
 """
 
 from __future__ import annotations
@@ -26,11 +28,35 @@ from typing import Any
 
 DEFAULT_DB_ROOT = Path(os.environ.get("MODEL_DB_ROOT", "/run/media/orin/Cold_Storage/mod_lib"))
 DEFAULT_LMSTUDIO_DIR = Path(
-    os.environ.get("LMSTUDIO_MODELS_DIR", str(Path.home() / ".lmstudio" / "models"))
+    os.environ.get(
+        "LOCAL_MODELS_DIR",
+        os.environ.get("LMSTUDIO_MODELS_DIR", str(Path.home() / "Documents" / "Models")),
+    )
 )
 
 COMPANION_NAMES = ("config.json", "README.md", "LICENSE", "tokenizer.json", "tokenizer_config.json")
 SPLIT_GGUF_RE = re.compile(r"^(?P<base>.+)-(?P<part>\d{5})-of-(?P<total>\d{5})\.gguf$")
+SPLIT_SAFETENSORS_RE = re.compile(r"^(?P<base>.+)-(?P<part>\d{5})-of-(?P<total>\d{5})\.safetensors$")
+
+
+def entry_format(entry: dict[str, Any]) -> str:
+    """Return canonical format ('gguf' or 'safetensors') for a catalog entry."""
+    fmt = entry.get("format")
+    if fmt:
+        return str(fmt).lower()
+    rel = str(entry.get("rel_path", ""))
+    if rel.startswith("safetensors/") or str(entry.get("file", "")).endswith(".safetensors"):
+        return "safetensors"
+    return "gguf"
+
+
+def parse_split_weight(filename: str) -> tuple[str, int, int, str] | None:
+    """Return (base, part_idx, total_parts, ext) if filename is a split GGUF or Safetensors shard."""
+    for regex, ext in ((SPLIT_GGUF_RE, ".gguf"), (SPLIT_SAFETENSORS_RE, ".safetensors")):
+        m = regex.match(filename)
+        if m:
+            return m.group("base"), int(m.group("part")), int(m.group("total")), ext
+    return None
 
 
 def parse_split_gguf(filename: str) -> tuple[str, int, int] | None:
@@ -42,17 +68,17 @@ def parse_split_gguf(filename: str) -> tuple[str, int, int] | None:
 
 
 def is_secondary_split_shard(filename: str) -> bool:
-    parsed = parse_split_gguf(filename)
+    parsed = parse_split_weight(filename)
     return parsed is not None and parsed[1] > 1
 
 
 def resolve_split_shards(primary_path: Path) -> list[Path]:
-    """Return all shards for a split GGUF primary file (or [primary_path] if unsplit)."""
-    parsed = parse_split_gguf(primary_path.name)
+    """Return all shards for a split GGUF or Safetensors primary file (or [primary_path] if unsplit)."""
+    parsed = parse_split_weight(primary_path.name)
     if not parsed:
         return [primary_path]
-    base, _part, total = parsed
-    return [primary_path.parent / f"{base}-{i:05d}-of-{total:05d}.gguf" for i in range(1, total + 1)]
+    base, _part, total, ext = parsed
+    return [primary_path.parent / f"{base}-{i:05d}-of-{total:05d}{ext}" for i in range(1, total + 1)]
 
 
 def sha256_file(path: Path, chunk_size: int = 8 * 1024 * 1024) -> str:
@@ -178,11 +204,14 @@ def match_entries(
     gpu: str | None = None,
     status: str | None = None,
     runtime: str | None = None,
+    fmt: str | None = None,
 ) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     q_low = query.lower() if query else None
     qt_low = quant.lower() if quant else None
     for entry in catalog.get("models", []):
+        if fmt and entry_format(entry) != fmt.lower():
+            continue
         if tier and entry.get("tier", "").lower() != tier.lower():
             continue
         if gpu and gpu.lower() not in [g.lower() for g in entry.get("gpu_fit", [])]:
@@ -198,6 +227,7 @@ def match_entries(
                     entry.get("publisher", ""),
                     entry.get("repo", ""),
                     entry.get("file", ""),
+                    entry_format(entry),
                 ]
             ).lower()
             if q_low not in hay:
@@ -220,13 +250,17 @@ def cmd_list(args: argparse.Namespace) -> int:
         gpu=args.gpu,
         status=args.status,
         runtime=args.runtime,
+        fmt=getattr(args, "format", None),
     )
     rows = []
     for e in entries:
-        state = staged_state(args.lmstudio_dir, e["publisher"], e["repo"], e["file"], e.get("split_files"))
-        if args.staged and state == "COLD":
+        if entry_format(e) == "gguf":
+            state = staged_state(args.lmstudio_dir, e["publisher"], e["repo"], e["file"], e.get("split_files"))
+        else:
+            state = "N/A"
+        if args.staged and state in ("COLD", "N/A"):
             continue
-        rows.append({**e, "nvme_state": state})
+        rows.append({**e, "format": entry_format(e), "nvme_state": state})
 
     if args.json:
         print(json.dumps(rows, indent=2))
@@ -258,9 +292,15 @@ def cmd_info(args: argparse.Namespace) -> int:
         print(f"No catalog entry matching '{args.query}'.", file=sys.stderr)
         return 1
     for e in entries:
-        state = staged_state(args.lmstudio_dir, e["publisher"], e["repo"], e["file"], e.get("split_files"))
+        fmt = entry_format(e)
+        state = (
+            staged_state(args.lmstudio_dir, e["publisher"], e["repo"], e["file"], e.get("split_files"))
+            if fmt == "gguf"
+            else "N/A (non-GGUF)"
+        )
         full_path = args.root / "store" / e["rel_path"]
         print(f"=== {e['id']} ===")
+        print(f"  Format:         {fmt}")
         print(f"  Repo:           {e['publisher']}/{e['repo']}")
         print(f"  File:           {e['file']} ({human_gib(e.get('size_bytes', 0))})")
         if e.get("split_files"):
@@ -305,6 +345,13 @@ def cmd_stage(args: argparse.Namespace) -> int:
 
     entry = entries[0]
     src_file = args.root / "store" / entry["rel_path"]
+    if entry_format(entry) != "gguf":
+        print(
+            f"[UNSUPPORTED] {entry['id']} is a '{entry_format(entry)}' model (not an LM Studio GGUF).\n"
+            f"  Load directly from Cold_Storage: {src_file.parent}",
+            file=sys.stderr,
+        )
+        return 2
     shards = resolve_split_shards(src_file)
     missing_shards = [p for p in shards if not p.exists()]
     if missing_shards:
@@ -366,6 +413,12 @@ def cmd_evict(args: argparse.Namespace) -> int:
         return 1
 
     entry = entries[0]
+    if entry_format(entry) != "gguf":
+        print(
+            f"[SKIP] {entry['id']} is a '{entry_format(entry)}' model (not staged in LM Studio).",
+            file=sys.stderr,
+        )
+        return 0
     nvme_path = find_staged_path(args.lmstudio_dir, entry["publisher"], entry["repo"], entry["file"])
     if nvme_path is None:
         print(f"{entry['id']} is not currently staged on NVMe ({args.lmstudio_dir}).")
@@ -477,7 +530,8 @@ def rebuild_views(db_root: Path, catalog: dict[str, Any]) -> int:
         target_abs = db_root / "store" / e["rel_path"]
         if not target_abs.exists():
             continue
-        link_name = f"{e['id']}.gguf"
+        ext = target_abs.suffix or ".gguf"
+        link_name = f"{e['id']}{ext}"
 
         # by-tier
         tier_slug = f"tier-{e.get('tier', 'unknown').lower()}"
@@ -508,49 +562,134 @@ def rebuild_views(db_root: Path, catalog: dict[str, Any]) -> int:
 
 def render_manifest(db_root: Path, catalog: dict[str, Any]) -> str:
     models = catalog.get("models", [])
+    gguf_models = [m for m in models if entry_format(m) == "gguf"]
+    st_models = [m for m in models if entry_format(m) == "safetensors"]
     total_bytes = sum(m.get("size_bytes", 0) for m in models)
+    gguf_bytes = sum(m.get("size_bytes", 0) for m in gguf_models)
+    st_bytes = sum(m.get("size_bytes", 0) for m in st_models)
     lines = [
         "# Cold_Storage Local AI Model Library — Master Manifest (`MANIFEST.md`)",
         "",
         f"> **Auto-generated by `model_db.py rebuild-index`** | Updated: `{catalog.get('updated_at', '')}`",
         f"> **Canonical Store**: `{db_root / 'store'}` (`0` symlinks inside `store/`, per-folder `SHA256SUMS`)",
-        f"> **Indexed GGUF Variants**: `{len(models)}` | **Total GGUF Payload**: `{human_gib(total_bytes)}`",
+        (
+            f"> **Indexed Variants**: `{len(models)}` (`{len(gguf_models)}` GGUF: `{human_gib(gguf_bytes)}`, "
+            f"`{len(st_models)}` Safetensors: `{human_gib(st_bytes)}`) | **Total Weight Payload**: `{human_gib(total_bytes)}`"
+        ),
         "",
         "---",
         "",
-        "## 1. Indexed Models",
+        "## 1. Indexed GGUF Models",
         "",
         "| Model ID | Tier | Status | Quant | Size | GPU Fit | Runtime | Store Path |",
         "| :--- | :---: | :---: | :--- | ---: | :--- | :--- | :--- |",
     ]
-    for m in sorted(models, key=lambda x: (x.get("tier", "Z"), x.get("status", "z"), x["id"])):
+    for m in sorted(gguf_models, key=lambda x: (x.get("tier", "Z"), x.get("status", "z"), x["id"])):
         gpus = ", ".join(m.get("gpu_fit", []))
         lines.append(
             f"| `{m['id']}` | `{m.get('tier', '?')}` | `{m.get('status', '?')}` | "
             f"`{m.get('quant', '?')}` | `{human_gib(m.get('size_bytes', 0))}` | "
             f"`{gpus}` | `{m.get('runtime_compat', '?')}` | `store/{m['rel_path']}` |"
         )
+    if st_models:
+        lines.extend(
+            [
+                "",
+                "---",
+                "",
+                "## 2. Indexed Safetensors Models",
+                "",
+                "| Model ID | Tier | Status | Quant / Type | Size | GPU Fit | Runtime | Store Path |",
+                "| :--- | :---: | :---: | :--- | ---: | :--- | :--- | :--- |",
+            ]
+        )
+        for m in sorted(st_models, key=lambda x: (x.get("tier", "Z"), x.get("status", "z"), x["id"])):
+            gpus = ", ".join(m.get("gpu_fit", []))
+            lines.append(
+                f"| `{m['id']}` | `{m.get('tier', '?')}` | `{m.get('status', '?')}` | "
+                f"`{m.get('quant', '?')}` | `{human_gib(m.get('size_bytes', 0))}` | "
+                f"`{gpus}` | `{m.get('runtime_compat', '?')}` | `store/{m['rel_path']}` |"
+            )
     lines.extend(
         [
             "",
             "---",
             "",
-            "## 2. Quick Navigation Views (`views/`)",
+            "## 3. Quick Navigation Views (`views/`)",
             "",
-            "- **By Apprentice Tier**: `views/by-tier/{tier-s,tier-m,tier-l}/`",
+            "- **By Apprentice Tier**: `views/by-tier/{tier-s,tier-m,tier-l,tier-xl,tier-emb,tier-img}/`",
             "- **By GPU Fit**: `views/by-gpu/{8gb,16gb-rx9070xt,24gb-arc-b60}/`",
             "- **By Benchmark Status**: `views/by-status/{winner,verified,experimental,retired}/`",
             "",
-            "## 3. Reserved Expansion Buckets",
+            "## 4. Expansion Buckets & Runtimes",
             "",
-            "- `store/safetensors/` — Full-precision / Hugging Face weights",
-            "- `store/exl2/` — ExLlamaV2 quantized weights",
-            "- `store/onnx/` — ONNX / DirectML / OpenVINO runtimes",
-            "- `store/runtimes/` — Archived LM Studio Bionic AppImages & custom `llama.cpp` builds",
+            "- `store/safetensors/` — Actively indexed Hugging Face / ComfyUI Safetensors weights & LoRA adapters",
+            "- `store/exl2/` — Reserved for ExLlamaV2 quantized weights",
+            "- `store/onnx/` — Reserved for standalone ONNX / DirectML / OpenVINO runtimes",
+            "- `store/runtimes/` — Archived LM Studio Bionic AppImages & custom `llama.cpp` / `sd.cpp` builds",
             "",
         ]
     )
     return "\n".join(lines)
+
+
+def _discover_safetensors_entry(st_file: Path, store_dir: Path) -> tuple[str, dict[str, Any]]:
+    """Build default catalog metadata for a newly discovered Safetensors primary weight file."""
+    rel = st_file.relative_to(store_dir).as_posix()
+    parts = Path(rel).parts  # safetensors / publisher / repo / [subdirs...] / file
+    publisher = parts[1] if len(parts) >= 4 else "unknown"
+    repo = parts[2] if len(parts) >= 4 else st_file.parent.name
+    sums = parse_sha256sums(st_file.parent)
+    digest = sums.get(st_file.name, "")
+    shards = [p for p in resolve_split_shards(st_file) if p.exists()]
+    size_b = sum(p.stat().st_size for p in shards)
+    split_names = [p.name for p in shards] if len(shards) > 1 else None
+
+    parsed_split = parse_split_weight(st_file.name)
+    stem = parsed_split[0] if parsed_split else st_file.stem
+    is_adapter = st_file.name == "adapter_model.safetensors" or (st_file.parent / "adapter_config.json").exists()
+    is_hf_repo = is_adapter or (st_file.parent / "config.json").exists()
+
+    if is_adapter:
+        entry_id = f"{repo.lower()}@lora"
+        quant = "LoRA-BF16"
+        runtime_compat = "transformers"
+    elif stem.lower() in ("model", "pytorch_model", "diffusion_pytorch_model") or is_hf_repo:
+        entry_id = f"{repo.lower()}@safetensors"
+        quant = "BF16"
+        runtime_compat = "transformers"
+    else:
+        entry_id = f"{stem.lower()}@safetensors"
+        quant = "Safetensors"
+        runtime_compat = "comfyui"
+
+    repo_low = repo.lower()
+    if "embed" in repo_low:
+        tier = "EMB"
+    elif runtime_compat == "comfyui" or any(k in repo_low for k in ("image", "esrgan", "lora", "vae")):
+        tier = "IMG"
+    else:
+        tier = "M"
+
+    new_entry: dict[str, Any] = {
+        "id": entry_id,
+        "format": "safetensors",
+        "publisher": publisher,
+        "repo": repo,
+        "file": st_file.name,
+        "rel_path": rel,
+        "quant": quant,
+        "tier": tier,
+        "status": "experimental",
+        "runtime_compat": runtime_compat,
+        "gpu_fit": [],
+        "size_bytes": size_b,
+        "sha256": digest,
+        "notes": "Auto-discovered Safetensors entry; update tier/status/gpu_fit/notes in CATALOG.json.",
+    }
+    if split_names:
+        new_entry["split_files"] = split_names
+    return rel, new_entry
 
 
 def cmd_rebuild_index(args: argparse.Namespace) -> int:
@@ -606,6 +745,24 @@ def cmd_rebuild_index(args: argparse.Namespace) -> int:
                     new_entry["split_files"] = split_names
                 catalog.setdefault("models", []).append(new_entry)
                 existing_by_rel[rel] = new_entry
+
+    st_root = store_dir / "safetensors"
+    if st_root.exists():
+        for st_file in sorted(st_root.rglob("*.safetensors")):
+            if is_secondary_split_shard(st_file.name):
+                continue
+            rel, discovered = _discover_safetensors_entry(st_file, store_dir)
+            discovered_rels.add(rel)
+            if rel in existing_by_rel:
+                existing_by_rel[rel]["format"] = "safetensors"
+                existing_by_rel[rel]["size_bytes"] = discovered["size_bytes"]
+                if discovered["sha256"]:
+                    existing_by_rel[rel]["sha256"] = discovered["sha256"]
+                if discovered.get("split_files"):
+                    existing_by_rel[rel]["split_files"] = discovered["split_files"]
+            else:
+                catalog.setdefault("models", []).append(discovered)
+                existing_by_rel[rel] = discovered
 
     save_catalog(args.root, catalog)
     link_count = rebuild_views(args.root, catalog)
@@ -712,17 +869,18 @@ def _evaluate_entry_update(
                 }
             )
 
-    # Informational: notice new mmproj or MTP companions upstream not yet stored locally
+    # Informational: notice new mmproj or MTP companions upstream not yet stored locally (GGUF only)
     new_companions: list[str] = []
-    local_names_set = {p.name for p in folder.iterdir() if p.is_file()} if folder.exists() else set()
-    has_local_mmproj = any(n.startswith("mmproj") for n in local_names_set)
-    has_local_mtp = any("mtp" in n.lower() for n in local_names_set)
-    for rfn in sorted(by_rfilename):
-        bname = Path(rfn).name
-        if not has_local_mmproj and bname.startswith("mmproj") and bname.endswith(".gguf"):
-            new_companions.append(rfn)
-        elif not has_local_mtp and (rfn.startswith("MTP/") or "-mtp" in bname.lower()) and bname.endswith(".gguf"):
-            new_companions.append(rfn)
+    if entry_format(entry) == "gguf":
+        local_names_set = {p.name for p in folder.iterdir() if p.is_file()} if folder.exists() else set()
+        has_local_mmproj = any(n.startswith("mmproj") for n in local_names_set)
+        has_local_mtp = any("mtp" in n.lower() for n in local_names_set)
+        for rfn in sorted(by_rfilename):
+            bname = Path(rfn).name
+            if not has_local_mmproj and bname.startswith("mmproj") and bname.endswith(".gguf"):
+                new_companions.append(rfn)
+            elif not has_local_mtp and (rfn.startswith("MTP/") or "-mtp" in bname.lower()) and bname.endswith(".gguf"):
+                new_companions.append(rfn)
 
     if changed_files:
         status = "UPDATE-AVAIL"
@@ -1144,21 +1302,87 @@ def cmd_self_test(_args: argparse.Namespace) -> int:
         res_miss = _evaluate_entry_update(split_entries[0], db_root / "store", [], "2026-12-06")
         assert res_miss["status"] == "MISSING-UPSTREAM"
 
-    print("SELF_TEST_PASS: 8/8 checks passed (rebuild-index, verify, stage-copy, evict-fail-closed, evict-ok, stage-link, split-gguf, check-updates).")
+        # 9. safetensors discovery (single-file, sharded HF repo, LoRA adapter), views, stage guard, check-updates
+        st_single_dir = db_root / "store" / "safetensors" / "Comfy-Org" / "Real-ESRGAN"
+        st_single_dir.mkdir(parents=True)
+        st_single = st_single_dir / "RealESRGAN_x4plus.safetensors"
+        st_single.write_bytes(b"SAFETENSORS_UPSCALER_BYTES")
+        st_single_sha = sha256_file(st_single)
+        (st_single_dir / "SHA256SUMS").write_text(f"{st_single_sha}  {st_single.name}\n", encoding="utf-8")
+
+        st_shard_dir = db_root / "store" / "safetensors" / "Qwen" / "Demo-VL-3B"
+        st_shard_dir.mkdir(parents=True)
+        (st_shard_dir / "config.json").write_text("{}", encoding="utf-8")
+        st_s1 = st_shard_dir / "model-00001-of-00002.safetensors"
+        st_s2 = st_shard_dir / "model-00002-of-00002.safetensors"
+        st_s1.write_bytes(b"ST_SHARD_ONE_111111")
+        st_s2.write_bytes(b"ST_SHARD_TWO_222222222")
+        sd1, sd2 = sha256_file(st_s1), sha256_file(st_s2)
+        (st_shard_dir / "SHA256SUMS").write_text(
+            f"{sd1}  {st_s1.name}\n{sd2}  {st_s2.name}\n", encoding="utf-8"
+        )
+
+        st_lora_dir = db_root / "store" / "safetensors" / "nomic-ai" / "nomic-embed-multimodal-3b"
+        st_lora_dir.mkdir(parents=True)
+        (st_lora_dir / "adapter_config.json").write_text("{}", encoding="utf-8")
+        st_lora = st_lora_dir / "adapter_model.safetensors"
+        st_lora.write_bytes(b"LORA_ADAPTER_BYTES")
+        lora_sha = sha256_file(st_lora)
+        (st_lora_dir / "SHA256SUMS").write_text(f"{lora_sha}  {st_lora.name}\n", encoding="utf-8")
+
+        assert cmd_rebuild_index(argparse.Namespace(root=db_root, lmstudio_dir=lms_dir)) == 0
+        cat_st = load_catalog(db_root)
+        st_by_id = {m["id"]: m for m in cat_st["models"] if entry_format(m) == "safetensors"}
+        assert "realesrgan_x4plus@safetensors" in st_by_id
+        assert "demo-vl-3b@safetensors" in st_by_id
+        assert "nomic-embed-multimodal-3b@lora" in st_by_id
+        assert st_by_id["demo-vl-3b@safetensors"]["size_bytes"] == st_s1.stat().st_size + st_s2.stat().st_size
+        assert st_by_id["demo-vl-3b@safetensors"]["split_files"] == [st_s1.name, st_s2.name]
+        assert st_by_id["nomic-embed-multimodal-3b@lora"]["tier"] == "EMB"
+        assert (db_root / "views" / "by-tier" / "tier-emb" / "nomic-embed-multimodal-3b@lora.safetensors").is_symlink()
+        manifest_txt = (db_root / "MANIFEST.md").read_text(encoding="utf-8")
+        assert "## 2. Indexed Safetensors Models" in manifest_txt
+        assert "nomic-embed-multimodal-3b@lora" in manifest_txt
+        assert cmd_verify(argparse.Namespace(root=db_root, repo="Demo-VL-3B")) == 0
+        # Non-GGUF stage must cleanly refuse (exit 2)
+        assert (
+            cmd_stage(
+                argparse.Namespace(
+                    root=db_root,
+                    lmstudio_dir=lms_dir,
+                    query="nomic-embed-multimodal-3b@lora",
+                    quant=None,
+                    link=False,
+                    dry_run=False,
+                )
+            )
+            == 2
+        )
+        # Offline check-updates on sharded Safetensors
+        st_siblings = [
+            {"rfilename": st_s1.name, "size": st_s1.stat().st_size, "sha256": sd1},
+            {"rfilename": st_s2.name, "size": st_s2.stat().st_size, "sha256": sd2},
+        ]
+        st_upd_ok = _evaluate_entry_update(st_by_id["demo-vl-3b@safetensors"], db_root / "store", st_siblings, "2026-12-10")
+        assert st_upd_ok["status"] == "UP-TO-DATE" and st_upd_ok["checked_files"] == 2
+
+    print("SELF_TEST_PASS: 9/9 checks passed (rebuild-index, verify, stage-copy, evict-fail-closed, evict-ok, stage-link, split-gguf, check-updates, safetensors).")
     return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="model_db.py",
-        description="Manage detachable Cold_Storage AI model database & LM Studio Bionic staging.",
+        description="Manage detachable Cold_Storage AI model database & local NVMe model staging.",
     )
     p.add_argument("--root", type=Path, default=DEFAULT_DB_ROOT, help="Path to Cold_Storage mod_lib")
     p.add_argument(
+        "--models-dir",
         "--lmstudio-dir",
+        dest="lmstudio_dir",
         type=Path,
         default=DEFAULT_LMSTUDIO_DIR,
-        help="Path to LM Studio models directory",
+        help="Path to local NVMe models directory (default: ~/Documents/Models)",
     )
     sub = p.add_subparsers(dest="cmd", required=True)
 
@@ -1167,7 +1391,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_list.add_argument("--tier", choices=["S", "M", "L", "XL", "EMB", "IMG"])
     p_list.add_argument("--gpu")
     p_list.add_argument("--status", choices=["winner", "verified", "experimental", "retired"])
-    p_list.add_argument("--runtime", choices=["mainline", "custom-runtime", "sd-cpp"])
+    p_list.add_argument("--runtime", choices=["mainline", "custom-runtime", "sd-cpp", "transformers", "comfyui"])
+    p_list.add_argument("--format", choices=["gguf", "safetensors"])
     p_list.add_argument("--quant")
     p_list.add_argument("--staged", action="store_true", help="Show only models currently on NVMe")
     p_list.add_argument("--json", action="store_true")
@@ -1178,7 +1403,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_info.add_argument("--quant")
     p_info.set_defaults(func=cmd_info)
 
-    p_stage = sub.add_parser("stage", help="Stage a model from Cold_Storage into LM Studio")
+    p_stage = sub.add_parser("stage", help="Stage a model from Cold_Storage into local NVMe models dir")
     p_stage.add_argument("query")
     p_stage.add_argument("--quant")
     p_stage.add_argument("--link", action="store_true", help="Symlink instead of copying to NVMe")

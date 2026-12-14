@@ -1,0 +1,826 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-14T15:05:00Z",
+  "models": [
+    {
+      "id": "gemma-4-26b-a4b@ud-q4_k_xl",
+      "publisher": "unsloth",
+      "repo": "gemma-4-26B-A4B-it-GGUF",
+      "file": "gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
+      "rel_path": "gguf/mainline/unsloth/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
+      "quant": "UD-Q4_K_XL",
+      "tier": "M",
+      "status": "winner",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 17010980576,
+      "sha256": "ef728c8e0c337fd1067b947af006e38a9ef2419e56feced4fd29b4bf0636e30c",
+      "notes": "Apprentice Tier M reference winner on Intel Arc Pro B60 (24 GiB): 15.68 GiB VRAM, 49,152 ctx, 2 slots, f16 KV, thinking off, 100.0% bug recall (0.0% FP), 100.0% first-pass drafts, 96.8% grounding."
+    },
+    {
+      "id": "gemma-4-26b-a4b@ud-iq3_s",
+      "publisher": "unsloth",
+      "repo": "gemma-4-26B-A4B-it-GGUF",
+      "file": "gemma-4-26B-A4B-it-UD-IQ3_S.gguf",
+      "rel_path": "gguf/mainline/unsloth/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-IQ3_S.gguf",
+      "quant": "UD-IQ3_S",
+      "tier": "M",
+      "status": "winner",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "16gb-rx9070xt",
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 11289671136,
+      "sha256": "878be93f9c238ea853b3fd1eb602637ce3cf1cddea56dc345d9a7bf2d6093e29",
+      "notes": "Apprentice Tier M reference winner on AMD RX 9070 XT (16 GiB): 12.93-13.67 GiB VRAM, 49,152 ctx, 2 slots, f16 KV, thinking off, 84.56 tok/s, 100.0% grounding, 100.0% bug recall (0.0% FP), 100.0% first-pass drafts."
+    },
+    {
+      "id": "gemma-4-26b-a4b@ud-iq4_nl",
+      "publisher": "unsloth",
+      "repo": "gemma-4-26B-A4B-it-GGUF",
+      "file": "gemma-4-26B-A4B-it-UD-IQ4_NL.gguf",
+      "rel_path": "gguf/mainline/unsloth/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-IQ4_NL.gguf",
+      "quant": "UD-IQ4_NL",
+      "tier": "M",
+      "status": "verified",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 13613037280,
+      "sha256": "eeb867f279ea5a3d52a0dc15fe8ada677b3328a328530957f3f9a5da93cb10b8",
+      "notes": "Mid-quant Gemma 4 26B-A4B variant (12.68 GiB weights); superseded as B60 primary by UD-Q4_K_XL and as 9070 XT primary by UD-IQ3_S."
+    },
+    {
+      "id": "gemma-4-e4b@q4_k_m",
+      "publisher": "unsloth",
+      "repo": "gemma-4-E4B-it-GGUF",
+      "file": "gemma-4-E4B-it-Q4_K_M.gguf",
+      "rel_path": "gguf/mainline/unsloth/gemma-4-E4B-it-GGUF/gemma-4-E4B-it-Q4_K_M.gguf",
+      "quant": "Q4_K_M",
+      "tier": "S",
+      "status": "verified",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "8gb",
+        "16gb-rx9070xt",
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 4977171584,
+      "sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87",
+      "notes": "Apprentice Tier S compact 4B model (~8 GB VRAM class, 12K/16K ctx, 1 slot)."
+    },
+    {
+      "id": "qwen3-coder-30b-a3b@ud-q4_k_xl",
+      "publisher": "unsloth",
+      "repo": "Qwen3-Coder-30B-A3B-Instruct-GGUF",
+      "file": "Qwen3-Coder-30B-A3B-Instruct-UD-Q4_K_XL.gguf",
+      "rel_path": "gguf/mainline/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-UD-Q4_K_XL.gguf",
+      "quant": "UD-Q4_K_XL",
+      "tier": "L",
+      "status": "experimental",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 17665334432,
+      "sha256": "2841aa314d916434860cfb8990347528dcdfe5c350dbcb9d1461dbee88ff2533",
+      "notes": "Tier L MoE coder candidate (>=30B @ >=49K ctx); staged on-demand for B60 Wave-4/coding benchmarks."
+    },
+    {
+      "id": "qwen3.6-35b-a3b@q4_k_m",
+      "publisher": "lmstudio-community",
+      "repo": "Qwen3.6-35B-A3B-GGUF",
+      "file": "Qwen3.6-35B-A3B-Q4_K_M.gguf",
+      "rel_path": "gguf/mainline/lmstudio-community/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-Q4_K_M.gguf",
+      "quant": "Q4_K_M",
+      "tier": "L",
+      "status": "retired",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 21166757728,
+      "sha256": "4ac6a06bce551257267f49ad2226f8671a22519ccc1a4dde9d5b433d1f2a410d",
+      "notes": "Apprentice benchmark pitfall on B60 (67.94 tok/s): flooded clean files with false alarms (71.7% clean specificity, 4,523.2 B review payload vs. 1,643.1 B for Gemma 4 26B-A4B). Retained for regression testing."
+    },
+    {
+      "id": "inkling-2-mini@ud-q4_k_xl",
+      "publisher": "unsloth",
+      "repo": "Inkling-2-Mini-GGUF",
+      "file": "Inkling-2-Mini-UD-Q4_K_XL.gguf",
+      "rel_path": "gguf/custom-runtime/unsloth/Inkling-2-Mini-GGUF/Inkling-2-Mini-UD-Q4_K_XL.gguf",
+      "quant": "UD-Q4_K_XL",
+      "tier": "M",
+      "status": "experimental",
+      "runtime_compat": "custom-runtime",
+      "gpu_fit": [
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 17629760736,
+      "sha256": "e64276656f072e9b2197a61723667cbdb71da66a716ffd966e572c21088f3cd3",
+      "notes": "Custom Unsloth root schema requiring unslothai/llama.cpp or Unsloth Desktop (isolated under custom-runtime/)."
+    },
+    {
+      "id": "qwen2.5-vl-7b-instruct@q6_k",
+      "publisher": "unsloth",
+      "repo": "Qwen2.5-VL-7B-Instruct-GGUF",
+      "file": "Qwen2.5-VL-7B-Instruct-Q6_K.gguf",
+      "rel_path": "gguf/mainline/unsloth/Qwen2.5-VL-7B-Instruct-GGUF/Qwen2.5-VL-7B-Instruct-Q6_K.gguf",
+      "quant": "Q6_K",
+      "tier": "S",
+      "status": "experimental",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "8gb",
+        "16gb-rx9070xt",
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 6254197632,
+      "sha256": "15f3ccbef1e7020939d8c32501d66a777df46b1b3ace9ddec37b5d2df102a89f",
+      "notes": "Qwen2.5-VL-7B-Instruct Q6_K (+ mmproj-BF16.gguf 1.26 GiB vision projector): text/vision encoder companion for Qwen-Image-2512 & Qwen-Image-Edit-2511 (sd.cpp --llm / --llm_vision) and standalone mainline 7B VLM (Apache 2.0)."
+    },
+    {
+      "id": "qwen3.8-27b@ud-q4_k_xl",
+      "publisher": "unsloth",
+      "repo": "Qwen3.8-27B-GGUF",
+      "file": "Qwen3.8-27B-UD-Q4_K_XL.gguf",
+      "rel_path": "gguf/mainline/unsloth/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q4_K_XL.gguf",
+      "quant": "UD-Q4_K_XL",
+      "tier": "M",
+      "status": "experimental",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 17659407264,
+      "sha256": "2a5f3565f39cf885103da591182c1266da64745737b42b452fd3e675369f1211",
+      "notes": "Qwen3.8-27B dense native VLM (Unsloth Dynamic v3.1, Apache 2.0) + mmproj-BF16.gguf companion (0.87 GiB); staged for Intel Arc Pro B60 (24 GiB) testing & mainline llama.cpp / LM Studio runtimes."
+    },
+    {
+      "id": "qwen-image-2512@q6_k",
+      "publisher": "unsloth",
+      "repo": "Qwen-Image-2512-GGUF",
+      "file": "qwen-image-2512-Q6_K.gguf",
+      "rel_path": "gguf/sd-cpp/unsloth/Qwen-Image-2512-GGUF/qwen-image-2512-Q6_K.gguf",
+      "quant": "Q6_K",
+      "tier": "IMG",
+      "status": "experimental",
+      "runtime_compat": "sd-cpp",
+      "gpu_fit": [
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 17948936736,
+      "sha256": "05f541bf5c61590fe59cc0e9d9dfa7f75fa8042ab1ff47f22323f782e056d3d9",
+      "notes": "Qwen-Image-2512 20B DiT image generator (Unsloth Dynamic 2.0, Apache 2.0) for stable-diffusion.cpp Vulkan / ComfyUI-GGUF on Arc Pro B60 (24 GiB). Pair with text encoder store/gguf/mainline/unsloth/Qwen2.5-VL-7B-Instruct-GGUF/Qwen2.5-VL-7B-Instruct-Q6_K.gguf and VAE store/safetensors/Comfy-Org/Qwen-Image_ComfyUI/qwen_image_vae.safetensors."
+    },
+    {
+      "id": "qwen3-coder-next@ud-q4_k_xl",
+      "publisher": "unsloth",
+      "repo": "Qwen3-Coder-Next-GGUF",
+      "file": "Qwen3-Coder-Next-UD-Q4_K_XL.gguf",
+      "rel_path": "gguf/mainline/unsloth/Qwen3-Coder-Next-GGUF/Qwen3-Coder-Next-UD-Q4_K_XL.gguf",
+      "quant": "UD-Q4_K_XL",
+      "tier": "XL",
+      "status": "experimental",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "24gb-arc-b60+62gb-ram"
+      ],
+      "size_bytes": 49608478720,
+      "sha256": "4bb93f0a0221ef4ff963ca9094df629c8dfdfabc3b4fdd85c1a2e4c0624fce36",
+      "notes": "Qwen3-Coder-Next 80B-A3B sparse coding MoE (Unsloth Dynamic 2.0, Apache 2.0, single-file GGUF, 256K ctx). Run on Arc Pro B60 (24 GiB) + 62 GiB DDR4 via llama.cpp Vulkan partial expert offload (--n-cpu-moe)."
+    },
+    {
+      "id": "gpt-oss-120b@mxfp4-f16",
+      "publisher": "unsloth",
+      "repo": "gpt-oss-120b-GGUF",
+      "file": "gpt-oss-120b-F16.gguf",
+      "rel_path": "gguf/mainline/unsloth/gpt-oss-120b-GGUF/gpt-oss-120b-F16.gguf",
+      "quant": "MXFP4-F16",
+      "tier": "XL",
+      "status": "experimental",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "24gb-arc-b60+62gb-ram"
+      ],
+      "size_bytes": 65369017728,
+      "sha256": "2d1f0298ae4b6c874d5a468598c5ce17c1763b3fea99de10b1a07df93cef014f",
+      "notes": "OpenAI gpt-oss-120b (117B-A5.1B sparse MoE, Apache 2.0, single-file original-precision GGUF: native MXFP4 MoE experts + F16 non-expert layers w/ Unsloth fixes, 128K ctx, harmony format). Run via llama.cpp Vulkan partial expert offload (--n-cpu-moe) across B60 (24 GiB) + 62 GiB DDR4."
+    },
+    {
+      "id": "nomic-embed-code@q8_0",
+      "publisher": "nomic-ai",
+      "repo": "nomic-embed-code-GGUF",
+      "file": "nomic-embed-code.Q8_0.gguf",
+      "rel_path": "gguf/mainline/nomic-ai/nomic-embed-code-GGUF/nomic-embed-code.Q8_0.gguf",
+      "quant": "Q8_0",
+      "tier": "EMB",
+      "status": "experimental",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "16gb-rx9070xt",
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 7519464768,
+      "sha256": "80bbd617cc55bad52ceb0f7dfad5d2f5b8080c61015cad7063ffc438b6561832",
+      "notes": "Nomic Embed Code (7B dense, Apache 2.0, near-lossless Q8_0, up to 32K ctx). CoRNStack-trained repository & source-code retrieval embedder for mainline llama.cpp / LM Studio."
+    },
+    {
+      "id": "nomic-embed-text-v1.5@f16",
+      "publisher": "nomic-ai",
+      "repo": "nomic-embed-text-v1.5-GGUF",
+      "file": "nomic-embed-text-v1.5.f16.gguf",
+      "rel_path": "gguf/mainline/nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.f16.gguf",
+      "quant": "F16",
+      "tier": "EMB",
+      "status": "experimental",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "8gb",
+        "16gb-rx9070xt",
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 274290560,
+      "sha256": "f7af6f66802f4df86eda10fe9bbcfc75c39562bed48ef6ace719a251cf1c2fdb",
+      "notes": "Nomic Embed Text v1.5 (137M dense, Apache 2.0, lossless F16). 8,192-token long-context English embedder with Matryoshka 768->64; pairs with v2-moe when embedding full notes/docs."
+    },
+    {
+      "id": "nomic-embed-text-v2-moe@f16",
+      "publisher": "nomic-ai",
+      "repo": "nomic-embed-text-v2-moe-GGUF",
+      "file": "nomic-embed-text-v2-moe.f16.gguf",
+      "rel_path": "gguf/mainline/nomic-ai/nomic-embed-text-v2-moe-GGUF/nomic-embed-text-v2-moe.f16.gguf",
+      "quant": "F16",
+      "tier": "EMB",
+      "status": "experimental",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "8gb",
+        "16gb-rx9070xt",
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 957680480,
+      "sha256": "a5db3381f2e514d3490a3a31fe70eb1a65e95016c85c6c2c23223b810806594f",
+      "notes": "Nomic Embed Text v2 MoE (475M total / 305M active, Apache 2.0, lossless F16). ~100 languages, Matryoshka 768->256, 512-token context cap. Run via llama-server --embedding or LM Studio."
+    },
+    {
+      "id": "qwen-image-edit-2511@q6_k",
+      "publisher": "unsloth",
+      "repo": "Qwen-Image-Edit-2511-GGUF",
+      "file": "qwen-image-edit-2511-Q6_K.gguf",
+      "rel_path": "gguf/sd-cpp/unsloth/Qwen-Image-Edit-2511-GGUF/qwen-image-edit-2511-Q6_K.gguf",
+      "quant": "Q6_K",
+      "tier": "IMG",
+      "status": "experimental",
+      "runtime_compat": "sd-cpp",
+      "gpu_fit": [
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 17947757152,
+      "sha256": "5107c54a85d8e3ac76615612dee244268b53270d2091b525e325fc05cc84d8fd",
+      "notes": "Qwen-Image-Edit-2511 20B DiT image editor (Apache 2.0) for stable-diffusion.cpp Vulkan / ComfyUI-GGUF on Arc Pro B60 (24 GiB). Reuses store/gguf/mainline/unsloth/Qwen2.5-VL-7B-Instruct-GGUF/{Qwen2.5-VL-7B-Instruct-Q6_K.gguf,mmproj-BF16.gguf} + store/safetensors/Comfy-Org/Qwen-Image_ComfyUI/qwen_image_vae.safetensors; pairs with Lightning-8steps & Multiple-Angles LoRAs and RealESRGAN_x4plus in store/safetensors/."
+    },
+    {
+      "id": "ternary-bonsai-2.5-27b@q2_0-mtp",
+      "publisher": "prism-ml",
+      "repo": "Ternary-Bonsai-2.5-27B-GGUF",
+      "file": "Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf",
+      "rel_path": "gguf/mainline/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf",
+      "quant": "Q2_0-MTP",
+      "tier": "M",
+      "status": "experimental",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "16gb-rx9070xt",
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 7912178944,
+      "sha256": "b0f83de8481c3200c529aef5fb495dbfedf2a4a3f017f7a3ea0a69c67be1d306",
+      "notes": "PrismML Ternary-Bonsai-2.5-27B (Qwen3.8-27B hybrid-attention, 1.76 bpw ternary + Hadamard, Apache 2.0, 262K ctx) Q2_0 + MTP draft head (--spec-type draft-mtp). Requires upstream llama.cpp >= b11556 (older builds load silently and output garbage). Pairs with Ternary-Bonsai-2.5-27B-mmproj-BF16.gguf."
+    },
+    {
+      "id": "ternary-bonsai-2.5-27b@q2_0",
+      "publisher": "prism-ml",
+      "repo": "Ternary-Bonsai-2.5-27B-GGUF",
+      "file": "Ternary-Bonsai-2.5-27B-Q2_0.gguf",
+      "rel_path": "gguf/mainline/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/Ternary-Bonsai-2.5-27B-Q2_0.gguf",
+      "quant": "Q2_0",
+      "tier": "M",
+      "status": "experimental",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "16gb-rx9070xt",
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 7673194848,
+      "sha256": "84496171ca79d4d33fb45612a2afd8303ec494baf916281023b7dc9cb3b3b9fa",
+      "notes": "PrismML Ternary-Bonsai-2.5-27B (Qwen3.8-27B hybrid-attention, 1.76 bpw ternary + Hadamard, Apache 2.0, 262K ctx) mainline Q2_0. Requires upstream llama.cpp >= b11556 (older builds load silently and output garbage). Pairs with Ternary-Bonsai-2.5-27B-mmproj-BF16.gguf."
+    },
+    {
+      "id": "ternary-bonsai-2.5-27b-mmproj@bf16",
+      "publisher": "prism-ml",
+      "repo": "Ternary-Bonsai-2.5-27B-GGUF",
+      "file": "Ternary-Bonsai-2.5-27B-mmproj-BF16.gguf",
+      "rel_path": "gguf/mainline/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/Ternary-Bonsai-2.5-27B-mmproj-BF16.gguf",
+      "quant": "BF16",
+      "tier": "M",
+      "status": "experimental",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "16gb-rx9070xt",
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 931145856,
+      "sha256": "e287342d92332fa3577ed1d42e921dac9370c08da58ba9337fa450f6cc76cfd7",
+      "notes": "Companion BF16 vision projector (mmproj) for PrismML Ternary-Bonsai-2.5-27B-GGUF (Q2_0 / Q2_0-mtp)."
+    },
+    {
+      "id": "qwen4-35b-a3b@ud-iq4_xs",
+      "publisher": "unsloth",
+      "repo": "Qwen4-35B-A3B-GGUF",
+      "file": "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+      "split_files": [
+        "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+        "Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf"
+      ],
+      "rel_path": "gguf/mainline/unsloth/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+      "quant": "UD-IQ4_XS",
+      "tier": "L",
+      "status": "archived",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 32036540704,
+      "sha256": "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832",
+      "notes": "Qwen4-35B-A3B hybrid Gated DeltaNet + QSA MoE (35B total / 3B active + 20.5B per-layer n-gram engram + built-in MTP, Apache 2.0, 1M native ctx, Unsloth Dynamic v3.1). 2-part split GGUF: shard 1 (19.11 GiB VRAM weights, refreshed 2026-12-09) + shard 2 (10.73 GiB IQ4_NL engram kept in RAM via -ot per_layer_token_embd=CPU) + mmproj-BF16.gguf (0.84 GiB) vision + dflash-Qwen4-35B-A3B-Q8_0.gguf (0.40 GiB) drafter companions. Requires upstream llama.cpp >= b12973 (PR #33626, qwen4_moe support; pinned b12900 predates Qwen4). Archived cold pending llama-server upgrade."
+    },
+    {
+      "id": "dflash-qwen4-35b-a3b@q8_0",
+      "publisher": "unsloth",
+      "repo": "Qwen4-35B-A3B-GGUF",
+      "file": "dflash-Qwen4-35B-A3B-Q8_0.gguf",
+      "rel_path": "gguf/mainline/unsloth/Qwen4-35B-A3B-GGUF/dflash-Qwen4-35B-A3B-Q8_0.gguf",
+      "quant": "Q8_0",
+      "tier": "L",
+      "status": "experimental",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 431124544,
+      "sha256": "641fb7844ce537112ac48b6a73d24dc5069eddb206e8a4f9e2fe21511640546c",
+      "notes": "DFlash speculative drafter companion (Q8_0, 0.40 GiB, upstream MTP/dflash-Qwen4-35B-A3B-Q8_0.gguf) for unsloth/Qwen4-35B-A3B-GGUF."
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b@ud-iq2_xxs",
+      "publisher": "unsloth",
+      "repo": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF",
+      "file": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-IQ2_XXS.gguf",
+      "rel_path": "gguf/mainline/unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-IQ2_XXS.gguf",
+      "quant": "UD-IQ2_XXS",
+      "tier": "L",
+      "status": "experimental",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 22018255872,
+      "sha256": "ca066649ee6707dab84aebaeff6455905d91c49dde21d174dad0d232da765cf5",
+      "notes": "NVIDIA Nemotron-3.5-Bolt-74B-A9B Mamba-2/Transformer hybrid LatentMoE VLM (74B total / 9B active, 256K ctx, OpenMDW-1.1, QAD 2-bit for 24 GiB VRAM). Unsloth UD-IQ2_XXS (20.51 GiB) + mmproj-BF16.gguf (1.61 GiB) C-RADIO v4-H vision companion."
+    },
+    {
+      "id": "qwen_image_vae@safetensors",
+      "format": "safetensors",
+      "publisher": "Comfy-Org",
+      "repo": "Qwen-Image_ComfyUI",
+      "file": "qwen_image_vae.safetensors",
+      "rel_path": "safetensors/Comfy-Org/Qwen-Image_ComfyUI/qwen_image_vae.safetensors",
+      "quant": "Safetensors",
+      "tier": "IMG",
+      "status": "experimental",
+      "runtime_compat": "comfyui",
+      "gpu_fit": [
+        "8gb",
+        "16gb-rx9070xt",
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 253806246,
+      "sha256": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f",
+      "notes": "Comfy-Org Qwen-Image VAE (0.24 GiB Safetensors) for Qwen-Image-2512 and Qwen-Image-Edit-2511 pipelines (sd.cpp / ComfyUI)."
+    },
+    {
+      "id": "realesrgan_x4plus@safetensors",
+      "format": "safetensors",
+      "publisher": "Comfy-Org",
+      "repo": "Real-ESRGAN",
+      "file": "RealESRGAN_x4plus.safetensors",
+      "rel_path": "safetensors/Comfy-Org/Real-ESRGAN/RealESRGAN_x4plus.safetensors",
+      "quant": "Safetensors",
+      "tier": "IMG",
+      "status": "experimental",
+      "runtime_compat": "comfyui",
+      "gpu_fit": [
+        "8gb",
+        "16gb-rx9070xt",
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 66857836,
+      "sha256": "37f9a931c215f040aa6d50f711f2cb115f713c46df1d0d6469a8bd7bfe9a60bb",
+      "notes": "Real-ESRGAN x4plus image upscaler (0.06 GiB Safetensors) for ComfyUI / sd.cpp post-processing."
+    },
+    {
+      "id": "qwen2.5-vl-3b-instruct@safetensors",
+      "format": "safetensors",
+      "publisher": "Qwen",
+      "repo": "Qwen2.5-VL-3B-Instruct",
+      "file": "model-00001-of-00002.safetensors",
+      "rel_path": "safetensors/Qwen/Qwen2.5-VL-3B-Instruct/model-00001-of-00002.safetensors",
+      "quant": "BF16",
+      "tier": "S",
+      "status": "experimental",
+      "runtime_compat": "transformers",
+      "gpu_fit": [
+        "8gb",
+        "16gb-rx9070xt",
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 7509337976,
+      "sha256": "41a8895c164b4d32bae6b302f4603fcbc1797f32dafa45c7e9bcda23c6755df8",
+      "notes": "Qwen2.5-VL-3B-Instruct canonical BF16 Safetensors base (Qwen Research License \u2014 non-commercial/research only; 2 shards, 6.99 GiB). Required offline base model for nomic-embed-multimodal-3b@lora (and compatible with colnomic-embed-multimodal-3b).",
+      "split_files": [
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors"
+      ]
+    },
+    {
+      "id": "qwen2.5-vl-7b-instruct@safetensors",
+      "format": "safetensors",
+      "publisher": "Qwen",
+      "repo": "Qwen2.5-VL-7B-Instruct",
+      "file": "model-00001-of-00005.safetensors",
+      "rel_path": "safetensors/Qwen/Qwen2.5-VL-7B-Instruct/model-00001-of-00005.safetensors",
+      "quant": "BF16",
+      "tier": "S",
+      "status": "experimental",
+      "runtime_compat": "transformers",
+      "gpu_fit": [
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 16584414560,
+      "sha256": "e97b877e47fde53a6c6e77aafb36e58e91ee9d95c4a3eeac6f1b5c0e6a1c986e",
+      "notes": "Qwen2.5-VL-7B-Instruct canonical BF16 Safetensors base (Apache 2.0, 5 shards, 15.45 GiB). Required offline base model for nomic-embed-multimodal-7b@lora (and compatible with colnomic-embed-multimodal-7b).",
+      "split_files": [
+        "model-00001-of-00005.safetensors",
+        "model-00002-of-00005.safetensors",
+        "model-00003-of-00005.safetensors",
+        "model-00004-of-00005.safetensors",
+        "model-00005-of-00005.safetensors"
+      ]
+    },
+    {
+      "id": "qwen-image-edit-2511-multiple-angles-lora@safetensors",
+      "format": "safetensors",
+      "publisher": "fal",
+      "repo": "Qwen-Image-Edit-2511-Multiple-Angles-LoRA",
+      "file": "qwen-image-edit-2511-multiple-angles-lora.safetensors",
+      "rel_path": "safetensors/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA/qwen-image-edit-2511-multiple-angles-lora.safetensors",
+      "quant": "Safetensors",
+      "tier": "IMG",
+      "status": "experimental",
+      "runtime_compat": "comfyui",
+      "gpu_fit": [
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 295140688,
+      "sha256": "42426ded4e25fd22879d9e198b857556445ef4ca56e8da3246d0345155bb6765",
+      "notes": "fal Qwen-Image-Edit-2511 Multiple-Angles LoRA (0.27 GiB Safetensors) for sd.cpp / ComfyUI."
+    },
+    {
+      "id": "qwen-image-edit-2511-lightning-8steps-v1.0-bf16@safetensors",
+      "format": "safetensors",
+      "publisher": "lightx2v",
+      "repo": "Qwen-Image-Edit-2511-Lightning",
+      "file": "Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors",
+      "rel_path": "safetensors/lightx2v/Qwen-Image-Edit-2511-Lightning/Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors",
+      "quant": "Safetensors",
+      "tier": "IMG",
+      "status": "experimental",
+      "runtime_compat": "comfyui",
+      "gpu_fit": [
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 849608296,
+      "sha256": "a9e81a58a78f260f67b337a6f615e8fa4cd3bc79847c77b7d61a581b789b1ba8",
+      "notes": "lightx2v Qwen-Image-Edit-2511 Lightning 8-step distillation LoRA (0.79 GiB BF16 Safetensors) for sd.cpp / ComfyUI."
+    },
+    {
+      "id": "modernbert-embed-base@safetensors",
+      "format": "safetensors",
+      "publisher": "nomic-ai",
+      "repo": "modernbert-embed-base",
+      "file": "model.safetensors",
+      "rel_path": "safetensors/nomic-ai/modernbert-embed-base/model.safetensors",
+      "quant": "BF16",
+      "tier": "EMB",
+      "status": "experimental",
+      "runtime_compat": "transformers",
+      "gpu_fit": [
+        "8gb",
+        "16gb-rx9070xt",
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 596070136,
+      "sha256": "69f22ccd1ee0971b6173678c4fcadd29a49a3f5b6b8a6927002418abe4bd5b9c",
+      "notes": "Nomic ModernBERT Embed Base (149M, Apache 2.0, 8,192 ctx, RoPE + FlashAttn, Matryoshka 768->256). Canonical Safetensors (0.56 GiB) + full official onnx/ exports (2.36 GiB repo total). Run via sentence-transformers/transformers/onnxruntime or convert to GGUF for llama.cpp."
+    },
+    {
+      "id": "nomic-embed-multimodal-3b@lora",
+      "format": "safetensors",
+      "publisher": "nomic-ai",
+      "repo": "nomic-embed-multimodal-3b",
+      "file": "adapter_model.safetensors",
+      "rel_path": "safetensors/nomic-ai/nomic-embed-multimodal-3b/adapter_model.safetensors",
+      "quant": "LoRA-BF16",
+      "tier": "EMB",
+      "status": "experimental",
+      "runtime_compat": "transformers",
+      "gpu_fit": [
+        "8gb",
+        "16gb-rx9070xt",
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 239536272,
+      "sha256": "f271c49b1fe1fdb346d1b396772b16bd29f32a7762fad0b3f7e649eb3e9a02c4",
+      "notes": "Nomic Embed Multimodal 3B dense single-vector VDR LoRA adapter (Qwen Research License \u2014 non-commercial/research only; 0.22 GiB PEFT adapter). Offline dependency: pairs with store/safetensors/Qwen/Qwen2.5-VL-3B-Instruct (6.99 GiB). Run via transformers/sentence-transformers (RX 9070 XT ROCm or Arc B60 XPU)."
+    },
+    {
+      "id": "nomic-embed-multimodal-7b@lora",
+      "format": "safetensors",
+      "publisher": "nomic-ai",
+      "repo": "nomic-embed-multimodal-7b",
+      "file": "adapter_model.safetensors",
+      "rel_path": "safetensors/nomic-ai/nomic-embed-multimodal-7b/adapter_model.safetensors",
+      "quant": "LoRA-BF16",
+      "tier": "EMB",
+      "status": "experimental",
+      "runtime_compat": "transformers",
+      "gpu_fit": [
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 323014168,
+      "sha256": "f68069598612ca16989a1dab8d2e8ed7f3847ae3514fba571be3711d6e3190f2",
+      "notes": "Nomic Embed Multimodal 7B dense single-vector VDR LoRA adapter (Apache 2.0, 3,584-d, 0.30 GiB PEFT adapter). Offline dependency: pairs with store/safetensors/Qwen/Qwen2.5-VL-7B-Instruct (15.45 GiB). Run via transformers/sentence-transformers (Intel XPU on Arc B60)."
+    },
+    {
+      "id": "nomic-embed-vision-v1.5@safetensors",
+      "format": "safetensors",
+      "publisher": "nomic-ai",
+      "repo": "nomic-embed-vision-v1.5",
+      "file": "model.safetensors",
+      "rel_path": "safetensors/nomic-ai/nomic-embed-vision-v1.5/model.safetensors",
+      "quant": "BF16",
+      "tier": "EMB",
+      "status": "experimental",
+      "runtime_compat": "transformers",
+      "gpu_fit": [
+        "8gb",
+        "16gb-rx9070xt",
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 371806672,
+      "sha256": "4616912a7cc91c06115ce7ccb9807095516b3d63a560ebf88057f626fb3535d6",
+      "notes": "Nomic Embed Vision v1.5 (92M, Apache 2.0, 768-d aligned to nomic-embed-text-v1.5). Canonical Safetensors (0.35 GiB) + full official onnx/ CPU/GPU exports (1.25 GiB repo total). Run via transformers or onnxruntime."
+    },
+    {
+      "id": "nemotron-3.5-bolt-74b-a9b@ud-q3_k_xl",
+      "publisher": "unsloth",
+      "repo": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF",
+      "file": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-Q3_K_XL.gguf",
+      "rel_path": "gguf/mainline/unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-UD-Q3_K_XL.gguf",
+      "quant": "UD-Q3_K_XL",
+      "tier": "L",
+      "status": "experimental",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "40gb-dual-b60-9070xt",
+        "24gb-arc-b60+62gb-ram"
+      ],
+      "size_bytes": 39027158016,
+      "sha256": "51077d511c769efb299073cc7b33d31bb007eb4fdaed60938dc1133146b708e3",
+      "notes": "NVIDIA Nemotron-3.5-Bolt-74B-A9B Mamba-2/Transformer hybrid LatentMoE VLM (74B total / 9B active, 256K ctx, OpenMDW-1.1). Higher-fidelity Unsloth UD-Q3_K_XL (36.35 GiB) + shared mmproj-BF16.gguf (1.61 GiB) C-RADIO v4-H vision companion; fits across Dual-GPU 40 GiB VRAM (minimal/no RAM offload) or B60 + DDR4 via --n-cpu-moe."
+    },
+    {
+      "id": "gemma-4-31b-it@ud-q8_k_xl",
+      "publisher": "unsloth",
+      "repo": "gemma-4-31B-it-GGUF",
+      "file": "gemma-4-31B-it-UD-Q8_K_XL.gguf",
+      "rel_path": "gguf/mainline/unsloth/gemma-4-31B-it-GGUF/gemma-4-31B-it-UD-Q8_K_XL.gguf",
+      "quant": "UD-Q8_K_XL",
+      "tier": "L",
+      "status": "experimental",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "40gb-dual-b60-9070xt"
+      ],
+      "size_bytes": 35020041152,
+      "sha256": "d1808aea1320e2d1cd0296fbda97b2d2a889cf49a8b212f9eee8b21979e73190",
+      "notes": "Google Gemma 4 31B dense VLM (Apache 2.0, Unsloth Dynamic UD-Q8_K_XL 32.61 GiB) + mmproj-BF16.gguf (1.12 GiB) vision companion. Near-lossless 8-bit dense weights; fits 100% in Dual-GPU VRAM (Arc Pro B60 24 GiB + RX 9070 XT 16 GiB = 40 GiB via --device Vulkan0,Vulkan1 --tensor-split 16,24)."
+    },
+    {
+      "id": "gemma-4-12b-it@q8_0",
+      "publisher": "lmstudio-community",
+      "repo": "gemma-4-12B-it-GGUF",
+      "file": "gemma-4-12B-it-Q8_0.gguf",
+      "rel_path": "gguf/mainline/lmstudio-community/gemma-4-12B-it-GGUF/gemma-4-12B-it-Q8_0.gguf",
+      "quant": "Q8_0",
+      "tier": "M",
+      "status": "verified",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "16gb-rx9070xt",
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 12669648544,
+      "sha256": "2faa985631539ea4007adfdfd73565bf99ee3c31b22f7b9fa9508ca1db993603",
+      "notes": "Gemma 4 12B 8-bit VLM (Q8_0 11.80 GiB + mmproj-gemma-4-12B-it-BF16.gguf 0.16 GiB); fits 100% in 16 GiB RX 9070 XT or 24 GiB Arc Pro B60. Rescued & SHA-256 verified from legacy RAID."
+    },
+    {
+      "id": "gpt-oss-20b@mxfp4",
+      "publisher": "lmstudio-community",
+      "repo": "gpt-oss-20b-GGUF",
+      "file": "gpt-oss-20b-MXFP4.gguf",
+      "rel_path": "gguf/mainline/lmstudio-community/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf",
+      "quant": "MXFP4",
+      "tier": "M",
+      "status": "verified",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "16gb-rx9070xt",
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 12109565632,
+      "sha256": "65d06d31a3977d553cb3af137b5c26b5f1e9297a6aaa29ae7caa98788cde53ab",
+      "notes": "OpenAI open-weights 20B MoE (native MXFP4, 11.28 GiB); fits 100% in 16 GiB RX 9070 XT or 24 GiB Arc Pro B60. Rescued & SHA-256 verified from legacy RAID."
+    },
+    {
+      "id": "glm-4.7-flash@ud-q4_k_xl",
+      "publisher": "unsloth",
+      "repo": "GLM-4.7-Flash-GGUF",
+      "file": "GLM-4.7-Flash-UD-Q4_K_XL.gguf",
+      "rel_path": "gguf/mainline/unsloth/GLM-4.7-Flash-GGUF/GLM-4.7-Flash-UD-Q4_K_XL.gguf",
+      "quant": "UD-Q4_K_XL",
+      "tier": "M",
+      "status": "experimental",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 17520169312,
+      "sha256": "b0d4fbc1211f891b4cfbf2a497160bfe06a49412420068904d426b7a13f4ba7f",
+      "notes": "Unsloth Dynamic UD-Q4_K_XL GLM-4.7-Flash (16.32 GiB); fits 24 GiB Arc Pro B60. Rescued & SHA-256 verified from legacy RAID."
+    },
+    {
+      "id": "nemotron-3-nano-30b-a3b@iq4_nl",
+      "publisher": "unsloth",
+      "repo": "Nemotron-3-Nano-30B-A3B-GGUF",
+      "file": "Nemotron-3-Nano-30B-A3B-IQ4_NL.gguf",
+      "rel_path": "gguf/mainline/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/Nemotron-3-Nano-30B-A3B-IQ4_NL.gguf",
+      "quant": "IQ4_NL",
+      "tier": "L",
+      "status": "experimental",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 18178933536,
+      "sha256": "8f4b73f1d0e2d0bd810117f3a6198e7c2d1151fdbdbb821c825dbe8872cf6af4",
+      "notes": "NVIDIA Nemotron-3-Nano 30B-A3B MoE (Unsloth IQ4_NL, 16.93 GiB); fits 24 GiB Arc Pro B60. Rescued & SHA-256 verified from legacy RAID."
+    },
+    {
+      "id": "inkling-2-mini@ud-iq3_xxs",
+      "publisher": "unsloth",
+      "repo": "Inkling-2-Mini-GGUF",
+      "file": "Inkling-2-Mini-UD-IQ3_XXS.gguf",
+      "rel_path": "gguf/custom-runtime/unsloth/Inkling-2-Mini-GGUF/Inkling-2-Mini-UD-IQ3_XXS.gguf",
+      "quant": "UD-IQ3_XXS",
+      "tier": "M",
+      "status": "experimental",
+      "runtime_compat": "custom-runtime",
+      "gpu_fit": [
+        "16gb-rx9070xt",
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 11663309504,
+      "sha256": "bd7ef0865adf119b5183e45e741c629bafa649769b33b5ebf689bb4bcc4690d6",
+      "notes": "Compact Unsloth UD-IQ3_XXS looped MoE (10.86 GiB) + mmproj-BF16.gguf (0.60 GiB) + dspark-Inkling-2-Mini-Q8_0.gguf (0.37 GiB). Requires unslothai/llama.cpp or Unsloth Desktop. Rescued & SHA-256 verified from legacy RAID."
+    },
+    {
+      "id": "dspark-inkling-2-mini@q8_0",
+      "publisher": "unsloth",
+      "repo": "Inkling-2-Mini-GGUF",
+      "file": "dspark-Inkling-2-Mini-Q8_0.gguf",
+      "rel_path": "gguf/custom-runtime/unsloth/Inkling-2-Mini-GGUF/dspark-Inkling-2-Mini-Q8_0.gguf",
+      "quant": "Q8_0",
+      "tier": "S",
+      "status": "experimental",
+      "runtime_compat": "custom-runtime",
+      "gpu_fit": [
+        "8gb",
+        "16gb-rx9070xt",
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 402278560,
+      "sha256": "2ec78510da837e8fc3be54a14757a0c5fbd2d8d9e85a0d92853fafdf674f3773",
+      "notes": "DSpark speculative drafter companion (Q8_0, 0.37 GiB) for unsloth/Inkling-2-Mini-GGUF. Rescued & SHA-256 verified from legacy RAID."
+    },
+    {
+      "id": "swift-qwen4-35b-a3b-gsq-rco-iq3_xxs",
+      "publisher": "ukisai",
+      "repo": "Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "file": "Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+      "rel_path": "gguf/mainline/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF/Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+      "quant": "IQ3_XXS",
+      "tier": "L",
+      "status": "archived",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 37298401696,
+      "sha256": "f16bc2bd2fec98d1b9157920e7d02cd7aa7aa5f6d7fa950d97e5a02ca3ec1a8c",
+      "notes": "UkisAI Swift-Qwen4-35B-A3B with ISTA-DASLab GSQ-RCO non-uniform 3.25 bpw mixed-precision quantization (Apache 2.0, built-in blk.40 Q4_K MTP head). 2-part split GGUF: shard 1 (14.47 GiB weights, ~14.03 GB on GPU) + shard 2 (20.27 GiB upstream ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf_file renamed per UkisAI README, SHA-256 537fac73..., kept in host RAM via -ot per_layer_token_embd.weight=CPU) + mmproj-Qwen4-35B-A3B-BF16.gguf (0.84 GiB) companion.",
+      "split_files": [
+        "Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+        "Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00002-of-00002.gguf"
+      ]
+    },
+    {
+      "id": "swift-qwen4-35b-a3b-gsq-rco-iq3_s",
+      "publisher": "ukisai",
+      "repo": "Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "file": "Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+      "split_files": [
+        "Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+        "Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00002-of-00002.gguf"
+      ],
+      "rel_path": "gguf/mainline/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF/Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+      "quant": "IQ3_S",
+      "tier": "L",
+      "status": "active",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 38374437280,
+      "sha256": "b1e11fac9c155611f1815ef5e7c1e5fc375a7864184326e544e711fa6b310de3",
+      "notes": "CHAMPION Tier-L daily default (2026-12-14). UkisAI Swift-Qwen4-35B-A3B GSQ-RCO IQ3_S (3.50 bpw, Code+Math KLD 0.0698, Apache 2.0, built-in MTP head). Shard 1 (15.47 GiB GPU weights) + hardlinked Q8_0 engram Shard 2 (20.27 GiB RAM via -ot per_layer_token_embd.weight=CPU) + mmproj-BF16. Verified on single Arc Pro B60 (b13146, 131K/2s f16 KV, mtp=2, 20.29/23.91 GiB, 3.62 GiB free): Official N=3 26v PASS 441.55s (+12.3% All-5-Cat, +14.5% Op-4-Cat vs r1.1.1), 30/30 Tier-L gates (3/3 10/10), -38.0% Pi high-thinking wall time."
+    },
+    {
+      "id": "swift-qwen4-35b-a3b-gsq-rco-q2_k_xl",
+      "publisher": "ukisai",
+      "repo": "Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "file": "Swift-Qwen4-35B-A3B-GSQ-RCO-Q2_K_XL-00001-of-00002.gguf",
+      "split_files": [
+        "Swift-Qwen4-35B-A3B-GSQ-RCO-Q2_K_XL-00001-of-00002.gguf",
+        "Swift-Qwen4-35B-A3B-GSQ-RCO-Q2_K_XL-00002-of-00002.gguf"
+      ],
+      "rel_path": "gguf/mainline/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF/Swift-Qwen4-35B-A3B-GSQ-RCO-Q2_K_XL-00001-of-00002.gguf",
+      "quant": "Q2_K_XL",
+      "tier": "L",
+      "status": "archived",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 36223414688,
+      "sha256": "37cf8b02c016857770d81d35972101ca27f08c6a6652ff1df576fdd6610c6ea4",
+      "notes": "UkisAI Swift-Qwen4-35B-A3B GSQ-RCO Q2_K_XL (2.95 bpw, 13.47 GiB Shard 1 + hardlinked Q8_0 engram Shard 2). Cold-archived; unlocks 262K/2s f16 KV (-ub 512, 21.35 GiB) on single B60 and passed 10/10 Tier-L 10g (116.42s), superseded for daily use by Swift IQ3_S."
+    },
+    {
+      "id": "ista-qwen4-35b-a3b-gsq-rco-iq3_s",
+      "publisher": "ISTA-DASLab",
+      "repo": "Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+      "split_files": [
+        "Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+        "Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00002-of-00002.gguf"
+      ],
+      "rel_path": "gguf/mainline/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+      "quant": "IQ3_S",
+      "tier": "L",
+      "status": "archived",
+      "runtime_compat": "mainline",
+      "gpu_fit": [
+        "24gb-arc-b60"
+      ],
+      "size_bytes": 38374437344,
+      "sha256": "4177fa7433d4f4d98a079d2520ae85316151ed883b2a2f2fd1ab05d18c2d73c6",
+      "notes": "Base (non-Swift) ISTA-DASLab Qwen4-35B-A3B GSQ-RCO IQ3_S (15.47 GiB Shard 1 + hardlinked Q8_0 engram Shard 2). Cold-archived A/B control (passed 10/10 Tier-L 10g in 121.65s vs Swift IQ3_S 98.55s)."
+    }
+  ]
+}

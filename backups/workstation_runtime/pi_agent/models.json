@@ -1,0 +1,52 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "local-8080": {
+      "name": "Local llama-server (:8080)",
+      "baseUrl": "http://127.0.0.1:8080/v1",
+      "api": "openai-completions",
+      "apiKey": "local",
+      "models": [
+        {
+          "id": "swift-qwen4-35b-a3b-gsq-rco-iq3-s",
+          "name": "Swift Qwen4 35B-A3B IQ3_S (B60 / 131K f16 / 2 unified slots — Default)",
+          "reasoning": true,
+          "thinkingLevelMap": { "off": "off", "minimal": null, "low": "low", "medium": null, "high": "high", "xhigh": "xhigh" },
+          "contextWindow": 131072,
+          "maxTokens": 32768,
+          "samplingParams": { "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 0.0 },
+          "samplingParamsByThinkingLevel": {
+            "off": { "temperature": 0.7, "top_p": 0.8, "top_k": 20, "presence_penalty": 1.5 }
+          },
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+        },
+        {
+          "id": "swift-qwen4-35b-a3b-dualgpu",
+          "name": "Swift Qwen4 35B-A3B IQ3_S (Dual-GPU / 262K f16 / 3 unified slots)",
+          "reasoning": true,
+          "thinkingLevelMap": { "off": "off", "minimal": null, "low": "low", "medium": null, "high": "high", "xhigh": "xhigh" },
+          "contextWindow": 262144,
+          "maxTokens": 32768,
+          "samplingParams": { "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 0.0 },
+          "samplingParamsByThinkingLevel": {
+            "off": { "temperature": 0.7, "top_p": 0.8, "top_k": 20, "presence_penalty": 1.5 }
+          },
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+        },
+        {
+          "id": "swift-qwen4-35b-a3b-dualgpu-max",
+          "name": "Swift Qwen4 35B-A3B IQ3_S (Dual-GPU / 384K f16 / 1 slot)",
+          "reasoning": true,
+          "thinkingLevelMap": { "off": "off", "minimal": null, "low": "low", "medium": null, "high": "high", "xhigh": "xhigh" },
+          "contextWindow": 393216,
+          "maxTokens": 32768,
+          "samplingParams": { "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 0.0 },
+          "samplingParamsByThinkingLevel": {
+            "off": { "temperature": 0.7, "top_p": 0.8, "top_k": 20, "presence_penalty": 1.5 }
+          },
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+        }
+      ]
+    }
+  }
+}
