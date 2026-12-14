@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0.0",
+  "default_region": "STL",
+  "profiles": {
+    "STL": {
+      "market_name": "Saint Louis Regional Standard",
+      "description": "Building-ClosetLevelPost-PanelPort[Suffix] for work-area jacks (e.g. 306-2A5-248D); PanelPort for closet end (harnessed to switch card/port). Panel 1 = 101-148, Panel 2 = 201-248.",
+      "delimiter": "-",
+      "allowed_delimiters": ["-", " "],
+      "panel_numbering": {
+        "mode": "hundreds_per_panel",
+        "ports_per_panel": 48,
+        "formula": "panel_num * 100 + port_num",
+        "examples": [
+          "Panel 1 ports 1..48 -> 101..148",
+          "Panel 2 ports 1..48 -> 201..248"
+        ]
+      },
+      "jack_format": "{building}{delim}{level_post}{delim}{panel_port}{suffix}",
+      "closet_format": "{panel_port}",
+      "default_suffix": "D",
+      "suffix_map": {
+        "D": "Data",
+        "V": "Voice",
+        "W": "Wireless AP",
+        "C": "Camera / Security",
+        "F": "Fiber",
+        "A": "Port A (Dual/Quad)",
+        "B": "Port B (Dual/Quad)",
+        "": "No Suffix"
+      },
+      "allow_verbatim_override": true,
+      "validation_regex": "^[A-Za-z0-9]+[- ][0-9A-Za-z.]+[- ][0-9]{3,4}[A-Za-z]?$",
+      "test_vectors": [
+        {
+          "name": "STL Standard Data Jack (Panel 2 Port 48)",
+          "input": {"building": "306", "level_post": "2A5", "panel": 2, "port": 48, "suffix": "D", "end": "jack"},
+          "expected": "306-2A5-248D"
+        },
+        {
+          "name": "STL Standard Closet End (Panel 2 Port 48)",
+          "input": {"building": "306", "level_post": "2A5", "panel": 2, "port": 48, "suffix": "D", "end": "closet"},
+          "expected": "248"
+        },
+        {
+          "name": "STL Space-Delimited Variant (Panel 1 Port 1)",
+          "input": {"building": "302W", "level_post": "2E5", "panel": 1, "port": 1, "suffix": "D", "delim": " ", "end": "jack"},
+          "expected": "302W 2E5 101D"
+        },
+        {
+          "name": "STL Voice Jack (Panel 1 Port 12)",
+          "input": {"building": "306", "level_post": "2A5", "panel": 1, "port": 12, "suffix": "V", "end": "jack"},
+          "expected": "306-2A5-112V"
+        }
+      ]
+    },
+    "TIA_606_D": {
+      "market_name": "ANSI/TIA-606-D Baseline (Class 1-4)",
+      "description": "Generic ANSI/TIA-606-D hierarchical telecommunications administration format for non-STL markets or fallback use.",
+      "delimiter": "-",
+      "allowed_delimiters": ["-", ".", ":"],
+      "panel_numbering": {
+        "mode": "zero_padded_port",
+        "ports_per_panel": 48,
+        "formula": "f'{panel_num:02d}:{port_num:02d}'",
+        "examples": [
+          "Panel 01 port 01 -> 01:01",
+          "Panel 02 port 48 -> 02:48"
+        ]
+      },
+      "jack_format": "{building}{delim}{level_post}{delim}{panel_port}{suffix}",
+      "closet_format": "{level_post}.{panel_port}",
+      "default_suffix": "",
+      "suffix_map": {
+        "": "Standard",
+        "D": "Data",
+        "V": "Voice",
+        "F": "Fiber"
+      },
+      "allow_verbatim_override": true,
+      "validation_regex": "^[A-Za-z0-9.-]+:[0-9]{2,3}[A-Za-z]?$",
+      "test_vectors": [
+        {
+          "name": "TIA-606-D Standard Jack",
+          "input": {"building": "1A", "level_post": "04", "panel": 1, "port": 3, "suffix": "", "end": "jack"},
+          "expected": "1A-04-01:03"
+        },
+        {
+          "name": "TIA-606-D Closet End",
+          "input": {"building": "1A", "level_post": "TR1", "panel": 2, "port": 12, "suffix": "", "end": "closet"},
+          "expected": "TR1.02:12"
+        }
+      ]
+    }
+  }
+}

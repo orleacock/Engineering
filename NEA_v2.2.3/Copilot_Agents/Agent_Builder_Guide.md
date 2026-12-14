@@ -1,15 +1,15 @@
-# NetCom Engineering Assistant (NEA) v2.2.3 — Integrated Copilot Agent Builder Guide
+# NetCom Engineering Assistant (NEA) v2.3.0 — Integrated Copilot Agent Builder Guide
 
-Version: 2.2.3
+Version: 2.3.0
 Status: Current
 Document ID: NEA-COPILOT-GUIDE
 Owner: NetCom Technical Services
 
 ---
 
-## 1. Quick-Start: Building the 6 NEA Agents in Agent Builder
+## 1. Quick-Start: Building the 7 NEA Agents in Agent Builder
 
-Open Microsoft 365 Copilot **Agent Builder** and create each of the 6 NEA agents using its corresponding folder in `Copilot_Agents/`:
+Open Microsoft 365 Copilot **Agent Builder** and create each of the 7 NEA agents using its corresponding folder in `Copilot_Agents/`:
 
 | Agent Name (`<= 30` chars) | Folder in `Copilot_Agents/` | Config & Starters File | Instructions File | Knowledge Folder (`Ctrl+A` Upload) | Skills to Upload (`.zip` in `Skills/<skill-name>/`) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -19,6 +19,7 @@ Open Microsoft 365 Copilot **Agent Builder** and create each of the 6 NEA agents
 | **`NEA Catalog Manager`** | `NEA_Catalog_Manager/` | `Agent_Config.md` | `Instructions.txt` (`3,794 / 8,000`) | `Knowledge/` (`7` `.txt` files) | `nea-anti-hallucination.zip`, `nea-workbook-entry-guard.zip`, `nea-verification-and-receipt.zip` |
 | **`NEA Repair Tool`** | `NEA_Repair_Tool/` | `Agent_Config.md` | `Instructions.txt` (`3,725 / 8,000`) | `Knowledge/` (`6` `.txt` files) | `nea-anti-hallucination.zip`, `nea-workbook-entry-guard.zip`, `nea-verification-and-receipt.zip` |
 | **`NEA Timesheet Consolidator`** | `NEA_Timesheet_Consolidator/` | `Agent_Config.md` | `Instructions.txt` (`6,206 / 8,000`) | `Knowledge/` (`5` `.txt` files) | `nea-anti-hallucination.zip`, `nea-workbook-entry-guard.zip`, `nea-verification-and-receipt.zip` |
+| **`NEA Label Builder`** | `NEA_Label_Builder/` | `Agent_Config.md` | `Instructions.txt` (`3,383 / 8,000`) | `Knowledge/` (`5` `.txt` files) | `nea-anti-hallucination.zip`, `nea-label-library.zip`, `nea-verification-and-receipt.zip` |
 
 ---
 

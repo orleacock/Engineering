@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "exporters": {
+    "brady_workstation_csv": {
+      "name": "Brady Workstation CSV Import",
+      "format": "csv",
+      "columns": ["Label_ID", "Line_1", "Line_2", "Line_3", "Color", "Quantity"],
+      "preserve_leading_zeros": true,
+      "utf8_bom": true,
+      "description": "Clean flat CSV with UTF-8 BOM ready for Brady Workstation Text Labels / WireMark import."
+    },
+    "panduit_easymark_xlsx": {
+      "name": "Panduit Easy-Mark Plus Flat XLSX",
+      "format": "xlsx",
+      "sheet_name": "Label_Data",
+      "columns": ["Label_Text", "Near_End", "Far_End", "Cable_Type", "Color"],
+      "merged_cells": false,
+      "preserve_leading_zeros": true,
+      "description": "Zero-merge, string-typed flat XLSX workbook ready for Panduit Easy-Mark Plus / thermal transfer import."
+    },
+    "generic_flat_csv": {
+      "name": "Generic Label Maker Flat CSV",
+      "format": "csv",
+      "columns": ["Slot", "Label_Text", "Line_2", "Line_3", "Color"],
+      "preserve_leading_zeros": true,
+      "utf8_bom": true,
+      "description": "Universal flat CSV compatible with Dymo, Brother P-touch, Epson LabelWorks, and mail-merge tools."
+    }
+  }
+}

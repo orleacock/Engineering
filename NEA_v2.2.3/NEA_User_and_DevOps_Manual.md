@@ -1,6 +1,6 @@
-# NetCom Engineering Assistant (`NEA v2.2.3`) — Engineer User Manual, Copilot Build Guide & DevOps Reference
+# NetCom Engineering Assistant (`NEA v2.3.0`) — Engineer User Manual, Copilot Build Guide & DevOps Reference
 
-- **Version**: `2.2.3`
+- **Version**: `2.3.0`
 - **Status**: `Current (Human Operational & DevOps Reference)`
 - **Document ID**: `NEA-MAN-001`
 - **Owner**: `NetCom Technical Services`
@@ -24,10 +24,10 @@
 
 ## 1. System Overview & Core Philosophy ("Paper Truth")
 
-The **NetCom Engineering Assistant (`NEA v2.2.3`)** is a 6-Agent Microsoft 365 Copilot suite backed by deterministic Python OpenXML inspection, safe-write, repair, and consolidation tooling (`inspect_nea_workbooks.py` + `edit_nea_workbooks.py`). It is designed to help NetCom engineers and operations staff build, cross-check, repair, and release structured-cabling project spreadsheet packages and consolidate weekly multi-media Missouri Timesheets without formula corruption or part-number guesswork.
+The **NetCom Engineering Assistant (`NEA v2.3.0`)** is a 7-Agent Microsoft 365 Copilot suite backed by deterministic Python OpenXML inspection, safe-write, repair, consolidation, and labeling tooling (`inspect_nea_workbooks.py`, `edit_nea_workbooks.py`, and `label_engine.py`). It is designed to help NetCom engineers and operations staff build, cross-check, repair, and release structured-cabling project spreadsheet packages, populate print-geometry-locked label sheets (and Brady/Panduit exports), and consolidate weekly multi-media Missouri Timesheets without formula corruption or part-number guesswork.
 
-### Why NEA Uses 6 Specialist Agents
-Rather than cramming every rule into a single overloaded chatbot, NEA divides engineering and operations work into **6 specialized agents**:
+### Why NEA Uses 7 Specialist Agents
+Rather than cramming every rule into a single overloaded chatbot, NEA divides engineering and operations work into **7 specialized agents**:
 
 | Agent Name in Copilot | Mode | Primary Responsibility | When You Use It |
 | :--- | :---: | :--- | :--- |
@@ -37,6 +37,7 @@ Rather than cramming every rule into a single overloaded chatbot, NEA divides en
 | **`NEA Catalog Manager`** | **Mode 2** *(Catalog)* | Audits and maintains the 3-tier catalog in `BOM_Materials_Master_Template.xlsx`, onboards new vendor parts, promotes `TPN##` keys, and protects the `Lists!H1` dynamic `VSTACK` dropdown spill. | When a project requires a part number not yet in `Materials Master`, or when deduplicating/updating catalog records. |
 | **`NEA Repair Tool`** | **Mode 2** *(Repair)* | Non-destructively restores overwritten `Project BOM` (`A8:I155`), `Cover Sheet` Revision History (`B32:C32` / `B34:C34`, legacy `B30:C30`), and `Timesheet` (`AG17:AK38`) formulas, fixes `tblMaterials`/`Lists!H1` zero-spill ranges, and heals broken Excel dropdowns/AutoFilters while keeping `100%` of your project data intact. | Whenever `NEA Package Reviewer` or a Builder displays a `🔄 [CROSS-DUTY -> NEA Repair Tool]` alert, or when a spreadsheet's dropdowns/formulas break. |
 | **`NEA Timesheet Consolidator`** | **Mode 2** *(Timesheet)* | Consolidates digital `.xlsx`, scanned multi-page `.pdf` packets, and `.png`/`.jpg` photos of NetCom Missouri Timesheets into `Week_of_MM-DD_to_MM-DD.xlsx` (`Weekly Summary` Tab 1 + alphabetical `Last, First` employee tabs) while ignoring `Expense Report` tabs, store receipts, and vendor invoices. | Every week when consolidating office and field employee timesheets into a single payroll/operations workbook. |
+| **`NEA Label Builder`** | **Mode 2** *(Labeling)* | Populates NetCom's 14 sanitized, print-geometry-locked Excel label templates (110 blocks, self-laminating cable wraps, horizontal/vertical faceplates, deskboxes, furniture faceplates), custom uploaded templates, and Brady/Panduit flat exports using the expandable Saint Louis (`STL`) and `ANSI/TIA-606-D` regional standards. | Whenever generating sticky-back label sheets or Brady/Panduit imports from a `Cable_Running_List.xlsx`, chat range, or schedule. |
 
 ---
 
@@ -264,7 +265,15 @@ python3 Scripts/edit_nea_workbooks.py Templates/BOM_Materials_Master_Template.xl
 # 7. Verify an edited workbook against its original baseline (generates NEA-WRT receipt):
 python3 Scripts/inspect_nea_workbooks.py --verify-write Templates/BOM_Materials_Master_Template.xlsx ./Repaired_Workbooks/BOM_Materials_Master_Template.xlsx
 
-# 8. Recompile all 6 Copilot Agent folders and all 3 core guardrail <skill-name>.zip packages after a rule/script update:
+# 8. List canonical label templates, region profiles, exporters, and run region regression tests:
+python3 Scripts/label_engine.py --list-templates
+python3 Scripts/label_engine.py --test-regions
+
+# 9. Generate geometry-verified sticky-back labels or Brady/Panduit export from a manifest:
+python3 Scripts/label_engine.py --generate --manifest labels_manifest.json --out ./Project_Labels.xlsx
+python3 Scripts/label_engine.py --generate --manifest labels_manifest.json --export brady_workstation_csv --out ./Project_Labels_Brady.csv
+
+# 10. Recompile all 7 Copilot Agent folders and all 4 <skill-name>.zip packages after a rule/script/template update:
 python3 Scripts/build_copilot_agents.py
 ```
 
@@ -287,7 +296,27 @@ When reaching out to add a new workbook, expand the catalog schema, or adjust an
 
 ---
 
-### 5.3 Primary Contact for NEA Updates, Expansion & DevOps Support
+### 5.3 Label Template, Regional Standard & Hardware Onboarding Methodology (`NEA-AGT-007`)
+`NEA Label Builder` is designed for **zero-code expansion** through three JSON registries inside `Templates/Labels/` (automatically bundled into `Skills/nea-label-library/nea-label-library.zip` by `Scripts/build_copilot_agents.py`):
+
+1. **Adding a New Excel Label Template (6-Step Print-Continuity Gate)**:
+   - **Step 1 (Forensic Audit):** Run `python3 Scripts/label_engine.py --audit-template <raw.xlsx>` to capture exact column widths, row heights, margins, merges, and `textRotation`.
+   - **Step 2 (Sanitize & Lock Print Contract):** Clear all customer/project text, strip empty tabs and binary `printerSettings*.bin`, and lock `paperSize="1"` (Letter), `orientation="portrait"`, and `scale="100"` (never `fitToPage`).
+   - **Step 3 (Register Slot Map):** Add the new `template_id`, `slots` coordinate list, `max_chars_per_slot`, and `geometry_sha256` to `Templates/Labels/label_catalog.json`.
+   - **Step 4 (Automated Geometry Parity):** Run `python3 Scripts/label_engine.py --verify-geometry <raw.xlsx> Templates/Labels/<new_id>.xlsx` and confirm `PASS` (`0` dimensional drift).
+   - **Step 5 (Physical Test-Print Calibration):** Print 1 test sheet at **100% Actual Size** via the manual bypass tray (`Media Type = Labels/Heavy`) onto plain paper and hold behind physical sticky-back stock against light to verify zero drift.
+   - **Step 6 (Rebuild & Verify Contract):** Run `python3 Scripts/build_copilot_agents.py` to repackage `nea-label-library.zip` and verify all M365 YAML/ZIP/character-cap checks pass.
+2. **Adding a New Regional Labeling Standard (3-Step Market Expansion)**:
+   - Add a new market profile key (e.g., `"KC"`, `"DFW"`, `"CHI"`) to `Templates/Labels/region_profiles.json` defining `jack_format`, `closet_format`, `panel_numbering`, `suffix_map`, `delimiter`, and `test_vectors`.
+   - Run `python3 Scripts/label_engine.py --test-regions` to verify `100%` pass across all existing and new regional test vectors (no Python code edits required unless introducing a brand-new numbering algorithm).
+   - Run `python3 Scripts/build_copilot_agents.py`.
+3. **Adding a New Label Maker / Hardware Exporter (Brady / Panduit / Dymo / Brother)**:
+   - Add an exporter entry to `Templates/Labels/exporter_profiles.json` specifying `format` (`csv` or flat `xlsx`), `columns`, and `preserve_leading_zeros: true`.
+   - Generate a test export with `--export <profile_id>` and verify import in the target vendor software before rebuilding.
+
+---
+
+### 5.4 Primary Contact for NEA Updates, Expansion & DevOps Support
 
 For all questions, bug reports, template additions, catalog expansions, or new agent capabilities, please reach out directly to:
 

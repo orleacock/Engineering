@@ -1,0 +1,97 @@
+================================================================================
+NETCOM ENGINEERING ASSISTANT (NEA v2.3.0) — LABELING STANDARDS (NEA-STD-008)
+Document ID: NEA-STD-008
+Version: 2.3.0
+Status: Controlled
+Owner: NetCom Technical Services
+================================================================================
+
+1. SCOPE & ROLE BOUNDARY
+This standard governs structured cabling label generation, Excel sticky-back
+sheet population, dedicated label-maker (Brady/Panduit) flat exports, and
+expandable regional labeling governance for NEA Label Builder (NEA-AGT-007).
+- Owns: Populating canonical or user-uploaded Excel label templates, extracting
+  endpoint labels from attached NEA Cable_Running_List.xlsx files, enforcing
+  regional naming conventions, verifying bit-for-bit print geometry continuity,
+  and exporting Brady/Panduit flat CSV/XLSX label files.
+- Cross-Duty Routing:
+  - Missing or broken CRL runs/ports -> 🔄 [CROSS-DUTY -> NEA CRL Builder]
+  - Formula/OpenXML defects in source CRL -> 🔄 [CROSS-DUTY -> NEA Repair Tool]
+  - Full project package QA audit -> 🔄 [CROSS-DUTY -> NEA Package Reviewer]
+
+2. REGIONAL LABELING STANDARD (EXPANDABLE VIA region_profiles.json)
+2.1 Default Active Profile: Saint Louis Regional Standard (STL)
+- Work-Area Jack / Faceplate Format:
+  BLDG-LEVELPOST-PANELPORT[SUFFIX]
+  Example: 306-2A5-248D
+    306  = Building Number
+    2A5  = Closet Level and Post (Level 2, Closet A5)
+    248  = Patch Panel 2, Port 48 (Panel 1 = 101..148; Panel 2 = 201..248)
+    D    = Suffix signifying Data
+- Closet End (Patch Panel / Harnessed Switch Side):
+  PANELPORT (e.g. 248 — harness-cabled to switch card 2, port 48)
+- Allowed Delimiters: Hyphen ("-", default) or Space (" ", e.g. 302W 2E5 101D).
+- Configurable Suffix Map:
+  D = Data (default), V = Voice, W = Wireless AP, C = Camera/Security,
+  F = Fiber, A/B = Dual/Quad Port A/B, "" = No Suffix.
+- Verbatim Pass-Through Mode: Always supported for specialty systems such as
+  LABNET, DAS, KVM, and carrier circuit IDs (e.g. FL2220229).
+
+2.2 Fallback & Future Market Profiles
+- ANSI/TIA-606-D (TIA_606_D) is bundled as a built-in non-STL fallback profile.
+- Additional regional markets (e.g., KC, DFW, CHI) are onboarded strictly by
+  adding a profile block + golden test_vectors to region_profiles.json with
+  zero Python engine rewrites.
+
+3. CANONICAL TEMPLATE LIBRARY (14 GEOMETRY-LOCKED TEMPLATES)
+All 14 canonical templates live inside nea-label-library.zip (templates/) and
+are registered in label_catalog.json with locked geometry_sha256 fingerprints:
+- 110 Block Strips (Converted from legacy BIFF8 .xls, Arial 10pt, 17.25pt rows):
+  1. 110_4pr_strip            (168/pg, 6 cols B:G, 15.57w, L/R 0.3", T/B 0.5")
+  2. 110_5pr_feeder           (140/pg, 5 cols B:F, 19.00w, L/R 0.3", T/B 0.5")
+- Self-Laminating Cable Wraps (L/R 0.25", T/B 0.75"):
+  3. cable_wrap_42up          (42/pg, 7x6 grid, A1:O21)
+  4. cable_wrap_3line_circuits (35/pg, 7x5 3-line stacked circuit labels)
+  5. cable_wrap_42up_merged   (42/pg, 7x6 merged 3-row label blocks)
+- Faceplate & Deskbox Inserts (L/R 0.7", T/B 0.75"):
+  6. faceplate_1port_horiz    (240/pg, merged B:C / E:F / H:I, horizontal)
+  7. faceplate_1port_vert     (240/pg, textRotation="180" locked)
+  8. faceplate_2port_horiz    (60 pairs/pg, H6:I21 merges preserved)
+  9. faceplate_2port_vert     (60 pairs/pg, textRotation="180" + wrapText)
+ 10. faceplate_2port_ab_deskbox (60/pg, [ID | B], exact 29.85pt row height)
+ 11. faceplate_3port          (60 triples/pg, exact 29.65pt row height)
+ 12. faceplate_4port_ab       (60/pg, [A | ID | B], exact 30.00pt row height)
+- Furniture Faceplates (L/R 0.7", T/B 0.75", exact 26.25pt row height):
+ 13. furniture_4port_ab       (48/pg, [A | ID | B], 2 across x 24 rows)
+ 14. furniture_4port_8col     (192/pg, 8 cols B:I x 24 rows)
+
+4. PRINT-GEOMETRY CONTINUITY & OVERFLOW RULES (MANDATORY)
+- NEVER alter column widths, row heights, pageMargins, mergeCells, or
+  textRotation on any canonical template.
+- ALWAYS lock pageSetup to paperSize="1" (Letter), orientation="portrait",
+  scale="100" — NEVER enable Fit-to-Page scaling on sticky-back label sheets.
+- Multi-Page Overflow: Automatically clone exact geometry-locked worksheets as
+  Page 1, Page 2, ... so cumulative row drift never occurs across page breaks.
+- Physical Printing Guidance (Include in Output): Print at 100% Actual Size,
+  use the manual bypass tray, set Media Type = Labels/Heavy, and verify on
+  plain paper behind a blank label sheet against light before printing stock.
+
+5. SEVERITY & ESCALATION CODES
+- AR-LBL-001 (Action Required): Geometry drift detected (geometry_sha256
+  mismatch) or OpenXML integrity failure — write blocked automatically.
+- AR-LBL-002 (Action Required): Missing required input (e.g., building, closet
+  level/post, panel/port range, or template selection) — halt and ask via [TBD].
+- RR-LBL-001 (Review Recommended): Label text exceeds template max_chars_per_slot
+  (potential visual clipping on physical sticker) — flagged in output receipt.
+- INF-LBL-001 (Informational): Multi-page pagination count and print checklist.
+
+6. ONBOARDING & EXPANSION METHODOLOGY (TEMPLATES, REGIONS, EXPORTERS)
+- New Excel Template: Run --audit-template -> sanitize customer text & strip
+  printerSettings*.bin -> lock paperSize=1 & scale=100 -> add slot map &
+  geometry_sha256 to label_catalog.json -> verify 0 drift via --verify-geometry
+  -> physical plain-paper alignment test -> rebuild via build_copilot_agents.py.
+- New Regional Standard: Add profile block + test_vectors to region_profiles.json
+  -> verify 100% pass via --test-regions -> rebuild via build_copilot_agents.py.
+- New Label Maker Hardware: Add profile to exporter_profiles.json -> test import
+  in vendor software (Brady/Panduit/Dymo/Brother) -> rebuild.
+================================================================================

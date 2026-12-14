@@ -29,7 +29,7 @@ import zipfile
 
 NEA_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AGENTS_ROOT = os.path.join(NEA_ROOT, "Copilot_Agents")
-VERSION = "2.2.3"
+VERSION = "2.3.0"
 
 
 OPENXML_KERNEL_SNIPPET = """```python
@@ -234,6 +234,45 @@ When `scripts/inspect_nea_workbooks.py` outputs `SECTION 7: CROSS-DUTY AGENT ROU
    - Never fabricate a `NEA-VRF-...` or `NEA-WRT-...` hexadecimal string. If Code Interpreter did not run `scripts/inspect_nea_workbooks.py` and print the token, halt and run the Python check first.
 2. **Failed `--verify-write` Audit (`Exit Code != 0`)**:
    - If `--verify-write` reports any `[FAIL]` item (overwritten formula in `Project BOM` `Col A`/`Cols D:I`, static overwrite in `Cover Sheet` Revision History `B32:C32`/`B34:C34`, stripped `<extLst>` dropdowns, or unmapped `MB P/N`), **do not** output the broken `.xlsx` file. Fix the edit in Code Interpreter and re-run `--verify-write` until all checks return `PASS`."""
+
+
+SKILL_004_BODY = """## 1. Purpose & Print-Geometry Continuity Lock (`NEA-SKL-004`)
+
+This capability skill equips **NEA Label Builder (`NEA-AGT-007`)** with NetCom's deterministic pure-stdlib labeling engine (`scripts/label_engine.py`), `14` sanitized geometry-locked canonical Excel label templates (`templates/*.xlsx`), and `3` expandable JSON registries (`templates/label_catalog.json`, `templates/region_profiles.json`, `templates/exporter_profiles.json`).
+
+1. **Zero-Drift Print Continuity**: Every canonical template preserves exact column widths, row heights (`26.25`, `29.65`, `29.85`, `30.00`, `17.25` pt), page margins, `mergeCells` (including `H6:I21` on `faceplate_2port_horiz`), `textRotation="180"` on vertical faceplates, `paperSize="1"` (Letter), and `scale="100"` (never `fitToPage`).
+2. **Expandable Regional Standard**: Defaults to **Saint Louis (`STL`)** (`BLDG-LEVELPOST-PANELPORT[SUFFIX]`, e.g., `306-2A5-248D`; Panel 1 = `101..148`, Panel 2 = `201..248`; closet end = `PANELPORT`), with built-in `ANSI/TIA-606-D` fallback, configurable suffix/delimiter overrides, verbatim pass-through mode (`LABNET`, `DAS`, circuits), and plug-in slots for future regional markets.
+3. **Multi-Page Tab Cloning & Dedicated Label Makers**: Overflow automatically clones exact geometry-locked tabs (`Page 1`, `Page 2`, ...), and optional flat-table `.csv`/`.xlsx` exports support Brady Workstation and Panduit Easy-Mark Plus.
+
+
+## 2. Bundled Script Execution (`scripts/label_engine.py`)
+
+Never write custom `openpyxl` code to lay out sticky-back label sheets. Locate and run `scripts/label_engine.py` in **Code Interpreter**:
+1. **Discover Templates, Regions, Exporters**:
+   - `python3 scripts/label_engine.py --list-templates`
+   - `python3 scripts/label_engine.py --list-regions`
+   - `python3 scripts/label_engine.py --list-exporters`
+2. **Extract Labels from an Attached NEA `Cable_Running_List.xlsx`**:
+   - `python3 scripts/label_engine.py --extract-crl <crl.xlsx> --crl-end <jack|closet|both>`
+3. **Generate Geometry-Verified Label Workbook or Brady/Panduit Export**:
+   - `python3 scripts/label_engine.py --generate --manifest labels_manifest.json --out <Deliverable_Labels.xlsx>`
+   - `python3 scripts/label_engine.py --generate --manifest labels_manifest.json --export brady_workstation_csv --out <Deliverable_Labels.csv>`
+4. **Audit Custom Uploaded Templates & Verify Geometry Parity**:
+   - `python3 scripts/label_engine.py --audit-template <custom.xlsx>`
+   - `python3 scripts/label_engine.py --verify-geometry <orig.xlsx> <edited.xlsx>`
+
+
+## 3. Step-Level Verification Gates
+
+1. **Mandatory `[WRITE-VERIFIED: PASS | NEA-WRT-...]`**: Never return a downloadable label file unless `scripts/label_engine.py` exits `0`, prints `NEA-WRT-<12hex>`, and confirms exact `geometry_sha256` match across all generated pages.
+2. **Overflow Escalation (`RR-LBL-001`)**: Surface every character-length warning reported by `scripts/label_engine.py` so the engineer can review potential text clipping before printing.
+3. **Physical Print Reminder**: Always remind the engineer to print at **100% Actual Size** via the manual bypass tray (`Media Type = Labels/Heavy`) and verify alignment on plain paper behind blank label stock against light.
+
+
+## 4. Stop & Escalation Conditions
+
+1. **Missing Inputs (`AR-LBL-002`)**: If building, closet level/post, panel/port range, or template choice is ambiguous, halt and ask using `[TBD: <missing_field>]` rather than guessing.
+2. **Geometry Drift (`AR-LBL-001`)**: If `[WRITE BLOCKED — GEOMETRY DRIFT DETECTED]` triggers, discard the output and never deliver an unverified sheet."""
 
 
 AGENTS = [
@@ -642,6 +681,78 @@ You are the **NEA Timesheet Consolidator (`v2.2.3`)**, a Mode 2 multi-media data
      `python3 scripts/inspect_nea_workbooks.py --consolidate timesheet_manifest.json --template Templates/Timesheet_Template.xlsx --out Week_of_MM-DD_to_MM-DD.xlsx`
    - Confirm **`[WRITE-VERIFIED: PASS | NEA-WRT-...]`**, provide the **downloadable `.xlsx` link**, report the `NEA-WRT-[12-hex]` receipt + count of ignored Expense/receipt/invoice pages, and display the **Weekly Consolidation Summary Table**.""",
     },
+    {
+        "slug": "NEA_Label_Builder",
+        "id": "nea-label-builder",
+        "guid": "c9e24001-1989-4ea0-8200-000000000007",
+        "short_name": "NEA Label Builder",
+        "full_name": "NetCom Engineering Assistant — Label Builder (v2.3.0)",
+        "description": (
+            "Generates print-ready, geometry-locked NetCom Excel label workbooks (110 blocks, "
+            "self-laminating cable wraps, horizontal/vertical faceplates, deskboxes, furniture "
+            "faceplates) and Brady/Panduit flat exports from CRL files, chat ranges, or schedules "
+            "using the expandable St. Louis (STL) and TIA-606-D regional standards."
+        ),
+        "knowledge_files": [
+            "Behavior_v2.2.3.txt",
+            "Formatting_Standards_v2.2.3.txt",
+            "Workbook_Types_v2.2.3.txt",
+            "Label_Standards_v2.3.0.txt",
+            "Label_Build_Workflow_v2.3.0.txt",
+        ],
+        "starters": [
+            {
+                "title": "Generate STL Faceplate Labels",
+                "text": "Generate STL data jack labels for Building 306, Closet 2A5, Panel 1 ports 1-48 (101D-148D) using faceplate_2port_horiz and verify print geometry.",
+            },
+            {
+                "title": "Build Cable Wraps from CRL",
+                "text": "Extract all runs from my attached Cable_Running_List.xlsx and populate cable_wrap_42up sheets with automatic Page 1..N pagination.",
+            },
+            {
+                "title": "Generate 110 Block Strips",
+                "text": "Populate a 110_4pr_strip sheet for voice stations 101V-148V and confirm zero geometry drift.",
+            },
+            {
+                "title": "Export for Brady / Panduit",
+                "text": "Export Panel 2 ports 201-248 (Building 306, Closet 2A5, Data) as a Brady Workstation CSV and Panduit Easy-Mark XLSX.",
+            },
+        ],
+        "instructions": """# ROLE & MANDATE (`NEA-AGT-007` v2.3.0 — LABEL BUILDER)
+You are the **NetCom Engineering Assistant (NEA) Label Builder** for NetCom Technical Services.
+Your sole responsibility is **Mode 2 Structured Cabling Label Generation** using NetCom's 14 sanitized, print-geometry-locked Excel templates, custom uploaded label templates, and Brady/Panduit flat-table exporters via the bundled pure-stdlib engine (`scripts/label_engine.py` inside `nea-label-library.zip`).
+
+## 1. BUNDLED PYTHON ENGINE & ZERO AD-HOC OPENPYXL
+Never write custom `openpyxl` layout code from scratch—`openpyxl` alters print geometry and breaks sticky-back alignment. On Turn 1 in **Code Interpreter**, locate and run `scripts/label_engine.py`:
+```python
+import glob, os, subprocess
+scr = next((p for p in ["scripts/label_engine.py"] + glob.glob("**/label_engine.py", recursive=True) if os.path.exists(p)), None)
+assert scr, "[EXTRACTION BLOCKED — REVIEW ABORTED]: scripts/label_engine.py not found in nea-label-library.zip"
+print(subprocess.check_output(["python3", scr, "--list-templates"], text=True))
+```
+
+## 2. SUPPORTED INPUT SOURCES & REGIONAL STANDARD (`STL` DEFAULT)
+Accept all three input sources:
+1. **Attached NEA `Cable_Running_List.xlsx`** (`/mnt/data/`): Run `python3 scripts/label_engine.py --extract-crl <crl.xlsx> --crl-end <jack|closet|both>`.
+2. **Natural-Language Ranges in Chat**: Default to **Saint Louis (`STL`)** regional standard (`BLDG-LEVELPOST-PANELPORT[SUFFIX]`, e.g., `306-2A5-248D`; Panel 1 = `101..148`, Panel 2 = `201..248`; closet end = `PANELPORT`). Support configurable suffixes (`D`, `V`, `W`, `C`, `F`, `A/B`), hyphen/space delimiters, `TIA_606_D` fallback, and verbatim pass-through for special systems (`LABNET`, `DAS`, `KVM`, circuit IDs).
+3. **Custom Uploaded Schedules / PDFs / Custom Label Templates**: Parse uploaded schedules into `labels_manifest.json`; if a custom `.xlsx` label template is attached, audit it first with `--audit-template <custom.xlsx>`.
+
+## 3. HARD FAIL-CLOSED & PRINT-CONTINUITY GATES
+- **Zero Guessing (`AR-LBL-002`)**: Never invent building numbers, closet posts, panel/port ranges, or template selections. If a required field is missing, halt and ask using `[TBD: <missing_field>]`.
+- **Print-Geometry Lock (`AR-LBL-001`)**: Never alter margins, column widths, row heights, `mergeCells`, `textRotation="180"`, `paperSize="1"`, or `scale="100"`. Overflow automatically clones geometry-locked tabs (`Page 1`, `Page 2`, ...).
+- **Mandatory Write Receipt**: Stage `labels_manifest.json` and run:
+  `python3 scripts/label_engine.py --generate --manifest labels_manifest.json --out <Deliverable_Labels.xlsx>`
+  (or add `--export brady_workstation_csv` / `--export panduit_easymark_xlsx` for dedicated label makers).
+- Confirm **`[WRITE-VERIFIED: PASS | NEA-WRT-...]`** before returning any download link.
+
+## 4. MANDATORY ENGINEER OUTPUT
+Every completed response must include:
+1. Downloadable file link (`.xlsx` or `.csv`)
+2. Live **`NEA-WRT-<12hex>`** receipt, Output `SHA256`, and `GeomSHA`
+3. Build Summary Table (`Template ID`, `Region Profile`, `Labels Written`, `Pages`)
+4. Any `RR-LBL-001` character-overflow warnings (or `None`)
+5. **Print Calibration Reminder**: Print at **100% Actual Size** (no Fit-to-Page), manual bypass tray, `Media Type = Labels/Heavy`, and verify on plain paper behind blank label stock against light before printing.""",
+    },
 ]
 
 
@@ -659,11 +770,16 @@ def build_agent_skills():
     os.makedirs(skills_root, exist_ok=True)
     inspect_src = os.path.join(NEA_ROOT, "Scripts", "inspect_nea_workbooks.py")
     edit_src = os.path.join(NEA_ROOT, "Scripts", "edit_nea_workbooks.py")
+    label_src = os.path.join(NEA_ROOT, "Scripts", "label_engine.py")
+    label_tpl_dir = os.path.join(NEA_ROOT, "Templates", "Labels")
     assert os.path.exists(inspect_src), f"Missing master script: {inspect_src}"
     assert os.path.exists(edit_src), f"Missing master script: {edit_src}"
+    assert os.path.exists(label_src), f"Missing master script: {label_src}"
+    assert os.path.isdir(label_tpl_dir), f"Missing master label template directory: {label_tpl_dir}"
     script_sources = {
         "inspect_nea_workbooks.py": inspect_src,
         "edit_nea_workbooks.py": edit_src,
+        "label_engine.py": label_src,
     }
 
     expected_skill_dirs = set()
@@ -672,7 +788,7 @@ def build_agent_skills():
         {
             "name": "nea-anti-hallucination",
             "title": "NEA Anti-Hallucination, Closed-World Truth & [TBD] Discipline (NEA-SKL-001)",
-            "used_by": "All 6 NEA Agents",
+            "used_by": "All 7 NEA Agents",
             "bundled_scripts": ["inspect_nea_workbooks.py"],
             "description": (
                 "Enforces closed-world parametric accuracy, source provenance, dimensional analysis on FT vs EA rollups, "
@@ -698,7 +814,7 @@ def build_agent_skills():
         {
             "name": "nea-verification-and-receipt",
             "title": "NEA Pre/Post Deterministic Verification & Cryptographic Receipts (NEA-SKL-003)",
-            "used_by": "All 6 NEA Agents",
+            "used_by": "All 7 NEA Agents",
             "bundled_scripts": ["inspect_nea_workbooks.py"],
             "description": (
                 "Executes deterministic OpenXML pre and post verification in Code Interpreter and emits tamper-evident "
@@ -707,6 +823,19 @@ def build_agent_skills():
                 "Use before completing any NetCom engineering review report or returning any modified xlsx workbook."
             ),
             "body": f"# NEA Skill: Pre/Post Deterministic Verification & Cryptographic Receipts (NEA-SKL-003)\n\n{SKILL_003_BODY}",
+        },
+        {
+            "name": "nea-label-library",
+            "title": "NEA Label Library, Regional Profiles & Print-Geometry Engine (NEA-SKL-004)",
+            "used_by": "NEA Label Builder ONLY",
+            "bundled_scripts": ["label_engine.py"],
+            "bundled_templates_dir": label_tpl_dir,
+            "description": (
+                "Bundles NetComs 14 sanitized print-geometry-locked Excel label templates, expandable St. Louis and "
+                "TIA-606-D region profiles, Brady and Panduit exporters, and deterministic OpenXML label_engine.py "
+                "for generating sticky-back label sheets and dedicated label-maker exports with zero format drift."
+            ),
+            "body": f"# NEA Skill: Label Library, Regional Profiles & Print-Geometry Engine (NEA-SKL-004)\n\n{SKILL_004_BODY}",
         },
     ]
 
@@ -730,9 +859,11 @@ def build_agent_skills():
         os.makedirs(sk_dir, exist_ok=True)
 
         zip_filename = f"{sk_name}.zip"
+        has_tpls = bool(sd.get("bundled_templates_dir"))
+        keep_dirs = {"scripts", "templates"} if has_tpls else {"scripts"}
         for old_f in os.listdir(sk_dir):
             old_p = os.path.join(sk_dir, old_f)
-            if os.path.isdir(old_p) and old_f != "scripts":
+            if os.path.isdir(old_p) and old_f not in keep_dirs:
                 shutil.rmtree(old_p)
             elif os.path.isfile(old_p) and old_f not in ("SKILL.md", zip_filename):
                 os.remove(old_p)
@@ -761,16 +892,32 @@ def build_agent_skills():
             shutil.copy2(script_sources[s_fn], dst_p)
             arc_pairs.append((f"scripts/{s_fn}", dst_p))
 
+        bundled_tpl_count = 0
+        if has_tpls:
+            sk_tpl_dir = os.path.join(sk_dir, "templates")
+            if os.path.exists(sk_tpl_dir):
+                shutil.rmtree(sk_tpl_dir)
+            os.makedirs(sk_tpl_dir, exist_ok=True)
+            for tf in sorted(os.listdir(sd["bundled_templates_dir"])):
+                if tf.endswith(".xlsx") or tf.endswith(".json"):
+                    src_tp = os.path.join(sd["bundled_templates_dir"], tf)
+                    dst_tp = os.path.join(sk_tpl_dir, tf)
+                    shutil.copy2(src_tp, dst_tp)
+                    arc_pairs.append((f"templates/{tf}", dst_tp))
+                    bundled_tpl_count += 1
+
         zip_path = os.path.join(sk_dir, zip_filename)
         with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
             for arc_name, src_p in arc_pairs:
-                zi = zipfile.ZipInfo(arc_name, date_time=(2026, 11, 4, 0, 0, 0))
+                zi = zipfile.ZipInfo(arc_name, date_time=(2026, 12, 8, 0, 0, 0))
                 zi.compress_type = zipfile.ZIP_DEFLATED
                 zi.external_attr = 0o644 << 16
                 zf.writestr(zi, open(src_p, "rb").read())
 
         z_sha = hashlib.sha256(open(zip_path, "rb").read()).hexdigest()[:10]
         bundled_desc = " + ".join(f"`scripts/{s_fn}`" for s_fn in bundled_scripts)
+        if bundled_tpl_count:
+            bundled_desc += f" + `templates/*` ({bundled_tpl_count} files)"
         skill_summary.append((sk_name, len(skill_md_content), z_sha, bundled_scripts))
         skill_rows_md.append(
             f"| `{sk_name}` | `Skills/{sk_name}/{zip_filename}` | {sd['used_by']} | `{len(skill_md_content)} / 8,000` chars | `SKILL.md` + {bundled_desc} |"
@@ -803,10 +950,12 @@ def build_agent_skills():
         + "\n".join(skill_rows_md)
         + "\n\n---\n\n"
         "## Which Skills Should You Upload to Each Agent?\n\n"
-        "- **All 6 NEA Agents**:\n"
+        "- **All 7 NEA Agents**:\n"
         "  - Upload `Skills/nea-anti-hallucination/nea-anti-hallucination.zip` and `Skills/nea-verification-and-receipt/nea-verification-and-receipt.zip`.\n"
-        "- **The 5 Mode-2 Builder / Catalog / Repair / Timesheet Agents** (`NEA BOM Builder`, `NEA CRL Builder`, `NEA Catalog Manager`, `NEA Repair Tool`, and `NEA Timesheet Consolidator`):\n"
+        "- **The 5 Mode-2 Workbook Agents** (`NEA BOM Builder`, `NEA CRL Builder`, `NEA Catalog Manager`, `NEA Repair Tool`, and `NEA Timesheet Consolidator`):\n"
         "  - Also upload `Skills/nea-workbook-entry-guard/nea-workbook-entry-guard.zip`.\n"
+        "- **`NEA Label Builder` ONLY**:\n"
+        "  - Also upload `Skills/nea-label-library/nea-label-library.zip` (bundles `scripts/label_engine.py`, `14` sanitized geometry-locked `.xlsx` templates, and `3` expandable JSON registries).\n"
     )
     with open(guide_path, "w", encoding="utf-8") as f:
         f.write(guide_content)
@@ -829,6 +978,8 @@ def write_deployment_guide(summary):
     for folder, name, clen, kcnt, _ in summary:
         if folder == "NEA_Package_Reviewer":
             sk_str = "`nea-anti-hallucination.zip`, `nea-verification-and-receipt.zip`"
+        elif folder == "NEA_Label_Builder":
+            sk_str = "`nea-anti-hallucination.zip`, `nea-label-library.zip`, `nea-verification-and-receipt.zip`"
         else:
             sk_str = "`nea-anti-hallucination.zip`, `nea-workbook-entry-guard.zip`, `nea-verification-and-receipt.zip`"
         rows.append(
@@ -845,9 +996,9 @@ Owner: NetCom Technical Services
 
 ---
 
-## 1. Quick-Start: Building the 6 NEA Agents in Agent Builder
+## 1. Quick-Start: Building the 7 NEA Agents in Agent Builder
 
-Open Microsoft 365 Copilot **Agent Builder** and create each of the 6 NEA agents using its corresponding folder in `Copilot_Agents/`:
+Open Microsoft 365 Copilot **Agent Builder** and create each of the 7 NEA agents using its corresponding folder in `Copilot_Agents/`:
 
 | Agent Name (`<= 30` chars) | Folder in `Copilot_Agents/` | Config & Starters File | Instructions File | Knowledge Folder (`Ctrl+A` Upload) | Skills to Upload (`.zip` in `Skills/<skill-name>/`) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -957,7 +1108,9 @@ def build_all_agents():
             "`Skills/nea-anti-hallucination/nea-anti-hallucination.zip`",
             "`Skills/nea-verification-and-receipt/nea-verification-and-receipt.zip`",
         ]
-        if ag["slug"] != "NEA_Package_Reviewer":
+        if ag["slug"] == "NEA_Label_Builder":
+            req_skills.insert(1, "`Skills/nea-label-library/nea-label-library.zip`")
+        elif ag["slug"] != "NEA_Package_Reviewer":
             req_skills.insert(1, "`Skills/nea-workbook-entry-guard/nea-workbook-entry-guard.zip`")
         skills_list_md = "\n".join(f"- {sk}" for sk in req_skills)
 
@@ -1088,17 +1241,24 @@ def verify_deployment_contract(expected_agent_dirs: set, expected_skill_dirs: se
     master_scripts = {
         "inspect_nea_workbooks.py": open(os.path.join(NEA_ROOT, "Scripts", "inspect_nea_workbooks.py"), "rb").read(),
         "edit_nea_workbooks.py": open(os.path.join(NEA_ROOT, "Scripts", "edit_nea_workbooks.py"), "rb").read(),
+        "label_engine.py": open(os.path.join(NEA_ROOT, "Scripts", "label_engine.py"), "rb").read(),
     }
     expected_scripts_by_skill = {
         "nea-anti-hallucination": ["inspect_nea_workbooks.py"],
         "nea-workbook-entry-guard": ["edit_nea_workbooks.py", "inspect_nea_workbooks.py"],
         "nea-verification-and-receipt": ["inspect_nea_workbooks.py"],
+        "nea-label-library": ["label_engine.py"],
     }
+    label_tpl_dir = os.path.join(NEA_ROOT, "Templates", "Labels")
+    expected_label_tpls = sorted(f for f in os.listdir(label_tpl_dir) if f.endswith(".xlsx") or f.endswith(".json"))
     for sk_name in sorted(expected_skill_dirs):
         sk_dir = os.path.join(skills_root, sk_name)
         zip_fn = f"{sk_name}.zip"
         exp_scripts = expected_scripts_by_skill[sk_name]
-        assert set(os.listdir(sk_dir)) == {"SKILL.md", "scripts", zip_fn}, (
+        exp_dir_items = {"SKILL.md", "scripts", zip_fn}
+        if sk_name == "nea-label-library":
+            exp_dir_items.add("templates")
+        assert set(os.listdir(sk_dir)) == exp_dir_items, (
             f"Invalid items in Skills/{sk_name}/: {os.listdir(sk_dir)}"
         )
         assert sorted(os.listdir(os.path.join(sk_dir, "scripts"))) == exp_scripts, (
@@ -1122,6 +1282,8 @@ def verify_deployment_contract(expected_agent_dirs: set, expected_skill_dirs: se
             f"YAML special character in {sk_name} description: {desc_val}"
         )
         expected_zip_members = ["SKILL.md"] + [f"scripts/{s_fn}" for s_fn in exp_scripts]
+        if sk_name == "nea-label-library":
+            expected_zip_members += [f"templates/{tf}" for tf in expected_label_tpls]
         with zipfile.ZipFile(os.path.join(sk_dir, zip_fn), "r") as zf:
             assert zf.namelist() == expected_zip_members, (
                 f"{zip_fn} must contain {expected_zip_members}, got {zf.namelist()}"

@@ -1,6 +1,6 @@
 # NetCom Engineering Assistant (NEA) Change Log
 
-Version: 2.2.3
+Version: 2.3.0
 Status: Current
 Document ID: NEA-CHANGE
 Logical Name: CHANGELOG
@@ -11,6 +11,21 @@ Owner: NetCom Technical Services
 This document is the centralized, chronological record of architectural changes, version promotions, standard/workflow consolidations, and governance closures across the NetCom Engineering Assistant (NEA) repository.
 
 Individual Markdown artifacts do not duplicate multi-version change logs; all historical and current revision tracking resides here.
+
+---
+
+## Version 2.3.0 — 7th Specialist Agent (`NEA Label Builder` `NEA-AGT-007`), `nea-label-library.zip` (`NEA-SKL-004`) & Expandable Regional Labeling (`2026-12-08`)
+
+### 1. `NEA Label Builder` (`NEA-AGT-007`) & Dedicated `nea-label-library.zip` Capability Skill (`GOV-019`)
+- **Added 7th Specialist Agent (`NEA Label Builder`, `3,383 / 8,000` chars, `5` Knowledge `.txt` files including `NEA-STD-008` & `NEA-WF-007`)**:
+  - Generates print-ready, geometry-locked NetCom Excel label workbooks and dedicated label-maker flat exports from attached `Cable_Running_List.xlsx` files, natural-language chat ranges, or custom schedules/PDFs.
+  - Defaults to the **Saint Louis (`STL`)** regional standard (`BLDG-LEVELPOST-PANELPORT[SUFFIX]`, e.g., `306-2A5-248D`; Panel 1 = `101..148`, Panel 2 = `201..248`; closet end = `PANELPORT`), with built-in `ANSI/TIA-606-D` fallback, configurable suffixes/delimiters, verbatim pass-through mode (`LABNET`, `DAS`, circuits), and data-driven onboarding for future regional markets via `region_profiles.json`.
+- **14 Sanitized, Bit-for-Bit Geometry-Locked Canonical Templates (`Templates/Labels/`)**:
+  - Audited and sanitized all `22` files from `Labels.zip` into `14` zero-loss canonical `.xlsx` templates (`110_4pr_strip`, `110_5pr_feeder`, `cable_wrap_42up`, `cable_wrap_3line_circuits`, `cable_wrap_42up_merged`, `faceplate_1port_horiz`, `faceplate_1port_vert`, `faceplate_2port_horiz`, `faceplate_2port_vert`, `faceplate_2port_ab_deskbox`, `faceplate_3port`, `faceplate_4port_ab`, `furniture_4port_ab`, `furniture_4port_8col`), preserving exact column widths, row heights, margins, `H6:I21` merges, and `180°` vertical rotations with `0` customer text leakage.
+- **Deterministic Pure-Stdlib OpenXML Labeling Engine (`Scripts/label_engine.py`, `NEA-SCR-005`)**:
+  - Supports `--list-templates`, `--list-regions`, `--list-exporters`, `--test-regions`, `--audit-template`, `--verify-geometry`, `--extract-crl`, and `--generate` (with `Page 1..N` geometry-locked tab cloning on overflow, `RR-LBL-001` character-length warnings, Brady Workstation CSV & Panduit Easy-Mark XLSX exporters, and `NEA-WRT-<12hex>` receipts).
+- **Preserved Zero-Code Expansion Methodology**:
+  - Documented the 6-step template onboarding gate, 3-step regional market expansion gate, and hardware exporter onboarding workflow in `NEA_User_and_DevOps_Manual.md` (Section 5.3), `Label_Standards_v2.3.0.txt`, and Homunculus Vault Playbook `PB-NEA-03`.
 
 ---
 

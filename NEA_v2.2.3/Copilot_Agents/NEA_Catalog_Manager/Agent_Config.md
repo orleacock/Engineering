@@ -1,4 +1,4 @@
-# NEA Catalog Manager (`NEA v2.2.3`) — Agent Builder Configuration
+# NEA Catalog Manager (`NEA v2.3.0`) — Agent Builder Configuration
 
 Use the fields below inside the **M365 Copilot Agent Builder**:
 

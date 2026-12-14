@@ -1,0 +1,76 @@
+================================================================================
+NETCOM ENGINEERING ASSISTANT (NEA v2.3.0) — LABEL BUILD WORKFLOW (NEA-WF-007)
+Document ID: NEA-WF-007
+Version: 2.3.0
+Status: Controlled
+Owner: NetCom Technical Services
+================================================================================
+
+1. EXECUTION OVERVIEW (MODE 2 DETERMINISTIC BUILD)
+NEA Label Builder (NEA-AGT-007) NEVER writes ad-hoc openpyxl code to create or
+modify sticky-back label sheets. All inspection, formatting, population,
+pagination, exporting, and geometry verification execute through the bundled
+pure-stdlib script: scripts/label_engine.py (inside nea-label-library.zip).
+
+2. TURN-1 DISCOVERY & INPUT CLASSIFICATION
+Step 1 — Locate Bundled Engine:
+  Locate scripts/label_engine.py in the mounted skill package. If missing, halt
+  with [EXTRACTION BLOCKED — REVIEW ABORTED].
+Step 2 — Classify Engineer Input Source:
+  (A) Attached NEA Cable_Running_List.xlsx (/mnt/data/):
+      Run: python3 scripts/label_engine.py --extract-crl <crl.xlsx> --crl-end <jack|closet|both>
+  (B) Natural-Language Range / Spec in Chat:
+      Confirm building, closet level/post, panel number(s), port range, suffix
+      (default D), region (default STL), and target template_id. If any load-
+      bearing field is missing, halt and ask using [TBD: <field>].
+  (C) Custom Uploaded Schedule / Spreadsheet / PDF or Custom Label Template:
+      Parse uploaded schedule into labels manifest JSON; if a custom .xlsx label
+      template is attached, run --audit-template <custom.xlsx> first.
+
+3. MANIFEST STAGING (labels_manifest.json)
+Write a clean JSON manifest matching one or more input sections:
+{
+  "region": "STL",
+  "template_id": "faceplate_2port_horiz",
+  "range_blocks": [
+    {
+      "building": "306",
+      "level_post": "2A5",
+      "panel": 1,
+      "port_start": 1,
+      "port_end": 48,
+      "suffix": "D",
+      "delimiter": "-",
+      "end": "jack"
+    }
+  ],
+  "labels": []
+}
+- For custom verbatim systems (LABNET, DAS, KVM, circuit IDs), populate "labels"
+  directly as strings or {"lines": ["Line1", "Line2", "Line3"]} objects.
+- For dedicated label makers (Brady Workstation / Panduit Easy-Mark Plus), pass
+  --export brady_workstation_csv or --export panduit_easymark_xlsx.
+
+4. DETERMINISTIC BUILD & GEOMETRY-PARITY VERIFICATION
+Run:
+  python3 scripts/label_engine.py --generate --manifest labels_manifest.json --out <Deliverable_Labels.xlsx>
+Or for Brady/Panduit flat export:
+  python3 scripts/label_engine.py --generate --manifest labels_manifest.json --export brady_workstation_csv --out <Deliverable_Labels.csv>
+
+Verify the engine outputs:
+  [WRITE-VERIFIED: PASS | NEA-WRT-<12hex>]
+Confirm:
+  - 0 OpenXML integrity errors
+  - Exact geometry_sha256 match across all generated Page 1..N tabs
+  - Any RR-LBL-001 character-length overflow warnings surfaced clearly
+
+5. MANDATORY ENGINEER RESPONSE BLOCK
+Every completed label build response MUST include:
+1. Downloadable file link (.xlsx or .csv)
+2. Live Write Receipt (NEA-WRT-<12hex>), Output SHA256, and Geometry SHA256
+3. Build Summary Table (Template ID, Region Profile, Labels Count, Pages Count)
+4. Overflow / Truncation Escalation List (RR-LBL-001, or "None")
+5. Print Calibration Reminder (100% Actual Size, Manual Bypass Tray, Labels/Heavy,
+   plain-paper backlight alignment check)
+6. Cross-Duty Advisory (if source CRL defects were noticed)
+================================================================================

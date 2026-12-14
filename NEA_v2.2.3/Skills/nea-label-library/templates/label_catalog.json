@@ -1,0 +1,8592 @@
+{
+  "schema_version": "1.0.0",
+  "templates": {
+    "110_4pr_strip": {
+      "template_id": "110_4pr_strip",
+      "file": "110_4pr_strip.xlsx",
+      "family": "110_block",
+      "description": "110 Block 4-Pair Designation Strip (6-col x 28-row)",
+      "slots_per_page": 168,
+      "max_chars_per_slot": 14,
+      "supports_color_fill": false,
+      "pagination_mode": "clone_tab",
+      "geometry_sha256": "9fba799895b1",
+      "print_contract": {
+        "paperSize": 1,
+        "orientation": "portrait",
+        "scale": 100,
+        "fitToPage": false
+      },
+      "slots": [
+        {
+          "cells": [
+            "B1"
+          ]
+        },
+        {
+          "cells": [
+            "C1"
+          ]
+        },
+        {
+          "cells": [
+            "D1"
+          ]
+        },
+        {
+          "cells": [
+            "E1"
+          ]
+        },
+        {
+          "cells": [
+            "F1"
+          ]
+        },
+        {
+          "cells": [
+            "G1"
+          ]
+        },
+        {
+          "cells": [
+            "B2"
+          ]
+        },
+        {
+          "cells": [
+            "C2"
+          ]
+        },
+        {
+          "cells": [
+            "D2"
+          ]
+        },
+        {
+          "cells": [
+            "E2"
+          ]
+        },
+        {
+          "cells": [
+            "F2"
+          ]
+        },
+        {
+          "cells": [
+            "G2"
+          ]
+        },
+        {
+          "cells": [
+            "B4"
+          ]
+        },
+        {
+          "cells": [
+            "C4"
+          ]
+        },
+        {
+          "cells": [
+            "D4"
+          ]
+        },
+        {
+          "cells": [
+            "E4"
+          ]
+        },
+        {
+          "cells": [
+            "F4"
+          ]
+        },
+        {
+          "cells": [
+            "G4"
+          ]
+        },
+        {
+          "cells": [
+            "B5"
+          ]
+        },
+        {
+          "cells": [
+            "C5"
+          ]
+        },
+        {
+          "cells": [
+            "D5"
+          ]
+        },
+        {
+          "cells": [
+            "E5"
+          ]
+        },
+        {
+          "cells": [
+            "F5"
+          ]
+        },
+        {
+          "cells": [
+            "G5"
+          ]
+        },
+        {
+          "cells": [
+            "B7"
+          ]
+        },
+        {
+          "cells": [
+            "C7"
+          ]
+        },
+        {
+          "cells": [
+            "D7"
+          ]
+        },
+        {
+          "cells": [
+            "E7"
+          ]
+        },
+        {
+          "cells": [
+            "F7"
+          ]
+        },
+        {
+          "cells": [
+            "G7"
+          ]
+        },
+        {
+          "cells": [
+            "B8"
+          ]
+        },
+        {
+          "cells": [
+            "C8"
+          ]
+        },
+        {
+          "cells": [
+            "D8"
+          ]
+        },
+        {
+          "cells": [
+            "E8"
+          ]
+        },
+        {
+          "cells": [
+            "F8"
+          ]
+        },
+        {
+          "cells": [
+            "G8"
+          ]
+        },
+        {
+          "cells": [
+            "B10"
+          ]
+        },
+        {
+          "cells": [
+            "C10"
+          ]
+        },
+        {
+          "cells": [
+            "D10"
+          ]
+        },
+        {
+          "cells": [
+            "E10"
+          ]
+        },
+        {
+          "cells": [
+            "F10"
+          ]
+        },
+        {
+          "cells": [
+            "G10"
+          ]
+        },
+        {
+          "cells": [
+            "B11"
+          ]
+        },
+        {
+          "cells": [
+            "C11"
+          ]
+        },
+        {
+          "cells": [
+            "D11"
+          ]
+        },
+        {
+          "cells": [
+            "E11"
+          ]
+        },
+        {
+          "cells": [
+            "F11"
+          ]
+        },
+        {
+          "cells": [
+            "G11"
+          ]
+        },
+        {
+          "cells": [
+            "B13"
+          ]
+        },
+        {
+          "cells": [
+            "C13"
+          ]
+        },
+        {
+          "cells": [
+            "D13"
+          ]
+        },
+        {
+          "cells": [
+            "E13"
+          ]
+        },
+        {
+          "cells": [
+            "F13"
+          ]
+        },
+        {
+          "cells": [
+            "G13"
+          ]
+        },
+        {
+          "cells": [
+            "B14"
+          ]
+        },
+        {
+          "cells": [
+            "C14"
+          ]
+        },
+        {
+          "cells": [
+            "D14"
+          ]
+        },
+        {
+          "cells": [
+            "E14"
+          ]
+        },
+        {
+          "cells": [
+            "F14"
+          ]
+        },
+        {
+          "cells": [
+            "G14"
+          ]
+        },
+        {
+          "cells": [
+            "B16"
+          ]
+        },
+        {
+          "cells": [
+            "C16"
+          ]
+        },
+        {
+          "cells": [
+            "D16"
+          ]
+        },
+        {
+          "cells": [
+            "E16"
+          ]
+        },
+        {
+          "cells": [
+            "F16"
+          ]
+        },
+        {
+          "cells": [
+            "G16"
+          ]
+        },
+        {
+          "cells": [
+            "B17"
+          ]
+        },
+        {
+          "cells": [
+            "C17"
+          ]
+        },
+        {
+          "cells": [
+            "D17"
+          ]
+        },
+        {
+          "cells": [
+            "E17"
+          ]
+        },
+        {
+          "cells": [
+            "F17"
+          ]
+        },
+        {
+          "cells": [
+            "G17"
+          ]
+        },
+        {
+          "cells": [
+            "B19"
+          ]
+        },
+        {
+          "cells": [
+            "C19"
+          ]
+        },
+        {
+          "cells": [
+            "D19"
+          ]
+        },
+        {
+          "cells": [
+            "E19"
+          ]
+        },
+        {
+          "cells": [
+            "F19"
+          ]
+        },
+        {
+          "cells": [
+            "G19"
+          ]
+        },
+        {
+          "cells": [
+            "B20"
+          ]
+        },
+        {
+          "cells": [
+            "C20"
+          ]
+        },
+        {
+          "cells": [
+            "D20"
+          ]
+        },
+        {
+          "cells": [
+            "E20"
+          ]
+        },
+        {
+          "cells": [
+            "F20"
+          ]
+        },
+        {
+          "cells": [
+            "G20"
+          ]
+        },
+        {
+          "cells": [
+            "B22"
+          ]
+        },
+        {
+          "cells": [
+            "C22"
+          ]
+        },
+        {
+          "cells": [
+            "D22"
+          ]
+        },
+        {
+          "cells": [
+            "E22"
+          ]
+        },
+        {
+          "cells": [
+            "F22"
+          ]
+        },
+        {
+          "cells": [
+            "G22"
+          ]
+        },
+        {
+          "cells": [
+            "B23"
+          ]
+        },
+        {
+          "cells": [
+            "C23"
+          ]
+        },
+        {
+          "cells": [
+            "D23"
+          ]
+        },
+        {
+          "cells": [
+            "E23"
+          ]
+        },
+        {
+          "cells": [
+            "F23"
+          ]
+        },
+        {
+          "cells": [
+            "G23"
+          ]
+        },
+        {
+          "cells": [
+            "B25"
+          ]
+        },
+        {
+          "cells": [
+            "C25"
+          ]
+        },
+        {
+          "cells": [
+            "D25"
+          ]
+        },
+        {
+          "cells": [
+            "E25"
+          ]
+        },
+        {
+          "cells": [
+            "F25"
+          ]
+        },
+        {
+          "cells": [
+            "G25"
+          ]
+        },
+        {
+          "cells": [
+            "B26"
+          ]
+        },
+        {
+          "cells": [
+            "C26"
+          ]
+        },
+        {
+          "cells": [
+            "D26"
+          ]
+        },
+        {
+          "cells": [
+            "E26"
+          ]
+        },
+        {
+          "cells": [
+            "F26"
+          ]
+        },
+        {
+          "cells": [
+            "G26"
+          ]
+        },
+        {
+          "cells": [
+            "B28"
+          ]
+        },
+        {
+          "cells": [
+            "C28"
+          ]
+        },
+        {
+          "cells": [
+            "D28"
+          ]
+        },
+        {
+          "cells": [
+            "E28"
+          ]
+        },
+        {
+          "cells": [
+            "F28"
+          ]
+        },
+        {
+          "cells": [
+            "G28"
+          ]
+        },
+        {
+          "cells": [
+            "B29"
+          ]
+        },
+        {
+          "cells": [
+            "C29"
+          ]
+        },
+        {
+          "cells": [
+            "D29"
+          ]
+        },
+        {
+          "cells": [
+            "E29"
+          ]
+        },
+        {
+          "cells": [
+            "F29"
+          ]
+        },
+        {
+          "cells": [
+            "G29"
+          ]
+        },
+        {
+          "cells": [
+            "B31"
+          ]
+        },
+        {
+          "cells": [
+            "C31"
+          ]
+        },
+        {
+          "cells": [
+            "D31"
+          ]
+        },
+        {
+          "cells": [
+            "E31"
+          ]
+        },
+        {
+          "cells": [
+            "F31"
+          ]
+        },
+        {
+          "cells": [
+            "G31"
+          ]
+        },
+        {
+          "cells": [
+            "B32"
+          ]
+        },
+        {
+          "cells": [
+            "C32"
+          ]
+        },
+        {
+          "cells": [
+            "D32"
+          ]
+        },
+        {
+          "cells": [
+            "E32"
+          ]
+        },
+        {
+          "cells": [
+            "F32"
+          ]
+        },
+        {
+          "cells": [
+            "G32"
+          ]
+        },
+        {
+          "cells": [
+            "B34"
+          ]
+        },
+        {
+          "cells": [
+            "C34"
+          ]
+        },
+        {
+          "cells": [
+            "D34"
+          ]
+        },
+        {
+          "cells": [
+            "E34"
+          ]
+        },
+        {
+          "cells": [
+            "F34"
+          ]
+        },
+        {
+          "cells": [
+            "G34"
+          ]
+        },
+        {
+          "cells": [
+            "B35"
+          ]
+        },
+        {
+          "cells": [
+            "C35"
+          ]
+        },
+        {
+          "cells": [
+            "D35"
+          ]
+        },
+        {
+          "cells": [
+            "E35"
+          ]
+        },
+        {
+          "cells": [
+            "F35"
+          ]
+        },
+        {
+          "cells": [
+            "G35"
+          ]
+        },
+        {
+          "cells": [
+            "B37"
+          ]
+        },
+        {
+          "cells": [
+            "C37"
+          ]
+        },
+        {
+          "cells": [
+            "D37"
+          ]
+        },
+        {
+          "cells": [
+            "E37"
+          ]
+        },
+        {
+          "cells": [
+            "F37"
+          ]
+        },
+        {
+          "cells": [
+            "G37"
+          ]
+        },
+        {
+          "cells": [
+            "B38"
+          ]
+        },
+        {
+          "cells": [
+            "C38"
+          ]
+        },
+        {
+          "cells": [
+            "D38"
+          ]
+        },
+        {
+          "cells": [
+            "E38"
+          ]
+        },
+        {
+          "cells": [
+            "F38"
+          ]
+        },
+        {
+          "cells": [
+            "G38"
+          ]
+        },
+        {
+          "cells": [
+            "B40"
+          ]
+        },
+        {
+          "cells": [
+            "C40"
+          ]
+        },
+        {
+          "cells": [
+            "D40"
+          ]
+        },
+        {
+          "cells": [
+            "E40"
+          ]
+        },
+        {
+          "cells": [
+            "F40"
+          ]
+        },
+        {
+          "cells": [
+            "G40"
+          ]
+        },
+        {
+          "cells": [
+            "B41"
+          ]
+        },
+        {
+          "cells": [
+            "C41"
+          ]
+        },
+        {
+          "cells": [
+            "D41"
+          ]
+        },
+        {
+          "cells": [
+            "E41"
+          ]
+        },
+        {
+          "cells": [
+            "F41"
+          ]
+        },
+        {
+          "cells": [
+            "G41"
+          ]
+        }
+      ]
+    },
+    "110_5pr_feeder": {
+      "template_id": "110_5pr_feeder",
+      "file": "110_5pr_feeder.xlsx",
+      "family": "110_block",
+      "description": "110 Block 5-Pair Feeder Strip (5-col x 28-row)",
+      "slots_per_page": 140,
+      "max_chars_per_slot": 18,
+      "supports_color_fill": false,
+      "pagination_mode": "clone_tab",
+      "geometry_sha256": "715b63d99788",
+      "print_contract": {
+        "paperSize": 1,
+        "orientation": "portrait",
+        "scale": 100,
+        "fitToPage": false
+      },
+      "slots": [
+        {
+          "cells": [
+            "B1"
+          ]
+        },
+        {
+          "cells": [
+            "C1"
+          ]
+        },
+        {
+          "cells": [
+            "D1"
+          ]
+        },
+        {
+          "cells": [
+            "E1"
+          ]
+        },
+        {
+          "cells": [
+            "F1"
+          ]
+        },
+        {
+          "cells": [
+            "B2"
+          ]
+        },
+        {
+          "cells": [
+            "C2"
+          ]
+        },
+        {
+          "cells": [
+            "D2"
+          ]
+        },
+        {
+          "cells": [
+            "E2"
+          ]
+        },
+        {
+          "cells": [
+            "F2"
+          ]
+        },
+        {
+          "cells": [
+            "B4"
+          ]
+        },
+        {
+          "cells": [
+            "C4"
+          ]
+        },
+        {
+          "cells": [
+            "D4"
+          ]
+        },
+        {
+          "cells": [
+            "E4"
+          ]
+        },
+        {
+          "cells": [
+            "F4"
+          ]
+        },
+        {
+          "cells": [
+            "B5"
+          ]
+        },
+        {
+          "cells": [
+            "C5"
+          ]
+        },
+        {
+          "cells": [
+            "D5"
+          ]
+        },
+        {
+          "cells": [
+            "E5"
+          ]
+        },
+        {
+          "cells": [
+            "F5"
+          ]
+        },
+        {
+          "cells": [
+            "B7"
+          ]
+        },
+        {
+          "cells": [
+            "C7"
+          ]
+        },
+        {
+          "cells": [
+            "D7"
+          ]
+        },
+        {
+          "cells": [
+            "E7"
+          ]
+        },
+        {
+          "cells": [
+            "F7"
+          ]
+        },
+        {
+          "cells": [
+            "B8"
+          ]
+        },
+        {
+          "cells": [
+            "C8"
+          ]
+        },
+        {
+          "cells": [
+            "D8"
+          ]
+        },
+        {
+          "cells": [
+            "E8"
+          ]
+        },
+        {
+          "cells": [
+            "F8"
+          ]
+        },
+        {
+          "cells": [
+            "B10"
+          ]
+        },
+        {
+          "cells": [
+            "C10"
+          ]
+        },
+        {
+          "cells": [
+            "D10"
+          ]
+        },
+        {
+          "cells": [
+            "E10"
+          ]
+        },
+        {
+          "cells": [
+            "F10"
+          ]
+        },
+        {
+          "cells": [
+            "B11"
+          ]
+        },
+        {
+          "cells": [
+            "C11"
+          ]
+        },
+        {
+          "cells": [
+            "D11"
+          ]
+        },
+        {
+          "cells": [
+            "E11"
+          ]
+        },
+        {
+          "cells": [
+            "F11"
+          ]
+        },
+        {
+          "cells": [
+            "B13"
+          ]
+        },
+        {
+          "cells": [
+            "C13"
+          ]
+        },
+        {
+          "cells": [
+            "D13"
+          ]
+        },
+        {
+          "cells": [
+            "E13"
+          ]
+        },
+        {
+          "cells": [
+            "F13"
+          ]
+        },
+        {
+          "cells": [
+            "B14"
+          ]
+        },
+        {
+          "cells": [
+            "C14"
+          ]
+        },
+        {
+          "cells": [
+            "D14"
+          ]
+        },
+        {
+          "cells": [
+            "E14"
+          ]
+        },
+        {
+          "cells": [
+            "F14"
+          ]
+        },
+        {
+          "cells": [
+            "B16"
+          ]
+        },
+        {
+          "cells": [
+            "C16"
+          ]
+        },
+        {
+          "cells": [
+            "D16"
+          ]
+        },
+        {
+          "cells": [
+            "E16"
+          ]
+        },
+        {
+          "cells": [
+            "F16"
+          ]
+        },
+        {
+          "cells": [
+            "B17"
+          ]
+        },
+        {
+          "cells": [
+            "C17"
+          ]
+        },
+        {
+          "cells": [
+            "D17"
+          ]
+        },
+        {
+          "cells": [
+            "E17"
+          ]
+        },
+        {
+          "cells": [
+            "F17"
+          ]
+        },
+        {
+          "cells": [
+            "B19"
+          ]
+        },
+        {
+          "cells": [
+            "C19"
+          ]
+        },
+        {
+          "cells": [
+            "D19"
+          ]
+        },
+        {
+          "cells": [
+            "E19"
+          ]
+        },
+        {
+          "cells": [
+            "F19"
+          ]
+        },
+        {
+          "cells": [
+            "B20"
+          ]
+        },
+        {
+          "cells": [
+            "C20"
+          ]
+        },
+        {
+          "cells": [
+            "D20"
+          ]
+        },
+        {
+          "cells": [
+            "E20"
+          ]
+        },
+        {
+          "cells": [
+            "F20"
+          ]
+        },
+        {
+          "cells": [
+            "B22"
+          ]
+        },
+        {
+          "cells": [
+            "C22"
+          ]
+        },
+        {
+          "cells": [
+            "D22"
+          ]
+        },
+        {
+          "cells": [
+            "E22"
+          ]
+        },
+        {
+          "cells": [
+            "F22"
+          ]
+        },
+        {
+          "cells": [
+            "B23"
+          ]
+        },
+        {
+          "cells": [
+            "C23"
+          ]
+        },
+        {
+          "cells": [
+            "D23"
+          ]
+        },
+        {
+          "cells": [
+            "E23"
+          ]
+        },
+        {
+          "cells": [
+            "F23"
+          ]
+        },
+        {
+          "cells": [
+            "B25"
+          ]
+        },
+        {
+          "cells": [
+            "C25"
+          ]
+        },
+        {
+          "cells": [
+            "D25"
+          ]
+        },
+        {
+          "cells": [
+            "E25"
+          ]
+        },
+        {
+          "cells": [
+            "F25"
+          ]
+        },
+        {
+          "cells": [
+            "B26"
+          ]
+        },
+        {
+          "cells": [
+            "C26"
+          ]
+        },
+        {
+          "cells": [
+            "D26"
+          ]
+        },
+        {
+          "cells": [
+            "E26"
+          ]
+        },
+        {
+          "cells": [
+            "F26"
+          ]
+        },
+        {
+          "cells": [
+            "B28"
+          ]
+        },
+        {
+          "cells": [
+            "C28"
+          ]
+        },
+        {
+          "cells": [
+            "D28"
+          ]
+        },
+        {
+          "cells": [
+            "E28"
+          ]
+        },
+        {
+          "cells": [
+            "F28"
+          ]
+        },
+        {
+          "cells": [
+            "B29"
+          ]
+        },
+        {
+          "cells": [
+            "C29"
+          ]
+        },
+        {
+          "cells": [
+            "D29"
+          ]
+        },
+        {
+          "cells": [
+            "E29"
+          ]
+        },
+        {
+          "cells": [
+            "F29"
+          ]
+        },
+        {
+          "cells": [
+            "B31"
+          ]
+        },
+        {
+          "cells": [
+            "C31"
+          ]
+        },
+        {
+          "cells": [
+            "D31"
+          ]
+        },
+        {
+          "cells": [
+            "E31"
+          ]
+        },
+        {
+          "cells": [
+            "F31"
+          ]
+        },
+        {
+          "cells": [
+            "B32"
+          ]
+        },
+        {
+          "cells": [
+            "C32"
+          ]
+        },
+        {
+          "cells": [
+            "D32"
+          ]
+        },
+        {
+          "cells": [
+            "E32"
+          ]
+        },
+        {
+          "cells": [
+            "F32"
+          ]
+        },
+        {
+          "cells": [
+            "B34"
+          ]
+        },
+        {
+          "cells": [
+            "C34"
+          ]
+        },
+        {
+          "cells": [
+            "D34"
+          ]
+        },
+        {
+          "cells": [
+            "E34"
+          ]
+        },
+        {
+          "cells": [
+            "F34"
+          ]
+        },
+        {
+          "cells": [
+            "B35"
+          ]
+        },
+        {
+          "cells": [
+            "C35"
+          ]
+        },
+        {
+          "cells": [
+            "D35"
+          ]
+        },
+        {
+          "cells": [
+            "E35"
+          ]
+        },
+        {
+          "cells": [
+            "F35"
+          ]
+        },
+        {
+          "cells": [
+            "B37"
+          ]
+        },
+        {
+          "cells": [
+            "C37"
+          ]
+        },
+        {
+          "cells": [
+            "D37"
+          ]
+        },
+        {
+          "cells": [
+            "E37"
+          ]
+        },
+        {
+          "cells": [
+            "F37"
+          ]
+        },
+        {
+          "cells": [
+            "B38"
+          ]
+        },
+        {
+          "cells": [
+            "C38"
+          ]
+        },
+        {
+          "cells": [
+            "D38"
+          ]
+        },
+        {
+          "cells": [
+            "E38"
+          ]
+        },
+        {
+          "cells": [
+            "F38"
+          ]
+        },
+        {
+          "cells": [
+            "B40"
+          ]
+        },
+        {
+          "cells": [
+            "C40"
+          ]
+        },
+        {
+          "cells": [
+            "D40"
+          ]
+        },
+        {
+          "cells": [
+            "E40"
+          ]
+        },
+        {
+          "cells": [
+            "F40"
+          ]
+        },
+        {
+          "cells": [
+            "B41"
+          ]
+        },
+        {
+          "cells": [
+            "C41"
+          ]
+        },
+        {
+          "cells": [
+            "D41"
+          ]
+        },
+        {
+          "cells": [
+            "E41"
+          ]
+        },
+        {
+          "cells": [
+            "F41"
+          ]
+        }
+      ]
+    },
+    "cable_wrap_42up": {
+      "template_id": "cable_wrap_42up",
+      "file": "cable_wrap_42up.xlsx",
+      "family": "cable_wrap",
+      "description": "Self-Laminating Cable Wrap (7x6 = 42/page)",
+      "slots_per_page": 42,
+      "max_chars_per_slot": 16,
+      "supports_color_fill": true,
+      "pagination_mode": "clone_tab",
+      "geometry_sha256": "618505cfa9e4",
+      "print_contract": {
+        "paperSize": 1,
+        "orientation": "portrait",
+        "scale": 100,
+        "fitToPage": false
+      },
+      "slots": [
+        {
+          "cells": [
+            "B2"
+          ]
+        },
+        {
+          "cells": [
+            "D2"
+          ]
+        },
+        {
+          "cells": [
+            "F2"
+          ]
+        },
+        {
+          "cells": [
+            "H2"
+          ]
+        },
+        {
+          "cells": [
+            "J2"
+          ]
+        },
+        {
+          "cells": [
+            "L2"
+          ]
+        },
+        {
+          "cells": [
+            "N2"
+          ]
+        },
+        {
+          "cells": [
+            "B4"
+          ]
+        },
+        {
+          "cells": [
+            "D4"
+          ]
+        },
+        {
+          "cells": [
+            "F4"
+          ]
+        },
+        {
+          "cells": [
+            "H4"
+          ]
+        },
+        {
+          "cells": [
+            "J4"
+          ]
+        },
+        {
+          "cells": [
+            "L4"
+          ]
+        },
+        {
+          "cells": [
+            "N4"
+          ]
+        },
+        {
+          "cells": [
+            "B6"
+          ]
+        },
+        {
+          "cells": [
+            "D6"
+          ]
+        },
+        {
+          "cells": [
+            "F6"
+          ]
+        },
+        {
+          "cells": [
+            "H6"
+          ]
+        },
+        {
+          "cells": [
+            "J6"
+          ]
+        },
+        {
+          "cells": [
+            "L6"
+          ]
+        },
+        {
+          "cells": [
+            "N6"
+          ]
+        },
+        {
+          "cells": [
+            "B8"
+          ]
+        },
+        {
+          "cells": [
+            "D8"
+          ]
+        },
+        {
+          "cells": [
+            "F8"
+          ]
+        },
+        {
+          "cells": [
+            "H8"
+          ]
+        },
+        {
+          "cells": [
+            "J8"
+          ]
+        },
+        {
+          "cells": [
+            "L8"
+          ]
+        },
+        {
+          "cells": [
+            "N8"
+          ]
+        },
+        {
+          "cells": [
+            "B10"
+          ]
+        },
+        {
+          "cells": [
+            "D10"
+          ]
+        },
+        {
+          "cells": [
+            "F10"
+          ]
+        },
+        {
+          "cells": [
+            "H10"
+          ]
+        },
+        {
+          "cells": [
+            "J10"
+          ]
+        },
+        {
+          "cells": [
+            "L10"
+          ]
+        },
+        {
+          "cells": [
+            "N10"
+          ]
+        },
+        {
+          "cells": [
+            "B12"
+          ]
+        },
+        {
+          "cells": [
+            "D12"
+          ]
+        },
+        {
+          "cells": [
+            "F12"
+          ]
+        },
+        {
+          "cells": [
+            "H12"
+          ]
+        },
+        {
+          "cells": [
+            "J12"
+          ]
+        },
+        {
+          "cells": [
+            "L12"
+          ]
+        },
+        {
+          "cells": [
+            "N12"
+          ]
+        }
+      ]
+    },
+    "cable_wrap_3line_circuits": {
+      "template_id": "cable_wrap_3line_circuits",
+      "file": "cable_wrap_3line_circuits.xlsx",
+      "family": "cable_wrap",
+      "description": "Multi-Line Circuit Cable Wrap (7x5 = 35/page, 3 lines/label)",
+      "slots_per_page": 35,
+      "max_chars_per_slot": 18,
+      "supports_color_fill": true,
+      "pagination_mode": "clone_tab",
+      "geometry_sha256": "7fd93d03e0f5",
+      "print_contract": {
+        "paperSize": 1,
+        "orientation": "portrait",
+        "scale": 100,
+        "fitToPage": false
+      },
+      "slots": [
+        {
+          "cells": [
+            "B2",
+            "B3",
+            "B4"
+          ]
+        },
+        {
+          "cells": [
+            "D2",
+            "D3",
+            "D4"
+          ]
+        },
+        {
+          "cells": [
+            "F2",
+            "F3",
+            "F4"
+          ]
+        },
+        {
+          "cells": [
+            "H2",
+            "H3",
+            "H4"
+          ]
+        },
+        {
+          "cells": [
+            "J2",
+            "J3",
+            "J4"
+          ]
+        },
+        {
+          "cells": [
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        {
+          "cells": [
+            "N2",
+            "N3",
+            "N4"
+          ]
+        },
+        {
+          "cells": [
+            "B6",
+            "B7",
+            "B8"
+          ]
+        },
+        {
+          "cells": [
+            "D6",
+            "D7",
+            "D8"
+          ]
+        },
+        {
+          "cells": [
+            "F6",
+            "F7",
+            "F8"
+          ]
+        },
+        {
+          "cells": [
+            "H6",
+            "H7",
+            "H8"
+          ]
+        },
+        {
+          "cells": [
+            "J6",
+            "J7",
+            "J8"
+          ]
+        },
+        {
+          "cells": [
+            "L6",
+            "L7",
+            "L8"
+          ]
+        },
+        {
+          "cells": [
+            "N6",
+            "N7",
+            "N8"
+          ]
+        },
+        {
+          "cells": [
+            "B10",
+            "B11",
+            "B12"
+          ]
+        },
+        {
+          "cells": [
+            "D10",
+            "D11",
+            "D12"
+          ]
+        },
+        {
+          "cells": [
+            "F10",
+            "F11",
+            "F12"
+          ]
+        },
+        {
+          "cells": [
+            "H10",
+            "H11",
+            "H12"
+          ]
+        },
+        {
+          "cells": [
+            "J10",
+            "J11",
+            "J12"
+          ]
+        },
+        {
+          "cells": [
+            "L10",
+            "L11",
+            "L12"
+          ]
+        },
+        {
+          "cells": [
+            "N10",
+            "N11",
+            "N12"
+          ]
+        },
+        {
+          "cells": [
+            "B14",
+            "B15",
+            "B16"
+          ]
+        },
+        {
+          "cells": [
+            "D14",
+            "D15",
+            "D16"
+          ]
+        },
+        {
+          "cells": [
+            "F14",
+            "F15",
+            "F16"
+          ]
+        },
+        {
+          "cells": [
+            "H14",
+            "H15",
+            "H16"
+          ]
+        },
+        {
+          "cells": [
+            "J14",
+            "J15",
+            "J16"
+          ]
+        },
+        {
+          "cells": [
+            "L14",
+            "L15",
+            "L16"
+          ]
+        },
+        {
+          "cells": [
+            "N14",
+            "N15",
+            "N16"
+          ]
+        },
+        {
+          "cells": [
+            "B18",
+            "B19",
+            "B20"
+          ]
+        },
+        {
+          "cells": [
+            "D18",
+            "D19",
+            "D20"
+          ]
+        },
+        {
+          "cells": [
+            "F18",
+            "F19",
+            "F20"
+          ]
+        },
+        {
+          "cells": [
+            "H18",
+            "H19",
+            "H20"
+          ]
+        },
+        {
+          "cells": [
+            "J18",
+            "J19",
+            "J20"
+          ]
+        },
+        {
+          "cells": [
+            "L18",
+            "L19",
+            "L20"
+          ]
+        },
+        {
+          "cells": [
+            "N18",
+            "N19",
+            "N20"
+          ]
+        }
+      ]
+    },
+    "cable_wrap_42up_merged": {
+      "template_id": "cable_wrap_42up_merged",
+      "file": "cable_wrap_42up_merged.xlsx",
+      "family": "cable_wrap",
+      "description": "Merged 3-Row Cable Wrap (7x6 = 42/page)",
+      "slots_per_page": 42,
+      "max_chars_per_slot": 16,
+      "supports_color_fill": true,
+      "pagination_mode": "clone_tab",
+      "geometry_sha256": "9321c9432f78",
+      "print_contract": {
+        "paperSize": 1,
+        "orientation": "portrait",
+        "scale": 100,
+        "fitToPage": false
+      },
+      "slots": [
+        {
+          "cells": [
+            "B2"
+          ]
+        },
+        {
+          "cells": [
+            "D2"
+          ]
+        },
+        {
+          "cells": [
+            "F2"
+          ]
+        },
+        {
+          "cells": [
+            "H2"
+          ]
+        },
+        {
+          "cells": [
+            "J2"
+          ]
+        },
+        {
+          "cells": [
+            "L2"
+          ]
+        },
+        {
+          "cells": [
+            "N2"
+          ]
+        },
+        {
+          "cells": [
+            "B6"
+          ]
+        },
+        {
+          "cells": [
+            "D6"
+          ]
+        },
+        {
+          "cells": [
+            "F6"
+          ]
+        },
+        {
+          "cells": [
+            "H6"
+          ]
+        },
+        {
+          "cells": [
+            "J6"
+          ]
+        },
+        {
+          "cells": [
+            "L6"
+          ]
+        },
+        {
+          "cells": [
+            "N6"
+          ]
+        },
+        {
+          "cells": [
+            "B10"
+          ]
+        },
+        {
+          "cells": [
+            "D10"
+          ]
+        },
+        {
+          "cells": [
+            "F10"
+          ]
+        },
+        {
+          "cells": [
+            "H10"
+          ]
+        },
+        {
+          "cells": [
+            "J10"
+          ]
+        },
+        {
+          "cells": [
+            "L10"
+          ]
+        },
+        {
+          "cells": [
+            "N10"
+          ]
+        },
+        {
+          "cells": [
+            "B14"
+          ]
+        },
+        {
+          "cells": [
+            "D14"
+          ]
+        },
+        {
+          "cells": [
+            "F14"
+          ]
+        },
+        {
+          "cells": [
+            "H14"
+          ]
+        },
+        {
+          "cells": [
+            "J14"
+          ]
+        },
+        {
+          "cells": [
+            "L14"
+          ]
+        },
+        {
+          "cells": [
+            "N14"
+          ]
+        },
+        {
+          "cells": [
+            "B18"
+          ]
+        },
+        {
+          "cells": [
+            "D18"
+          ]
+        },
+        {
+          "cells": [
+            "F18"
+          ]
+        },
+        {
+          "cells": [
+            "H18"
+          ]
+        },
+        {
+          "cells": [
+            "J18"
+          ]
+        },
+        {
+          "cells": [
+            "L18"
+          ]
+        },
+        {
+          "cells": [
+            "N18"
+          ]
+        },
+        {
+          "cells": [
+            "B22"
+          ]
+        },
+        {
+          "cells": [
+            "D22"
+          ]
+        },
+        {
+          "cells": [
+            "F22"
+          ]
+        },
+        {
+          "cells": [
+            "H22"
+          ]
+        },
+        {
+          "cells": [
+            "J22"
+          ]
+        },
+        {
+          "cells": [
+            "L22"
+          ]
+        },
+        {
+          "cells": [
+            "N22"
+          ]
+        }
+      ]
+    },
+    "faceplate_1port_horiz": {
+      "template_id": "faceplate_1port_horiz",
+      "file": "faceplate_1port_horiz.xlsx",
+      "family": "faceplate",
+      "description": "1-Port Faceplate Horizontal (240 merged slots)",
+      "slots_per_page": 240,
+      "max_chars_per_slot": 18,
+      "supports_color_fill": true,
+      "pagination_mode": "clone_tab",
+      "geometry_sha256": "334cf029893a",
+      "print_contract": {
+        "paperSize": 1,
+        "orientation": "portrait",
+        "scale": 100,
+        "fitToPage": false
+      },
+      "slots": [
+        {
+          "cells": [
+            "B2"
+          ]
+        },
+        {
+          "cells": [
+            "E2"
+          ]
+        },
+        {
+          "cells": [
+            "H2"
+          ]
+        },
+        {
+          "cells": [
+            "B3"
+          ]
+        },
+        {
+          "cells": [
+            "E3"
+          ]
+        },
+        {
+          "cells": [
+            "H3"
+          ]
+        },
+        {
+          "cells": [
+            "B4"
+          ]
+        },
+        {
+          "cells": [
+            "E4"
+          ]
+        },
+        {
+          "cells": [
+            "H4"
+          ]
+        },
+        {
+          "cells": [
+            "B5"
+          ]
+        },
+        {
+          "cells": [
+            "E5"
+          ]
+        },
+        {
+          "cells": [
+            "H5"
+          ]
+        },
+        {
+          "cells": [
+            "B6"
+          ]
+        },
+        {
+          "cells": [
+            "E6"
+          ]
+        },
+        {
+          "cells": [
+            "H6"
+          ]
+        },
+        {
+          "cells": [
+            "B7"
+          ]
+        },
+        {
+          "cells": [
+            "E7"
+          ]
+        },
+        {
+          "cells": [
+            "H7"
+          ]
+        },
+        {
+          "cells": [
+            "B8"
+          ]
+        },
+        {
+          "cells": [
+            "E8"
+          ]
+        },
+        {
+          "cells": [
+            "H8"
+          ]
+        },
+        {
+          "cells": [
+            "B9"
+          ]
+        },
+        {
+          "cells": [
+            "E9"
+          ]
+        },
+        {
+          "cells": [
+            "H9"
+          ]
+        },
+        {
+          "cells": [
+            "B10"
+          ]
+        },
+        {
+          "cells": [
+            "E10"
+          ]
+        },
+        {
+          "cells": [
+            "H10"
+          ]
+        },
+        {
+          "cells": [
+            "B11"
+          ]
+        },
+        {
+          "cells": [
+            "E11"
+          ]
+        },
+        {
+          "cells": [
+            "H11"
+          ]
+        },
+        {
+          "cells": [
+            "B12"
+          ]
+        },
+        {
+          "cells": [
+            "E12"
+          ]
+        },
+        {
+          "cells": [
+            "H12"
+          ]
+        },
+        {
+          "cells": [
+            "B13"
+          ]
+        },
+        {
+          "cells": [
+            "E13"
+          ]
+        },
+        {
+          "cells": [
+            "H13"
+          ]
+        },
+        {
+          "cells": [
+            "B14"
+          ]
+        },
+        {
+          "cells": [
+            "E14"
+          ]
+        },
+        {
+          "cells": [
+            "H14"
+          ]
+        },
+        {
+          "cells": [
+            "B15"
+          ]
+        },
+        {
+          "cells": [
+            "E15"
+          ]
+        },
+        {
+          "cells": [
+            "H15"
+          ]
+        },
+        {
+          "cells": [
+            "B16"
+          ]
+        },
+        {
+          "cells": [
+            "E16"
+          ]
+        },
+        {
+          "cells": [
+            "H16"
+          ]
+        },
+        {
+          "cells": [
+            "B17"
+          ]
+        },
+        {
+          "cells": [
+            "E17"
+          ]
+        },
+        {
+          "cells": [
+            "H17"
+          ]
+        },
+        {
+          "cells": [
+            "B18"
+          ]
+        },
+        {
+          "cells": [
+            "E18"
+          ]
+        },
+        {
+          "cells": [
+            "H18"
+          ]
+        },
+        {
+          "cells": [
+            "B19"
+          ]
+        },
+        {
+          "cells": [
+            "E19"
+          ]
+        },
+        {
+          "cells": [
+            "H19"
+          ]
+        },
+        {
+          "cells": [
+            "B20"
+          ]
+        },
+        {
+          "cells": [
+            "E20"
+          ]
+        },
+        {
+          "cells": [
+            "H20"
+          ]
+        },
+        {
+          "cells": [
+            "B21"
+          ]
+        },
+        {
+          "cells": [
+            "E21"
+          ]
+        },
+        {
+          "cells": [
+            "H21"
+          ]
+        },
+        {
+          "cells": [
+            "B29"
+          ]
+        },
+        {
+          "cells": [
+            "E29"
+          ]
+        },
+        {
+          "cells": [
+            "H29"
+          ]
+        },
+        {
+          "cells": [
+            "B30"
+          ]
+        },
+        {
+          "cells": [
+            "E30"
+          ]
+        },
+        {
+          "cells": [
+            "H30"
+          ]
+        },
+        {
+          "cells": [
+            "B31"
+          ]
+        },
+        {
+          "cells": [
+            "E31"
+          ]
+        },
+        {
+          "cells": [
+            "H31"
+          ]
+        },
+        {
+          "cells": [
+            "B32"
+          ]
+        },
+        {
+          "cells": [
+            "E32"
+          ]
+        },
+        {
+          "cells": [
+            "H32"
+          ]
+        },
+        {
+          "cells": [
+            "B33"
+          ]
+        },
+        {
+          "cells": [
+            "E33"
+          ]
+        },
+        {
+          "cells": [
+            "H33"
+          ]
+        },
+        {
+          "cells": [
+            "B34"
+          ]
+        },
+        {
+          "cells": [
+            "E34"
+          ]
+        },
+        {
+          "cells": [
+            "H34"
+          ]
+        },
+        {
+          "cells": [
+            "B35"
+          ]
+        },
+        {
+          "cells": [
+            "E35"
+          ]
+        },
+        {
+          "cells": [
+            "H35"
+          ]
+        },
+        {
+          "cells": [
+            "B36"
+          ]
+        },
+        {
+          "cells": [
+            "E36"
+          ]
+        },
+        {
+          "cells": [
+            "H36"
+          ]
+        },
+        {
+          "cells": [
+            "B37"
+          ]
+        },
+        {
+          "cells": [
+            "E37"
+          ]
+        },
+        {
+          "cells": [
+            "H37"
+          ]
+        },
+        {
+          "cells": [
+            "B38"
+          ]
+        },
+        {
+          "cells": [
+            "E38"
+          ]
+        },
+        {
+          "cells": [
+            "H38"
+          ]
+        },
+        {
+          "cells": [
+            "B39"
+          ]
+        },
+        {
+          "cells": [
+            "E39"
+          ]
+        },
+        {
+          "cells": [
+            "H39"
+          ]
+        },
+        {
+          "cells": [
+            "B40"
+          ]
+        },
+        {
+          "cells": [
+            "E40"
+          ]
+        },
+        {
+          "cells": [
+            "H40"
+          ]
+        },
+        {
+          "cells": [
+            "B41"
+          ]
+        },
+        {
+          "cells": [
+            "E41"
+          ]
+        },
+        {
+          "cells": [
+            "H41"
+          ]
+        },
+        {
+          "cells": [
+            "B42"
+          ]
+        },
+        {
+          "cells": [
+            "E42"
+          ]
+        },
+        {
+          "cells": [
+            "H42"
+          ]
+        },
+        {
+          "cells": [
+            "B43"
+          ]
+        },
+        {
+          "cells": [
+            "E43"
+          ]
+        },
+        {
+          "cells": [
+            "H43"
+          ]
+        },
+        {
+          "cells": [
+            "B44"
+          ]
+        },
+        {
+          "cells": [
+            "E44"
+          ]
+        },
+        {
+          "cells": [
+            "H44"
+          ]
+        },
+        {
+          "cells": [
+            "B45"
+          ]
+        },
+        {
+          "cells": [
+            "E45"
+          ]
+        },
+        {
+          "cells": [
+            "H45"
+          ]
+        },
+        {
+          "cells": [
+            "B46"
+          ]
+        },
+        {
+          "cells": [
+            "E46"
+          ]
+        },
+        {
+          "cells": [
+            "H46"
+          ]
+        },
+        {
+          "cells": [
+            "B47"
+          ]
+        },
+        {
+          "cells": [
+            "E47"
+          ]
+        },
+        {
+          "cells": [
+            "H47"
+          ]
+        },
+        {
+          "cells": [
+            "B48"
+          ]
+        },
+        {
+          "cells": [
+            "E48"
+          ]
+        },
+        {
+          "cells": [
+            "H48"
+          ]
+        },
+        {
+          "cells": [
+            "B56"
+          ]
+        },
+        {
+          "cells": [
+            "E56"
+          ]
+        },
+        {
+          "cells": [
+            "H56"
+          ]
+        },
+        {
+          "cells": [
+            "B57"
+          ]
+        },
+        {
+          "cells": [
+            "E57"
+          ]
+        },
+        {
+          "cells": [
+            "H57"
+          ]
+        },
+        {
+          "cells": [
+            "B58"
+          ]
+        },
+        {
+          "cells": [
+            "E58"
+          ]
+        },
+        {
+          "cells": [
+            "H58"
+          ]
+        },
+        {
+          "cells": [
+            "B59"
+          ]
+        },
+        {
+          "cells": [
+            "E59"
+          ]
+        },
+        {
+          "cells": [
+            "H59"
+          ]
+        },
+        {
+          "cells": [
+            "B60"
+          ]
+        },
+        {
+          "cells": [
+            "E60"
+          ]
+        },
+        {
+          "cells": [
+            "H60"
+          ]
+        },
+        {
+          "cells": [
+            "B61"
+          ]
+        },
+        {
+          "cells": [
+            "E61"
+          ]
+        },
+        {
+          "cells": [
+            "H61"
+          ]
+        },
+        {
+          "cells": [
+            "B62"
+          ]
+        },
+        {
+          "cells": [
+            "E62"
+          ]
+        },
+        {
+          "cells": [
+            "H62"
+          ]
+        },
+        {
+          "cells": [
+            "B63"
+          ]
+        },
+        {
+          "cells": [
+            "E63"
+          ]
+        },
+        {
+          "cells": [
+            "H63"
+          ]
+        },
+        {
+          "cells": [
+            "B64"
+          ]
+        },
+        {
+          "cells": [
+            "E64"
+          ]
+        },
+        {
+          "cells": [
+            "H64"
+          ]
+        },
+        {
+          "cells": [
+            "B65"
+          ]
+        },
+        {
+          "cells": [
+            "E65"
+          ]
+        },
+        {
+          "cells": [
+            "H65"
+          ]
+        },
+        {
+          "cells": [
+            "B66"
+          ]
+        },
+        {
+          "cells": [
+            "E66"
+          ]
+        },
+        {
+          "cells": [
+            "H66"
+          ]
+        },
+        {
+          "cells": [
+            "B67"
+          ]
+        },
+        {
+          "cells": [
+            "E67"
+          ]
+        },
+        {
+          "cells": [
+            "H67"
+          ]
+        },
+        {
+          "cells": [
+            "B68"
+          ]
+        },
+        {
+          "cells": [
+            "E68"
+          ]
+        },
+        {
+          "cells": [
+            "H68"
+          ]
+        },
+        {
+          "cells": [
+            "B69"
+          ]
+        },
+        {
+          "cells": [
+            "E69"
+          ]
+        },
+        {
+          "cells": [
+            "H69"
+          ]
+        },
+        {
+          "cells": [
+            "B70"
+          ]
+        },
+        {
+          "cells": [
+            "E70"
+          ]
+        },
+        {
+          "cells": [
+            "H70"
+          ]
+        },
+        {
+          "cells": [
+            "B71"
+          ]
+        },
+        {
+          "cells": [
+            "E71"
+          ]
+        },
+        {
+          "cells": [
+            "H71"
+          ]
+        },
+        {
+          "cells": [
+            "B72"
+          ]
+        },
+        {
+          "cells": [
+            "E72"
+          ]
+        },
+        {
+          "cells": [
+            "H72"
+          ]
+        },
+        {
+          "cells": [
+            "B73"
+          ]
+        },
+        {
+          "cells": [
+            "E73"
+          ]
+        },
+        {
+          "cells": [
+            "H73"
+          ]
+        },
+        {
+          "cells": [
+            "B74"
+          ]
+        },
+        {
+          "cells": [
+            "E74"
+          ]
+        },
+        {
+          "cells": [
+            "H74"
+          ]
+        },
+        {
+          "cells": [
+            "B75"
+          ]
+        },
+        {
+          "cells": [
+            "E75"
+          ]
+        },
+        {
+          "cells": [
+            "H75"
+          ]
+        },
+        {
+          "cells": [
+            "B83"
+          ]
+        },
+        {
+          "cells": [
+            "E83"
+          ]
+        },
+        {
+          "cells": [
+            "H83"
+          ]
+        },
+        {
+          "cells": [
+            "B84"
+          ]
+        },
+        {
+          "cells": [
+            "E84"
+          ]
+        },
+        {
+          "cells": [
+            "H84"
+          ]
+        },
+        {
+          "cells": [
+            "B85"
+          ]
+        },
+        {
+          "cells": [
+            "E85"
+          ]
+        },
+        {
+          "cells": [
+            "H85"
+          ]
+        },
+        {
+          "cells": [
+            "B86"
+          ]
+        },
+        {
+          "cells": [
+            "E86"
+          ]
+        },
+        {
+          "cells": [
+            "H86"
+          ]
+        },
+        {
+          "cells": [
+            "B87"
+          ]
+        },
+        {
+          "cells": [
+            "E87"
+          ]
+        },
+        {
+          "cells": [
+            "H87"
+          ]
+        },
+        {
+          "cells": [
+            "B88"
+          ]
+        },
+        {
+          "cells": [
+            "E88"
+          ]
+        },
+        {
+          "cells": [
+            "H88"
+          ]
+        },
+        {
+          "cells": [
+            "B89"
+          ]
+        },
+        {
+          "cells": [
+            "E89"
+          ]
+        },
+        {
+          "cells": [
+            "H89"
+          ]
+        },
+        {
+          "cells": [
+            "B90"
+          ]
+        },
+        {
+          "cells": [
+            "E90"
+          ]
+        },
+        {
+          "cells": [
+            "H90"
+          ]
+        },
+        {
+          "cells": [
+            "B91"
+          ]
+        },
+        {
+          "cells": [
+            "E91"
+          ]
+        },
+        {
+          "cells": [
+            "H91"
+          ]
+        },
+        {
+          "cells": [
+            "B92"
+          ]
+        },
+        {
+          "cells": [
+            "E92"
+          ]
+        },
+        {
+          "cells": [
+            "H92"
+          ]
+        },
+        {
+          "cells": [
+            "B93"
+          ]
+        },
+        {
+          "cells": [
+            "E93"
+          ]
+        },
+        {
+          "cells": [
+            "H93"
+          ]
+        },
+        {
+          "cells": [
+            "B94"
+          ]
+        },
+        {
+          "cells": [
+            "E94"
+          ]
+        },
+        {
+          "cells": [
+            "H94"
+          ]
+        },
+        {
+          "cells": [
+            "B95"
+          ]
+        },
+        {
+          "cells": [
+            "E95"
+          ]
+        },
+        {
+          "cells": [
+            "H95"
+          ]
+        },
+        {
+          "cells": [
+            "B96"
+          ]
+        },
+        {
+          "cells": [
+            "E96"
+          ]
+        },
+        {
+          "cells": [
+            "H96"
+          ]
+        },
+        {
+          "cells": [
+            "B97"
+          ]
+        },
+        {
+          "cells": [
+            "E97"
+          ]
+        },
+        {
+          "cells": [
+            "H97"
+          ]
+        },
+        {
+          "cells": [
+            "B98"
+          ]
+        },
+        {
+          "cells": [
+            "E98"
+          ]
+        },
+        {
+          "cells": [
+            "H98"
+          ]
+        },
+        {
+          "cells": [
+            "B99"
+          ]
+        },
+        {
+          "cells": [
+            "E99"
+          ]
+        },
+        {
+          "cells": [
+            "H99"
+          ]
+        },
+        {
+          "cells": [
+            "B100"
+          ]
+        },
+        {
+          "cells": [
+            "E100"
+          ]
+        },
+        {
+          "cells": [
+            "H100"
+          ]
+        },
+        {
+          "cells": [
+            "B101"
+          ]
+        },
+        {
+          "cells": [
+            "E101"
+          ]
+        },
+        {
+          "cells": [
+            "H101"
+          ]
+        },
+        {
+          "cells": [
+            "B102"
+          ]
+        },
+        {
+          "cells": [
+            "E102"
+          ]
+        },
+        {
+          "cells": [
+            "H102"
+          ]
+        }
+      ]
+    },
+    "faceplate_1port_vert": {
+      "template_id": "faceplate_1port_vert",
+      "file": "faceplate_1port_vert.xlsx",
+      "family": "faceplate",
+      "description": "1-Port Faceplate Vertical (240 merged slots, 180-deg rotated)",
+      "slots_per_page": 240,
+      "max_chars_per_slot": 18,
+      "supports_color_fill": true,
+      "pagination_mode": "clone_tab",
+      "geometry_sha256": "334cf029893a",
+      "print_contract": {
+        "paperSize": 1,
+        "orientation": "portrait",
+        "scale": 100,
+        "fitToPage": false
+      },
+      "slots": [
+        {
+          "cells": [
+            "B2"
+          ]
+        },
+        {
+          "cells": [
+            "E2"
+          ]
+        },
+        {
+          "cells": [
+            "H2"
+          ]
+        },
+        {
+          "cells": [
+            "B3"
+          ]
+        },
+        {
+          "cells": [
+            "E3"
+          ]
+        },
+        {
+          "cells": [
+            "H3"
+          ]
+        },
+        {
+          "cells": [
+            "B4"
+          ]
+        },
+        {
+          "cells": [
+            "E4"
+          ]
+        },
+        {
+          "cells": [
+            "H4"
+          ]
+        },
+        {
+          "cells": [
+            "B5"
+          ]
+        },
+        {
+          "cells": [
+            "E5"
+          ]
+        },
+        {
+          "cells": [
+            "H5"
+          ]
+        },
+        {
+          "cells": [
+            "B6"
+          ]
+        },
+        {
+          "cells": [
+            "E6"
+          ]
+        },
+        {
+          "cells": [
+            "H6"
+          ]
+        },
+        {
+          "cells": [
+            "B7"
+          ]
+        },
+        {
+          "cells": [
+            "E7"
+          ]
+        },
+        {
+          "cells": [
+            "H7"
+          ]
+        },
+        {
+          "cells": [
+            "B8"
+          ]
+        },
+        {
+          "cells": [
+            "E8"
+          ]
+        },
+        {
+          "cells": [
+            "H8"
+          ]
+        },
+        {
+          "cells": [
+            "B9"
+          ]
+        },
+        {
+          "cells": [
+            "E9"
+          ]
+        },
+        {
+          "cells": [
+            "H9"
+          ]
+        },
+        {
+          "cells": [
+            "B10"
+          ]
+        },
+        {
+          "cells": [
+            "E10"
+          ]
+        },
+        {
+          "cells": [
+            "H10"
+          ]
+        },
+        {
+          "cells": [
+            "B11"
+          ]
+        },
+        {
+          "cells": [
+            "E11"
+          ]
+        },
+        {
+          "cells": [
+            "H11"
+          ]
+        },
+        {
+          "cells": [
+            "B12"
+          ]
+        },
+        {
+          "cells": [
+            "E12"
+          ]
+        },
+        {
+          "cells": [
+            "H12"
+          ]
+        },
+        {
+          "cells": [
+            "B13"
+          ]
+        },
+        {
+          "cells": [
+            "E13"
+          ]
+        },
+        {
+          "cells": [
+            "H13"
+          ]
+        },
+        {
+          "cells": [
+            "B14"
+          ]
+        },
+        {
+          "cells": [
+            "E14"
+          ]
+        },
+        {
+          "cells": [
+            "H14"
+          ]
+        },
+        {
+          "cells": [
+            "B15"
+          ]
+        },
+        {
+          "cells": [
+            "E15"
+          ]
+        },
+        {
+          "cells": [
+            "H15"
+          ]
+        },
+        {
+          "cells": [
+            "B16"
+          ]
+        },
+        {
+          "cells": [
+            "E16"
+          ]
+        },
+        {
+          "cells": [
+            "H16"
+          ]
+        },
+        {
+          "cells": [
+            "B17"
+          ]
+        },
+        {
+          "cells": [
+            "E17"
+          ]
+        },
+        {
+          "cells": [
+            "H17"
+          ]
+        },
+        {
+          "cells": [
+            "B18"
+          ]
+        },
+        {
+          "cells": [
+            "E18"
+          ]
+        },
+        {
+          "cells": [
+            "H18"
+          ]
+        },
+        {
+          "cells": [
+            "B19"
+          ]
+        },
+        {
+          "cells": [
+            "E19"
+          ]
+        },
+        {
+          "cells": [
+            "H19"
+          ]
+        },
+        {
+          "cells": [
+            "B20"
+          ]
+        },
+        {
+          "cells": [
+            "E20"
+          ]
+        },
+        {
+          "cells": [
+            "H20"
+          ]
+        },
+        {
+          "cells": [
+            "B21"
+          ]
+        },
+        {
+          "cells": [
+            "E21"
+          ]
+        },
+        {
+          "cells": [
+            "H21"
+          ]
+        },
+        {
+          "cells": [
+            "B29"
+          ]
+        },
+        {
+          "cells": [
+            "E29"
+          ]
+        },
+        {
+          "cells": [
+            "H29"
+          ]
+        },
+        {
+          "cells": [
+            "B30"
+          ]
+        },
+        {
+          "cells": [
+            "E30"
+          ]
+        },
+        {
+          "cells": [
+            "H30"
+          ]
+        },
+        {
+          "cells": [
+            "B31"
+          ]
+        },
+        {
+          "cells": [
+            "E31"
+          ]
+        },
+        {
+          "cells": [
+            "H31"
+          ]
+        },
+        {
+          "cells": [
+            "B32"
+          ]
+        },
+        {
+          "cells": [
+            "E32"
+          ]
+        },
+        {
+          "cells": [
+            "H32"
+          ]
+        },
+        {
+          "cells": [
+            "B33"
+          ]
+        },
+        {
+          "cells": [
+            "E33"
+          ]
+        },
+        {
+          "cells": [
+            "H33"
+          ]
+        },
+        {
+          "cells": [
+            "B34"
+          ]
+        },
+        {
+          "cells": [
+            "E34"
+          ]
+        },
+        {
+          "cells": [
+            "H34"
+          ]
+        },
+        {
+          "cells": [
+            "B35"
+          ]
+        },
+        {
+          "cells": [
+            "E35"
+          ]
+        },
+        {
+          "cells": [
+            "H35"
+          ]
+        },
+        {
+          "cells": [
+            "B36"
+          ]
+        },
+        {
+          "cells": [
+            "E36"
+          ]
+        },
+        {
+          "cells": [
+            "H36"
+          ]
+        },
+        {
+          "cells": [
+            "B37"
+          ]
+        },
+        {
+          "cells": [
+            "E37"
+          ]
+        },
+        {
+          "cells": [
+            "H37"
+          ]
+        },
+        {
+          "cells": [
+            "B38"
+          ]
+        },
+        {
+          "cells": [
+            "E38"
+          ]
+        },
+        {
+          "cells": [
+            "H38"
+          ]
+        },
+        {
+          "cells": [
+            "B39"
+          ]
+        },
+        {
+          "cells": [
+            "E39"
+          ]
+        },
+        {
+          "cells": [
+            "H39"
+          ]
+        },
+        {
+          "cells": [
+            "B40"
+          ]
+        },
+        {
+          "cells": [
+            "E40"
+          ]
+        },
+        {
+          "cells": [
+            "H40"
+          ]
+        },
+        {
+          "cells": [
+            "B41"
+          ]
+        },
+        {
+          "cells": [
+            "E41"
+          ]
+        },
+        {
+          "cells": [
+            "H41"
+          ]
+        },
+        {
+          "cells": [
+            "B42"
+          ]
+        },
+        {
+          "cells": [
+            "E42"
+          ]
+        },
+        {
+          "cells": [
+            "H42"
+          ]
+        },
+        {
+          "cells": [
+            "B43"
+          ]
+        },
+        {
+          "cells": [
+            "E43"
+          ]
+        },
+        {
+          "cells": [
+            "H43"
+          ]
+        },
+        {
+          "cells": [
+            "B44"
+          ]
+        },
+        {
+          "cells": [
+            "E44"
+          ]
+        },
+        {
+          "cells": [
+            "H44"
+          ]
+        },
+        {
+          "cells": [
+            "B45"
+          ]
+        },
+        {
+          "cells": [
+            "E45"
+          ]
+        },
+        {
+          "cells": [
+            "H45"
+          ]
+        },
+        {
+          "cells": [
+            "B46"
+          ]
+        },
+        {
+          "cells": [
+            "E46"
+          ]
+        },
+        {
+          "cells": [
+            "H46"
+          ]
+        },
+        {
+          "cells": [
+            "B47"
+          ]
+        },
+        {
+          "cells": [
+            "E47"
+          ]
+        },
+        {
+          "cells": [
+            "H47"
+          ]
+        },
+        {
+          "cells": [
+            "B48"
+          ]
+        },
+        {
+          "cells": [
+            "E48"
+          ]
+        },
+        {
+          "cells": [
+            "H48"
+          ]
+        },
+        {
+          "cells": [
+            "B56"
+          ]
+        },
+        {
+          "cells": [
+            "E56"
+          ]
+        },
+        {
+          "cells": [
+            "H56"
+          ]
+        },
+        {
+          "cells": [
+            "B57"
+          ]
+        },
+        {
+          "cells": [
+            "E57"
+          ]
+        },
+        {
+          "cells": [
+            "H57"
+          ]
+        },
+        {
+          "cells": [
+            "B58"
+          ]
+        },
+        {
+          "cells": [
+            "E58"
+          ]
+        },
+        {
+          "cells": [
+            "H58"
+          ]
+        },
+        {
+          "cells": [
+            "B59"
+          ]
+        },
+        {
+          "cells": [
+            "E59"
+          ]
+        },
+        {
+          "cells": [
+            "H59"
+          ]
+        },
+        {
+          "cells": [
+            "B60"
+          ]
+        },
+        {
+          "cells": [
+            "E60"
+          ]
+        },
+        {
+          "cells": [
+            "H60"
+          ]
+        },
+        {
+          "cells": [
+            "B61"
+          ]
+        },
+        {
+          "cells": [
+            "E61"
+          ]
+        },
+        {
+          "cells": [
+            "H61"
+          ]
+        },
+        {
+          "cells": [
+            "B62"
+          ]
+        },
+        {
+          "cells": [
+            "E62"
+          ]
+        },
+        {
+          "cells": [
+            "H62"
+          ]
+        },
+        {
+          "cells": [
+            "B63"
+          ]
+        },
+        {
+          "cells": [
+            "E63"
+          ]
+        },
+        {
+          "cells": [
+            "H63"
+          ]
+        },
+        {
+          "cells": [
+            "B64"
+          ]
+        },
+        {
+          "cells": [
+            "E64"
+          ]
+        },
+        {
+          "cells": [
+            "H64"
+          ]
+        },
+        {
+          "cells": [
+            "B65"
+          ]
+        },
+        {
+          "cells": [
+            "E65"
+          ]
+        },
+        {
+          "cells": [
+            "H65"
+          ]
+        },
+        {
+          "cells": [
+            "B66"
+          ]
+        },
+        {
+          "cells": [
+            "E66"
+          ]
+        },
+        {
+          "cells": [
+            "H66"
+          ]
+        },
+        {
+          "cells": [
+            "B67"
+          ]
+        },
+        {
+          "cells": [
+            "E67"
+          ]
+        },
+        {
+          "cells": [
+            "H67"
+          ]
+        },
+        {
+          "cells": [
+            "B68"
+          ]
+        },
+        {
+          "cells": [
+            "E68"
+          ]
+        },
+        {
+          "cells": [
+            "H68"
+          ]
+        },
+        {
+          "cells": [
+            "B69"
+          ]
+        },
+        {
+          "cells": [
+            "E69"
+          ]
+        },
+        {
+          "cells": [
+            "H69"
+          ]
+        },
+        {
+          "cells": [
+            "B70"
+          ]
+        },
+        {
+          "cells": [
+            "E70"
+          ]
+        },
+        {
+          "cells": [
+            "H70"
+          ]
+        },
+        {
+          "cells": [
+            "B71"
+          ]
+        },
+        {
+          "cells": [
+            "E71"
+          ]
+        },
+        {
+          "cells": [
+            "H71"
+          ]
+        },
+        {
+          "cells": [
+            "B72"
+          ]
+        },
+        {
+          "cells": [
+            "E72"
+          ]
+        },
+        {
+          "cells": [
+            "H72"
+          ]
+        },
+        {
+          "cells": [
+            "B73"
+          ]
+        },
+        {
+          "cells": [
+            "E73"
+          ]
+        },
+        {
+          "cells": [
+            "H73"
+          ]
+        },
+        {
+          "cells": [
+            "B74"
+          ]
+        },
+        {
+          "cells": [
+            "E74"
+          ]
+        },
+        {
+          "cells": [
+            "H74"
+          ]
+        },
+        {
+          "cells": [
+            "B75"
+          ]
+        },
+        {
+          "cells": [
+            "E75"
+          ]
+        },
+        {
+          "cells": [
+            "H75"
+          ]
+        },
+        {
+          "cells": [
+            "B83"
+          ]
+        },
+        {
+          "cells": [
+            "E83"
+          ]
+        },
+        {
+          "cells": [
+            "H83"
+          ]
+        },
+        {
+          "cells": [
+            "B84"
+          ]
+        },
+        {
+          "cells": [
+            "E84"
+          ]
+        },
+        {
+          "cells": [
+            "H84"
+          ]
+        },
+        {
+          "cells": [
+            "B85"
+          ]
+        },
+        {
+          "cells": [
+            "E85"
+          ]
+        },
+        {
+          "cells": [
+            "H85"
+          ]
+        },
+        {
+          "cells": [
+            "B86"
+          ]
+        },
+        {
+          "cells": [
+            "E86"
+          ]
+        },
+        {
+          "cells": [
+            "H86"
+          ]
+        },
+        {
+          "cells": [
+            "B87"
+          ]
+        },
+        {
+          "cells": [
+            "E87"
+          ]
+        },
+        {
+          "cells": [
+            "H87"
+          ]
+        },
+        {
+          "cells": [
+            "B88"
+          ]
+        },
+        {
+          "cells": [
+            "E88"
+          ]
+        },
+        {
+          "cells": [
+            "H88"
+          ]
+        },
+        {
+          "cells": [
+            "B89"
+          ]
+        },
+        {
+          "cells": [
+            "E89"
+          ]
+        },
+        {
+          "cells": [
+            "H89"
+          ]
+        },
+        {
+          "cells": [
+            "B90"
+          ]
+        },
+        {
+          "cells": [
+            "E90"
+          ]
+        },
+        {
+          "cells": [
+            "H90"
+          ]
+        },
+        {
+          "cells": [
+            "B91"
+          ]
+        },
+        {
+          "cells": [
+            "E91"
+          ]
+        },
+        {
+          "cells": [
+            "H91"
+          ]
+        },
+        {
+          "cells": [
+            "B92"
+          ]
+        },
+        {
+          "cells": [
+            "E92"
+          ]
+        },
+        {
+          "cells": [
+            "H92"
+          ]
+        },
+        {
+          "cells": [
+            "B93"
+          ]
+        },
+        {
+          "cells": [
+            "E93"
+          ]
+        },
+        {
+          "cells": [
+            "H93"
+          ]
+        },
+        {
+          "cells": [
+            "B94"
+          ]
+        },
+        {
+          "cells": [
+            "E94"
+          ]
+        },
+        {
+          "cells": [
+            "H94"
+          ]
+        },
+        {
+          "cells": [
+            "B95"
+          ]
+        },
+        {
+          "cells": [
+            "E95"
+          ]
+        },
+        {
+          "cells": [
+            "H95"
+          ]
+        },
+        {
+          "cells": [
+            "B96"
+          ]
+        },
+        {
+          "cells": [
+            "E96"
+          ]
+        },
+        {
+          "cells": [
+            "H96"
+          ]
+        },
+        {
+          "cells": [
+            "B97"
+          ]
+        },
+        {
+          "cells": [
+            "E97"
+          ]
+        },
+        {
+          "cells": [
+            "H97"
+          ]
+        },
+        {
+          "cells": [
+            "B98"
+          ]
+        },
+        {
+          "cells": [
+            "E98"
+          ]
+        },
+        {
+          "cells": [
+            "H98"
+          ]
+        },
+        {
+          "cells": [
+            "B99"
+          ]
+        },
+        {
+          "cells": [
+            "E99"
+          ]
+        },
+        {
+          "cells": [
+            "H99"
+          ]
+        },
+        {
+          "cells": [
+            "B100"
+          ]
+        },
+        {
+          "cells": [
+            "E100"
+          ]
+        },
+        {
+          "cells": [
+            "H100"
+          ]
+        },
+        {
+          "cells": [
+            "B101"
+          ]
+        },
+        {
+          "cells": [
+            "E101"
+          ]
+        },
+        {
+          "cells": [
+            "H101"
+          ]
+        },
+        {
+          "cells": [
+            "B102"
+          ]
+        },
+        {
+          "cells": [
+            "E102"
+          ]
+        },
+        {
+          "cells": [
+            "H102"
+          ]
+        }
+      ]
+    },
+    "faceplate_2port_horiz": {
+      "template_id": "faceplate_2port_horiz",
+      "file": "faceplate_2port_horiz.xlsx",
+      "family": "faceplate",
+      "description": "2-Port Faceplate Horizontal (60 pairs/page; H6:I21 merged preserved)",
+      "slots_per_page": 60,
+      "max_chars_per_slot": 22,
+      "supports_color_fill": true,
+      "pagination_mode": "clone_tab",
+      "geometry_sha256": "96b417bf3660",
+      "print_contract": {
+        "paperSize": 1,
+        "orientation": "portrait",
+        "scale": 100,
+        "fitToPage": false
+      },
+      "slots": [
+        {
+          "cells": [
+            "B2",
+            "C2"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E2",
+            "F2"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H2",
+            "I2"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B3",
+            "C3"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E3",
+            "F3"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H3",
+            "I3"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B4",
+            "C4"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E4",
+            "F4"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H4",
+            "I4"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B5",
+            "C5"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E5",
+            "F5"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H5",
+            "I5"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B6",
+            "C6"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E6",
+            "F6"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H6"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B7",
+            "C7"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E7",
+            "F7"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H7"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B8",
+            "C8"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E8",
+            "F8"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H8"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B9",
+            "C9"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E9",
+            "F9"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H9"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B10",
+            "C10"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E10",
+            "F10"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H10"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B11",
+            "C11"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E11",
+            "F11"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H11"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B12",
+            "C12"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E12",
+            "F12"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H12"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B13",
+            "C13"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E13",
+            "F13"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H13"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B14",
+            "C14"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E14",
+            "F14"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H14"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B15",
+            "C15"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E15",
+            "F15"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H15"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B16",
+            "C16"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E16",
+            "F16"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H16"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B17",
+            "C17"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E17",
+            "F17"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H17"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B18",
+            "C18"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E18",
+            "F18"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H18"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B19",
+            "C19"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E19",
+            "F19"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H19"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B20",
+            "C20"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E20",
+            "F20"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H20"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B21",
+            "C21"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E21",
+            "F21"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H21"
+          ],
+          "mode": "pair_or_single"
+        }
+      ]
+    },
+    "faceplate_2port_vert": {
+      "template_id": "faceplate_2port_vert",
+      "file": "faceplate_2port_vert.xlsx",
+      "family": "faceplate",
+      "description": "2-Port Faceplate Vertical (60 pairs/page, 180-deg rotated)",
+      "slots_per_page": 60,
+      "max_chars_per_slot": 22,
+      "supports_color_fill": true,
+      "pagination_mode": "clone_tab",
+      "geometry_sha256": "04ce41b66006",
+      "print_contract": {
+        "paperSize": 1,
+        "orientation": "portrait",
+        "scale": 100,
+        "fitToPage": false
+      },
+      "slots": [
+        {
+          "cells": [
+            "B2",
+            "C2"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E2",
+            "F2"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H2",
+            "I2"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B3",
+            "C3"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E3",
+            "F3"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H3",
+            "I3"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B4",
+            "C4"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E4",
+            "F4"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H4",
+            "I4"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B5",
+            "C5"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E5",
+            "F5"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H5",
+            "I5"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B6",
+            "C6"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E6",
+            "F6"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H6",
+            "I6"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B7",
+            "C7"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E7",
+            "F7"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H7",
+            "I7"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B8",
+            "C8"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E8",
+            "F8"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H8",
+            "I8"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B9",
+            "C9"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E9",
+            "F9"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H9",
+            "I9"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B10",
+            "C10"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E10",
+            "F10"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H10",
+            "I10"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B11",
+            "C11"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E11",
+            "F11"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H11",
+            "I11"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B12",
+            "C12"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E12",
+            "F12"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H12",
+            "I12"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B13",
+            "C13"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E13",
+            "F13"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H13",
+            "I13"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B14",
+            "C14"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E14",
+            "F14"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H14",
+            "I14"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B15",
+            "C15"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E15",
+            "F15"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H15",
+            "I15"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B16",
+            "C16"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E16",
+            "F16"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H16",
+            "I16"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B17",
+            "C17"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E17",
+            "F17"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H17",
+            "I17"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B18",
+            "C18"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E18",
+            "F18"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H18",
+            "I18"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B19",
+            "C19"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E19",
+            "F19"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H19",
+            "I19"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B20",
+            "C20"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E20",
+            "F20"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H20",
+            "I20"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "B21",
+            "C21"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "E21",
+            "F21"
+          ],
+          "mode": "pair_or_single"
+        },
+        {
+          "cells": [
+            "H21",
+            "I21"
+          ],
+          "mode": "pair_or_single"
+        }
+      ]
+    },
+    "faceplate_2port_ab_deskbox": {
+      "template_id": "faceplate_2port_ab_deskbox",
+      "file": "faceplate_2port_ab_deskbox.xlsx",
+      "family": "faceplate",
+      "description": "2-Port A/B Deskbox Faceplate (60/page, 29.85pt row height)",
+      "slots_per_page": 60,
+      "max_chars_per_slot": 12,
+      "supports_color_fill": true,
+      "pagination_mode": "clone_tab",
+      "geometry_sha256": "99bb07403aa9",
+      "print_contract": {
+        "paperSize": 1,
+        "orientation": "portrait",
+        "scale": 100,
+        "fitToPage": false
+      },
+      "slots": [
+        {
+          "cells": [
+            "C2"
+          ],
+          "fixed": {
+            "D2": "B"
+          }
+        },
+        {
+          "cells": [
+            "G2"
+          ],
+          "fixed": {
+            "H2": "B"
+          }
+        },
+        {
+          "cells": [
+            "K2"
+          ],
+          "fixed": {
+            "L2": "B"
+          }
+        },
+        {
+          "cells": [
+            "C3"
+          ],
+          "fixed": {
+            "D3": "B"
+          }
+        },
+        {
+          "cells": [
+            "G3"
+          ],
+          "fixed": {
+            "H3": "B"
+          }
+        },
+        {
+          "cells": [
+            "K3"
+          ],
+          "fixed": {
+            "L3": "B"
+          }
+        },
+        {
+          "cells": [
+            "C4"
+          ],
+          "fixed": {
+            "D4": "B"
+          }
+        },
+        {
+          "cells": [
+            "G4"
+          ],
+          "fixed": {
+            "H4": "B"
+          }
+        },
+        {
+          "cells": [
+            "K4"
+          ],
+          "fixed": {
+            "L4": "B"
+          }
+        },
+        {
+          "cells": [
+            "C5"
+          ],
+          "fixed": {
+            "D5": "B"
+          }
+        },
+        {
+          "cells": [
+            "G5"
+          ],
+          "fixed": {
+            "H5": "B"
+          }
+        },
+        {
+          "cells": [
+            "K5"
+          ],
+          "fixed": {
+            "L5": "B"
+          }
+        },
+        {
+          "cells": [
+            "C6"
+          ],
+          "fixed": {
+            "D6": "B"
+          }
+        },
+        {
+          "cells": [
+            "G6"
+          ],
+          "fixed": {
+            "H6": "B"
+          }
+        },
+        {
+          "cells": [
+            "K6"
+          ],
+          "fixed": {
+            "L6": "B"
+          }
+        },
+        {
+          "cells": [
+            "C7"
+          ],
+          "fixed": {
+            "D7": "B"
+          }
+        },
+        {
+          "cells": [
+            "G7"
+          ],
+          "fixed": {
+            "H7": "B"
+          }
+        },
+        {
+          "cells": [
+            "K7"
+          ],
+          "fixed": {
+            "L7": "B"
+          }
+        },
+        {
+          "cells": [
+            "C8"
+          ],
+          "fixed": {
+            "D8": "B"
+          }
+        },
+        {
+          "cells": [
+            "G8"
+          ],
+          "fixed": {
+            "H8": "B"
+          }
+        },
+        {
+          "cells": [
+            "K8"
+          ],
+          "fixed": {
+            "L8": "B"
+          }
+        },
+        {
+          "cells": [
+            "C9"
+          ],
+          "fixed": {
+            "D9": "B"
+          }
+        },
+        {
+          "cells": [
+            "G9"
+          ],
+          "fixed": {
+            "H9": "B"
+          }
+        },
+        {
+          "cells": [
+            "K9"
+          ],
+          "fixed": {
+            "L9": "B"
+          }
+        },
+        {
+          "cells": [
+            "C10"
+          ],
+          "fixed": {
+            "D10": "B"
+          }
+        },
+        {
+          "cells": [
+            "G10"
+          ],
+          "fixed": {
+            "H10": "B"
+          }
+        },
+        {
+          "cells": [
+            "K10"
+          ],
+          "fixed": {
+            "L10": "B"
+          }
+        },
+        {
+          "cells": [
+            "C11"
+          ],
+          "fixed": {
+            "D11": "B"
+          }
+        },
+        {
+          "cells": [
+            "G11"
+          ],
+          "fixed": {
+            "H11": "B"
+          }
+        },
+        {
+          "cells": [
+            "K11"
+          ],
+          "fixed": {
+            "L11": "B"
+          }
+        },
+        {
+          "cells": [
+            "C12"
+          ],
+          "fixed": {
+            "D12": "B"
+          }
+        },
+        {
+          "cells": [
+            "G12"
+          ],
+          "fixed": {
+            "H12": "B"
+          }
+        },
+        {
+          "cells": [
+            "K12"
+          ],
+          "fixed": {
+            "L12": "B"
+          }
+        },
+        {
+          "cells": [
+            "C13"
+          ],
+          "fixed": {
+            "D13": "B"
+          }
+        },
+        {
+          "cells": [
+            "G13"
+          ],
+          "fixed": {
+            "H13": "B"
+          }
+        },
+        {
+          "cells": [
+            "K13"
+          ],
+          "fixed": {
+            "L13": "B"
+          }
+        },
+        {
+          "cells": [
+            "C14"
+          ],
+          "fixed": {
+            "D14": "B"
+          }
+        },
+        {
+          "cells": [
+            "G14"
+          ],
+          "fixed": {
+            "H14": "B"
+          }
+        },
+        {
+          "cells": [
+            "K14"
+          ],
+          "fixed": {
+            "L14": "B"
+          }
+        },
+        {
+          "cells": [
+            "C15"
+          ],
+          "fixed": {
+            "D15": "B"
+          }
+        },
+        {
+          "cells": [
+            "G15"
+          ],
+          "fixed": {
+            "H15": "B"
+          }
+        },
+        {
+          "cells": [
+            "K15"
+          ],
+          "fixed": {
+            "L15": "B"
+          }
+        },
+        {
+          "cells": [
+            "C16"
+          ],
+          "fixed": {
+            "D16": "B"
+          }
+        },
+        {
+          "cells": [
+            "G16"
+          ],
+          "fixed": {
+            "H16": "B"
+          }
+        },
+        {
+          "cells": [
+            "K16"
+          ],
+          "fixed": {
+            "L16": "B"
+          }
+        },
+        {
+          "cells": [
+            "C17"
+          ],
+          "fixed": {
+            "D17": "B"
+          }
+        },
+        {
+          "cells": [
+            "G17"
+          ],
+          "fixed": {
+            "H17": "B"
+          }
+        },
+        {
+          "cells": [
+            "K17"
+          ],
+          "fixed": {
+            "L17": "B"
+          }
+        },
+        {
+          "cells": [
+            "C18"
+          ],
+          "fixed": {
+            "D18": "B"
+          }
+        },
+        {
+          "cells": [
+            "G18"
+          ],
+          "fixed": {
+            "H18": "B"
+          }
+        },
+        {
+          "cells": [
+            "K18"
+          ],
+          "fixed": {
+            "L18": "B"
+          }
+        },
+        {
+          "cells": [
+            "C19"
+          ],
+          "fixed": {
+            "D19": "B"
+          }
+        },
+        {
+          "cells": [
+            "G19"
+          ],
+          "fixed": {
+            "H19": "B"
+          }
+        },
+        {
+          "cells": [
+            "K19"
+          ],
+          "fixed": {
+            "L19": "B"
+          }
+        },
+        {
+          "cells": [
+            "C20"
+          ],
+          "fixed": {
+            "D20": "B"
+          }
+        },
+        {
+          "cells": [
+            "G20"
+          ],
+          "fixed": {
+            "H20": "B"
+          }
+        },
+        {
+          "cells": [
+            "K20"
+          ],
+          "fixed": {
+            "L20": "B"
+          }
+        },
+        {
+          "cells": [
+            "C21"
+          ],
+          "fixed": {
+            "D21": "B"
+          }
+        },
+        {
+          "cells": [
+            "G21"
+          ],
+          "fixed": {
+            "H21": "B"
+          }
+        },
+        {
+          "cells": [
+            "K21"
+          ],
+          "fixed": {
+            "L21": "B"
+          }
+        }
+      ]
+    },
+    "faceplate_3port": {
+      "template_id": "faceplate_3port",
+      "file": "faceplate_3port.xlsx",
+      "family": "faceplate",
+      "description": "3-Port Faceplate (60 triples/page, 29.65pt row height)",
+      "slots_per_page": 60,
+      "max_chars_per_slot": 12,
+      "supports_color_fill": true,
+      "pagination_mode": "clone_tab",
+      "geometry_sha256": "5914f58c8ac3",
+      "print_contract": {
+        "paperSize": 1,
+        "orientation": "portrait",
+        "scale": 100,
+        "fitToPage": false
+      },
+      "slots": [
+        {
+          "cells": [
+            "B2",
+            "C2",
+            "D2"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "F2",
+            "G2",
+            "H2"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "J2",
+            "K2",
+            "L2"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "B3",
+            "C3",
+            "D3"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "F3",
+            "G3",
+            "H3"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "J3",
+            "K3",
+            "L3"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "B4",
+            "C4",
+            "D4"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "F4",
+            "G4",
+            "H4"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "J4",
+            "K4",
+            "L4"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "B5",
+            "C5",
+            "D5"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "F5",
+            "G5",
+            "H5"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "J5",
+            "K5",
+            "L5"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "B6",
+            "C6",
+            "D6"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "F6",
+            "G6",
+            "H6"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "J6",
+            "K6",
+            "L6"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "B7",
+            "C7",
+            "D7"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "F7",
+            "G7",
+            "H7"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "J7",
+            "K7",
+            "L7"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "B8",
+            "C8",
+            "D8"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "F8",
+            "G8",
+            "H8"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "J8",
+            "K8",
+            "L8"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "B9",
+            "C9",
+            "D9"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "F9",
+            "G9",
+            "H9"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "J9",
+            "K9",
+            "L9"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "B10",
+            "C10",
+            "D10"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "F10",
+            "G10",
+            "H10"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "J10",
+            "K10",
+            "L10"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "B11",
+            "C11",
+            "D11"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "F11",
+            "G11",
+            "H11"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "J11",
+            "K11",
+            "L11"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "B12",
+            "C12",
+            "D12"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "F12",
+            "G12",
+            "H12"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "J12",
+            "K12",
+            "L12"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "B13",
+            "C13",
+            "D13"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "F13",
+            "G13",
+            "H13"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "J13",
+            "K13",
+            "L13"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "B14",
+            "C14",
+            "D14"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "F14",
+            "G14",
+            "H14"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "J14",
+            "K14",
+            "L14"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "B15",
+            "C15",
+            "D15"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "F15",
+            "G15",
+            "H15"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "J15",
+            "K15",
+            "L15"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "B16",
+            "C16",
+            "D16"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "F16",
+            "G16",
+            "H16"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "J16",
+            "K16",
+            "L16"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "B17",
+            "C17",
+            "D17"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "F17",
+            "G17",
+            "H17"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "J17",
+            "K17",
+            "L17"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "B18",
+            "C18",
+            "D18"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "F18",
+            "G18",
+            "H18"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "J18",
+            "K18",
+            "L18"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "B19",
+            "C19",
+            "D19"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "F19",
+            "G19",
+            "H19"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "J19",
+            "K19",
+            "L19"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "B20",
+            "C20",
+            "D20"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "F20",
+            "G20",
+            "H20"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "J20",
+            "K20",
+            "L20"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "B21",
+            "C21",
+            "D21"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "F21",
+            "G21",
+            "H21"
+          ],
+          "mode": "triple_or_single"
+        },
+        {
+          "cells": [
+            "J21",
+            "K21",
+            "L21"
+          ],
+          "mode": "triple_or_single"
+        }
+      ]
+    },
+    "faceplate_4port_ab": {
+      "template_id": "faceplate_4port_ab",
+      "file": "faceplate_4port_ab.xlsx",
+      "family": "faceplate",
+      "description": "4-Port A/B Faceplate & Deskbox (60/page, 30.00pt row height)",
+      "slots_per_page": 60,
+      "max_chars_per_slot": 12,
+      "supports_color_fill": true,
+      "pagination_mode": "clone_tab",
+      "geometry_sha256": "127b8a61ad3a",
+      "print_contract": {
+        "paperSize": 1,
+        "orientation": "portrait",
+        "scale": 100,
+        "fitToPage": false
+      },
+      "slots": [
+        {
+          "cells": [
+            "C2"
+          ],
+          "fixed": {
+            "B2": "A",
+            "D2": "B"
+          }
+        },
+        {
+          "cells": [
+            "G2"
+          ],
+          "fixed": {
+            "F2": "A",
+            "H2": "B"
+          }
+        },
+        {
+          "cells": [
+            "K2"
+          ],
+          "fixed": {
+            "J2": "A",
+            "L2": "B"
+          }
+        },
+        {
+          "cells": [
+            "C3"
+          ],
+          "fixed": {
+            "B3": "A",
+            "D3": "B"
+          }
+        },
+        {
+          "cells": [
+            "G3"
+          ],
+          "fixed": {
+            "F3": "A",
+            "H3": "B"
+          }
+        },
+        {
+          "cells": [
+            "K3"
+          ],
+          "fixed": {
+            "J3": "A",
+            "L3": "B"
+          }
+        },
+        {
+          "cells": [
+            "C4"
+          ],
+          "fixed": {
+            "B4": "A",
+            "D4": "B"
+          }
+        },
+        {
+          "cells": [
+            "G4"
+          ],
+          "fixed": {
+            "F4": "A",
+            "H4": "B"
+          }
+        },
+        {
+          "cells": [
+            "K4"
+          ],
+          "fixed": {
+            "J4": "A",
+            "L4": "B"
+          }
+        },
+        {
+          "cells": [
+            "C5"
+          ],
+          "fixed": {
+            "B5": "A",
+            "D5": "B"
+          }
+        },
+        {
+          "cells": [
+            "G5"
+          ],
+          "fixed": {
+            "F5": "A",
+            "H5": "B"
+          }
+        },
+        {
+          "cells": [
+            "K5"
+          ],
+          "fixed": {
+            "J5": "A",
+            "L5": "B"
+          }
+        },
+        {
+          "cells": [
+            "C6"
+          ],
+          "fixed": {
+            "B6": "A",
+            "D6": "B"
+          }
+        },
+        {
+          "cells": [
+            "G6"
+          ],
+          "fixed": {
+            "F6": "A",
+            "H6": "B"
+          }
+        },
+        {
+          "cells": [
+            "K6"
+          ],
+          "fixed": {
+            "J6": "A",
+            "L6": "B"
+          }
+        },
+        {
+          "cells": [
+            "C7"
+          ],
+          "fixed": {
+            "B7": "A",
+            "D7": "B"
+          }
+        },
+        {
+          "cells": [
+            "G7"
+          ],
+          "fixed": {
+            "F7": "A",
+            "H7": "B"
+          }
+        },
+        {
+          "cells": [
+            "K7"
+          ],
+          "fixed": {
+            "J7": "A",
+            "L7": "B"
+          }
+        },
+        {
+          "cells": [
+            "C8"
+          ],
+          "fixed": {
+            "B8": "A",
+            "D8": "B"
+          }
+        },
+        {
+          "cells": [
+            "G8"
+          ],
+          "fixed": {
+            "F8": "A",
+            "H8": "B"
+          }
+        },
+        {
+          "cells": [
+            "K8"
+          ],
+          "fixed": {
+            "J8": "A",
+            "L8": "B"
+          }
+        },
+        {
+          "cells": [
+            "C9"
+          ],
+          "fixed": {
+            "B9": "A",
+            "D9": "B"
+          }
+        },
+        {
+          "cells": [
+            "G9"
+          ],
+          "fixed": {
+            "F9": "A",
+            "H9": "B"
+          }
+        },
+        {
+          "cells": [
+            "K9"
+          ],
+          "fixed": {
+            "J9": "A",
+            "L9": "B"
+          }
+        },
+        {
+          "cells": [
+            "C10"
+          ],
+          "fixed": {
+            "B10": "A",
+            "D10": "B"
+          }
+        },
+        {
+          "cells": [
+            "G10"
+          ],
+          "fixed": {
+            "F10": "A",
+            "H10": "B"
+          }
+        },
+        {
+          "cells": [
+            "K10"
+          ],
+          "fixed": {
+            "J10": "A",
+            "L10": "B"
+          }
+        },
+        {
+          "cells": [
+            "C11"
+          ],
+          "fixed": {
+            "B11": "A",
+            "D11": "B"
+          }
+        },
+        {
+          "cells": [
+            "G11"
+          ],
+          "fixed": {
+            "F11": "A",
+            "H11": "B"
+          }
+        },
+        {
+          "cells": [
+            "K11"
+          ],
+          "fixed": {
+            "J11": "A",
+            "L11": "B"
+          }
+        },
+        {
+          "cells": [
+            "C12"
+          ],
+          "fixed": {
+            "B12": "A",
+            "D12": "B"
+          }
+        },
+        {
+          "cells": [
+            "G12"
+          ],
+          "fixed": {
+            "F12": "A",
+            "H12": "B"
+          }
+        },
+        {
+          "cells": [
+            "K12"
+          ],
+          "fixed": {
+            "J12": "A",
+            "L12": "B"
+          }
+        },
+        {
+          "cells": [
+            "C13"
+          ],
+          "fixed": {
+            "B13": "A",
+            "D13": "B"
+          }
+        },
+        {
+          "cells": [
+            "G13"
+          ],
+          "fixed": {
+            "F13": "A",
+            "H13": "B"
+          }
+        },
+        {
+          "cells": [
+            "K13"
+          ],
+          "fixed": {
+            "J13": "A",
+            "L13": "B"
+          }
+        },
+        {
+          "cells": [
+            "C14"
+          ],
+          "fixed": {
+            "B14": "A",
+            "D14": "B"
+          }
+        },
+        {
+          "cells": [
+            "G14"
+          ],
+          "fixed": {
+            "F14": "A",
+            "H14": "B"
+          }
+        },
+        {
+          "cells": [
+            "K14"
+          ],
+          "fixed": {
+            "J14": "A",
+            "L14": "B"
+          }
+        },
+        {
+          "cells": [
+            "C15"
+          ],
+          "fixed": {
+            "B15": "A",
+            "D15": "B"
+          }
+        },
+        {
+          "cells": [
+            "G15"
+          ],
+          "fixed": {
+            "F15": "A",
+            "H15": "B"
+          }
+        },
+        {
+          "cells": [
+            "K15"
+          ],
+          "fixed": {
+            "J15": "A",
+            "L15": "B"
+          }
+        },
+        {
+          "cells": [
+            "C16"
+          ],
+          "fixed": {
+            "B16": "A",
+            "D16": "B"
+          }
+        },
+        {
+          "cells": [
+            "G16"
+          ],
+          "fixed": {
+            "F16": "A",
+            "H16": "B"
+          }
+        },
+        {
+          "cells": [
+            "K16"
+          ],
+          "fixed": {
+            "J16": "A",
+            "L16": "B"
+          }
+        },
+        {
+          "cells": [
+            "C17"
+          ],
+          "fixed": {
+            "B17": "A",
+            "D17": "B"
+          }
+        },
+        {
+          "cells": [
+            "G17"
+          ],
+          "fixed": {
+            "F17": "A",
+            "H17": "B"
+          }
+        },
+        {
+          "cells": [
+            "K17"
+          ],
+          "fixed": {
+            "J17": "A",
+            "L17": "B"
+          }
+        },
+        {
+          "cells": [
+            "C18"
+          ],
+          "fixed": {
+            "B18": "A",
+            "D18": "B"
+          }
+        },
+        {
+          "cells": [
+            "G18"
+          ],
+          "fixed": {
+            "F18": "A",
+            "H18": "B"
+          }
+        },
+        {
+          "cells": [
+            "K18"
+          ],
+          "fixed": {
+            "J18": "A",
+            "L18": "B"
+          }
+        },
+        {
+          "cells": [
+            "C19"
+          ],
+          "fixed": {
+            "B19": "A",
+            "D19": "B"
+          }
+        },
+        {
+          "cells": [
+            "G19"
+          ],
+          "fixed": {
+            "F19": "A",
+            "H19": "B"
+          }
+        },
+        {
+          "cells": [
+            "K19"
+          ],
+          "fixed": {
+            "J19": "A",
+            "L19": "B"
+          }
+        },
+        {
+          "cells": [
+            "C20"
+          ],
+          "fixed": {
+            "B20": "A",
+            "D20": "B"
+          }
+        },
+        {
+          "cells": [
+            "G20"
+          ],
+          "fixed": {
+            "F20": "A",
+            "H20": "B"
+          }
+        },
+        {
+          "cells": [
+            "K20"
+          ],
+          "fixed": {
+            "J20": "A",
+            "L20": "B"
+          }
+        },
+        {
+          "cells": [
+            "C21"
+          ],
+          "fixed": {
+            "B21": "A",
+            "D21": "B"
+          }
+        },
+        {
+          "cells": [
+            "G21"
+          ],
+          "fixed": {
+            "F21": "A",
+            "H21": "B"
+          }
+        },
+        {
+          "cells": [
+            "K21"
+          ],
+          "fixed": {
+            "J21": "A",
+            "L21": "B"
+          }
+        }
+      ]
+    },
+    "furniture_4port_ab": {
+      "template_id": "furniture_4port_ab",
+      "file": "furniture_4port_ab.xlsx",
+      "family": "furniture_faceplate",
+      "description": "Furniture 4-Port A/B Faceplate (48/page, 26.25pt row height)",
+      "slots_per_page": 48,
+      "max_chars_per_slot": 14,
+      "supports_color_fill": true,
+      "pagination_mode": "clone_tab",
+      "geometry_sha256": "700510451662",
+      "print_contract": {
+        "paperSize": 1,
+        "orientation": "portrait",
+        "scale": 100,
+        "fitToPage": false
+      },
+      "slots": [
+        {
+          "cells": [
+            "C2"
+          ],
+          "fixed": {
+            "B2": "A",
+            "D2": "B"
+          }
+        },
+        {
+          "cells": [
+            "F2"
+          ],
+          "fixed": {
+            "E2": "A",
+            "G2": "B"
+          }
+        },
+        {
+          "cells": [
+            "C3"
+          ],
+          "fixed": {
+            "B3": "A",
+            "D3": "B"
+          }
+        },
+        {
+          "cells": [
+            "F3"
+          ],
+          "fixed": {
+            "E3": "A",
+            "G3": "B"
+          }
+        },
+        {
+          "cells": [
+            "C4"
+          ],
+          "fixed": {
+            "B4": "A",
+            "D4": "B"
+          }
+        },
+        {
+          "cells": [
+            "F4"
+          ],
+          "fixed": {
+            "E4": "A",
+            "G4": "B"
+          }
+        },
+        {
+          "cells": [
+            "C5"
+          ],
+          "fixed": {
+            "B5": "A",
+            "D5": "B"
+          }
+        },
+        {
+          "cells": [
+            "F5"
+          ],
+          "fixed": {
+            "E5": "A",
+            "G5": "B"
+          }
+        },
+        {
+          "cells": [
+            "C6"
+          ],
+          "fixed": {
+            "B6": "A",
+            "D6": "B"
+          }
+        },
+        {
+          "cells": [
+            "F6"
+          ],
+          "fixed": {
+            "E6": "A",
+            "G6": "B"
+          }
+        },
+        {
+          "cells": [
+            "C7"
+          ],
+          "fixed": {
+            "B7": "A",
+            "D7": "B"
+          }
+        },
+        {
+          "cells": [
+            "F7"
+          ],
+          "fixed": {
+            "E7": "A",
+            "G7": "B"
+          }
+        },
+        {
+          "cells": [
+            "C8"
+          ],
+          "fixed": {
+            "B8": "A",
+            "D8": "B"
+          }
+        },
+        {
+          "cells": [
+            "F8"
+          ],
+          "fixed": {
+            "E8": "A",
+            "G8": "B"
+          }
+        },
+        {
+          "cells": [
+            "C9"
+          ],
+          "fixed": {
+            "B9": "A",
+            "D9": "B"
+          }
+        },
+        {
+          "cells": [
+            "F9"
+          ],
+          "fixed": {
+            "E9": "A",
+            "G9": "B"
+          }
+        },
+        {
+          "cells": [
+            "C10"
+          ],
+          "fixed": {
+            "B10": "A",
+            "D10": "B"
+          }
+        },
+        {
+          "cells": [
+            "F10"
+          ],
+          "fixed": {
+            "E10": "A",
+            "G10": "B"
+          }
+        },
+        {
+          "cells": [
+            "C11"
+          ],
+          "fixed": {
+            "B11": "A",
+            "D11": "B"
+          }
+        },
+        {
+          "cells": [
+            "F11"
+          ],
+          "fixed": {
+            "E11": "A",
+            "G11": "B"
+          }
+        },
+        {
+          "cells": [
+            "C12"
+          ],
+          "fixed": {
+            "B12": "A",
+            "D12": "B"
+          }
+        },
+        {
+          "cells": [
+            "F12"
+          ],
+          "fixed": {
+            "E12": "A",
+            "G12": "B"
+          }
+        },
+        {
+          "cells": [
+            "C13"
+          ],
+          "fixed": {
+            "B13": "A",
+            "D13": "B"
+          }
+        },
+        {
+          "cells": [
+            "F13"
+          ],
+          "fixed": {
+            "E13": "A",
+            "G13": "B"
+          }
+        },
+        {
+          "cells": [
+            "C14"
+          ],
+          "fixed": {
+            "B14": "A",
+            "D14": "B"
+          }
+        },
+        {
+          "cells": [
+            "F14"
+          ],
+          "fixed": {
+            "E14": "A",
+            "G14": "B"
+          }
+        },
+        {
+          "cells": [
+            "C15"
+          ],
+          "fixed": {
+            "B15": "A",
+            "D15": "B"
+          }
+        },
+        {
+          "cells": [
+            "F15"
+          ],
+          "fixed": {
+            "E15": "A",
+            "G15": "B"
+          }
+        },
+        {
+          "cells": [
+            "C16"
+          ],
+          "fixed": {
+            "B16": "A",
+            "D16": "B"
+          }
+        },
+        {
+          "cells": [
+            "F16"
+          ],
+          "fixed": {
+            "E16": "A",
+            "G16": "B"
+          }
+        },
+        {
+          "cells": [
+            "C17"
+          ],
+          "fixed": {
+            "B17": "A",
+            "D17": "B"
+          }
+        },
+        {
+          "cells": [
+            "F17"
+          ],
+          "fixed": {
+            "E17": "A",
+            "G17": "B"
+          }
+        },
+        {
+          "cells": [
+            "C18"
+          ],
+          "fixed": {
+            "B18": "A",
+            "D18": "B"
+          }
+        },
+        {
+          "cells": [
+            "F18"
+          ],
+          "fixed": {
+            "E18": "A",
+            "G18": "B"
+          }
+        },
+        {
+          "cells": [
+            "C19"
+          ],
+          "fixed": {
+            "B19": "A",
+            "D19": "B"
+          }
+        },
+        {
+          "cells": [
+            "F19"
+          ],
+          "fixed": {
+            "E19": "A",
+            "G19": "B"
+          }
+        },
+        {
+          "cells": [
+            "C20"
+          ],
+          "fixed": {
+            "B20": "A",
+            "D20": "B"
+          }
+        },
+        {
+          "cells": [
+            "F20"
+          ],
+          "fixed": {
+            "E20": "A",
+            "G20": "B"
+          }
+        },
+        {
+          "cells": [
+            "C21"
+          ],
+          "fixed": {
+            "B21": "A",
+            "D21": "B"
+          }
+        },
+        {
+          "cells": [
+            "F21"
+          ],
+          "fixed": {
+            "E21": "A",
+            "G21": "B"
+          }
+        },
+        {
+          "cells": [
+            "C22"
+          ],
+          "fixed": {
+            "B22": "A",
+            "D22": "B"
+          }
+        },
+        {
+          "cells": [
+            "F22"
+          ],
+          "fixed": {
+            "E22": "A",
+            "G22": "B"
+          }
+        },
+        {
+          "cells": [
+            "C23"
+          ],
+          "fixed": {
+            "B23": "A",
+            "D23": "B"
+          }
+        },
+        {
+          "cells": [
+            "F23"
+          ],
+          "fixed": {
+            "E23": "A",
+            "G23": "B"
+          }
+        },
+        {
+          "cells": [
+            "C24"
+          ],
+          "fixed": {
+            "B24": "A",
+            "D24": "B"
+          }
+        },
+        {
+          "cells": [
+            "F24"
+          ],
+          "fixed": {
+            "E24": "A",
+            "G24": "B"
+          }
+        },
+        {
+          "cells": [
+            "C25"
+          ],
+          "fixed": {
+            "B25": "A",
+            "D25": "B"
+          }
+        },
+        {
+          "cells": [
+            "F25"
+          ],
+          "fixed": {
+            "E25": "A",
+            "G25": "B"
+          }
+        }
+      ]
+    },
+    "furniture_4port_8col": {
+      "template_id": "furniture_4port_8col",
+      "file": "furniture_4port_8col.xlsx",
+      "family": "furniture_faceplate",
+      "description": "Furniture 4-Port 8-Col Faceplate (192 ports/page, 26.25pt)",
+      "slots_per_page": 192,
+      "max_chars_per_slot": 12,
+      "supports_color_fill": true,
+      "pagination_mode": "clone_tab",
+      "geometry_sha256": "ee5cfdecdf03",
+      "print_contract": {
+        "paperSize": 1,
+        "orientation": "portrait",
+        "scale": 100,
+        "fitToPage": false
+      },
+      "slots": [
+        {
+          "cells": [
+            "B2"
+          ]
+        },
+        {
+          "cells": [
+            "C2"
+          ]
+        },
+        {
+          "cells": [
+            "D2"
+          ]
+        },
+        {
+          "cells": [
+            "E2"
+          ]
+        },
+        {
+          "cells": [
+            "F2"
+          ]
+        },
+        {
+          "cells": [
+            "G2"
+          ]
+        },
+        {
+          "cells": [
+            "H2"
+          ]
+        },
+        {
+          "cells": [
+            "I2"
+          ]
+        },
+        {
+          "cells": [
+            "B3"
+          ]
+        },
+        {
+          "cells": [
+            "C3"
+          ]
+        },
+        {
+          "cells": [
+            "D3"
+          ]
+        },
+        {
+          "cells": [
+            "E3"
+          ]
+        },
+        {
+          "cells": [
+            "F3"
+          ]
+        },
+        {
+          "cells": [
+            "G3"
+          ]
+        },
+        {
+          "cells": [
+            "H3"
+          ]
+        },
+        {
+          "cells": [
+            "I3"
+          ]
+        },
+        {
+          "cells": [
+            "B4"
+          ]
+        },
+        {
+          "cells": [
+            "C4"
+          ]
+        },
+        {
+          "cells": [
+            "D4"
+          ]
+        },
+        {
+          "cells": [
+            "E4"
+          ]
+        },
+        {
+          "cells": [
+            "F4"
+          ]
+        },
+        {
+          "cells": [
+            "G4"
+          ]
+        },
+        {
+          "cells": [
+            "H4"
+          ]
+        },
+        {
+          "cells": [
+            "I4"
+          ]
+        },
+        {
+          "cells": [
+            "B5"
+          ]
+        },
+        {
+          "cells": [
+            "C5"
+          ]
+        },
+        {
+          "cells": [
+            "D5"
+          ]
+        },
+        {
+          "cells": [
+            "E5"
+          ]
+        },
+        {
+          "cells": [
+            "F5"
+          ]
+        },
+        {
+          "cells": [
+            "G5"
+          ]
+        },
+        {
+          "cells": [
+            "H5"
+          ]
+        },
+        {
+          "cells": [
+            "I5"
+          ]
+        },
+        {
+          "cells": [
+            "B6"
+          ]
+        },
+        {
+          "cells": [
+            "C6"
+          ]
+        },
+        {
+          "cells": [
+            "D6"
+          ]
+        },
+        {
+          "cells": [
+            "E6"
+          ]
+        },
+        {
+          "cells": [
+            "F6"
+          ]
+        },
+        {
+          "cells": [
+            "G6"
+          ]
+        },
+        {
+          "cells": [
+            "H6"
+          ]
+        },
+        {
+          "cells": [
+            "I6"
+          ]
+        },
+        {
+          "cells": [
+            "B7"
+          ]
+        },
+        {
+          "cells": [
+            "C7"
+          ]
+        },
+        {
+          "cells": [
+            "D7"
+          ]
+        },
+        {
+          "cells": [
+            "E7"
+          ]
+        },
+        {
+          "cells": [
+            "F7"
+          ]
+        },
+        {
+          "cells": [
+            "G7"
+          ]
+        },
+        {
+          "cells": [
+            "H7"
+          ]
+        },
+        {
+          "cells": [
+            "I7"
+          ]
+        },
+        {
+          "cells": [
+            "B8"
+          ]
+        },
+        {
+          "cells": [
+            "C8"
+          ]
+        },
+        {
+          "cells": [
+            "D8"
+          ]
+        },
+        {
+          "cells": [
+            "E8"
+          ]
+        },
+        {
+          "cells": [
+            "F8"
+          ]
+        },
+        {
+          "cells": [
+            "G8"
+          ]
+        },
+        {
+          "cells": [
+            "H8"
+          ]
+        },
+        {
+          "cells": [
+            "I8"
+          ]
+        },
+        {
+          "cells": [
+            "B9"
+          ]
+        },
+        {
+          "cells": [
+            "C9"
+          ]
+        },
+        {
+          "cells": [
+            "D9"
+          ]
+        },
+        {
+          "cells": [
+            "E9"
+          ]
+        },
+        {
+          "cells": [
+            "F9"
+          ]
+        },
+        {
+          "cells": [
+            "G9"
+          ]
+        },
+        {
+          "cells": [
+            "H9"
+          ]
+        },
+        {
+          "cells": [
+            "I9"
+          ]
+        },
+        {
+          "cells": [
+            "B10"
+          ]
+        },
+        {
+          "cells": [
+            "C10"
+          ]
+        },
+        {
+          "cells": [
+            "D10"
+          ]
+        },
+        {
+          "cells": [
+            "E10"
+          ]
+        },
+        {
+          "cells": [
+            "F10"
+          ]
+        },
+        {
+          "cells": [
+            "G10"
+          ]
+        },
+        {
+          "cells": [
+            "H10"
+          ]
+        },
+        {
+          "cells": [
+            "I10"
+          ]
+        },
+        {
+          "cells": [
+            "B11"
+          ]
+        },
+        {
+          "cells": [
+            "C11"
+          ]
+        },
+        {
+          "cells": [
+            "D11"
+          ]
+        },
+        {
+          "cells": [
+            "E11"
+          ]
+        },
+        {
+          "cells": [
+            "F11"
+          ]
+        },
+        {
+          "cells": [
+            "G11"
+          ]
+        },
+        {
+          "cells": [
+            "H11"
+          ]
+        },
+        {
+          "cells": [
+            "I11"
+          ]
+        },
+        {
+          "cells": [
+            "B12"
+          ]
+        },
+        {
+          "cells": [
+            "C12"
+          ]
+        },
+        {
+          "cells": [
+            "D12"
+          ]
+        },
+        {
+          "cells": [
+            "E12"
+          ]
+        },
+        {
+          "cells": [
+            "F12"
+          ]
+        },
+        {
+          "cells": [
+            "G12"
+          ]
+        },
+        {
+          "cells": [
+            "H12"
+          ]
+        },
+        {
+          "cells": [
+            "I12"
+          ]
+        },
+        {
+          "cells": [
+            "B13"
+          ]
+        },
+        {
+          "cells": [
+            "C13"
+          ]
+        },
+        {
+          "cells": [
+            "D13"
+          ]
+        },
+        {
+          "cells": [
+            "E13"
+          ]
+        },
+        {
+          "cells": [
+            "F13"
+          ]
+        },
+        {
+          "cells": [
+            "G13"
+          ]
+        },
+        {
+          "cells": [
+            "H13"
+          ]
+        },
+        {
+          "cells": [
+            "I13"
+          ]
+        },
+        {
+          "cells": [
+            "B14"
+          ]
+        },
+        {
+          "cells": [
+            "C14"
+          ]
+        },
+        {
+          "cells": [
+            "D14"
+          ]
+        },
+        {
+          "cells": [
+            "E14"
+          ]
+        },
+        {
+          "cells": [
+            "F14"
+          ]
+        },
+        {
+          "cells": [
+            "G14"
+          ]
+        },
+        {
+          "cells": [
+            "H14"
+          ]
+        },
+        {
+          "cells": [
+            "I14"
+          ]
+        },
+        {
+          "cells": [
+            "B15"
+          ]
+        },
+        {
+          "cells": [
+            "C15"
+          ]
+        },
+        {
+          "cells": [
+            "D15"
+          ]
+        },
+        {
+          "cells": [
+            "E15"
+          ]
+        },
+        {
+          "cells": [
+            "F15"
+          ]
+        },
+        {
+          "cells": [
+            "G15"
+          ]
+        },
+        {
+          "cells": [
+            "H15"
+          ]
+        },
+        {
+          "cells": [
+            "I15"
+          ]
+        },
+        {
+          "cells": [
+            "B16"
+          ]
+        },
+        {
+          "cells": [
+            "C16"
+          ]
+        },
+        {
+          "cells": [
+            "D16"
+          ]
+        },
+        {
+          "cells": [
+            "E16"
+          ]
+        },
+        {
+          "cells": [
+            "F16"
+          ]
+        },
+        {
+          "cells": [
+            "G16"
+          ]
+        },
+        {
+          "cells": [
+            "H16"
+          ]
+        },
+        {
+          "cells": [
+            "I16"
+          ]
+        },
+        {
+          "cells": [
+            "B17"
+          ]
+        },
+        {
+          "cells": [
+            "C17"
+          ]
+        },
+        {
+          "cells": [
+            "D17"
+          ]
+        },
+        {
+          "cells": [
+            "E17"
+          ]
+        },
+        {
+          "cells": [
+            "F17"
+          ]
+        },
+        {
+          "cells": [
+            "G17"
+          ]
+        },
+        {
+          "cells": [
+            "H17"
+          ]
+        },
+        {
+          "cells": [
+            "I17"
+          ]
+        },
+        {
+          "cells": [
+            "B18"
+          ]
+        },
+        {
+          "cells": [
+            "C18"
+          ]
+        },
+        {
+          "cells": [
+            "D18"
+          ]
+        },
+        {
+          "cells": [
+            "E18"
+          ]
+        },
+        {
+          "cells": [
+            "F18"
+          ]
+        },
+        {
+          "cells": [
+            "G18"
+          ]
+        },
+        {
+          "cells": [
+            "H18"
+          ]
+        },
+        {
+          "cells": [
+            "I18"
+          ]
+        },
+        {
+          "cells": [
+            "B19"
+          ]
+        },
+        {
+          "cells": [
+            "C19"
+          ]
+        },
+        {
+          "cells": [
+            "D19"
+          ]
+        },
+        {
+          "cells": [
+            "E19"
+          ]
+        },
+        {
+          "cells": [
+            "F19"
+          ]
+        },
+        {
+          "cells": [
+            "G19"
+          ]
+        },
+        {
+          "cells": [
+            "H19"
+          ]
+        },
+        {
+          "cells": [
+            "I19"
+          ]
+        },
+        {
+          "cells": [
+            "B20"
+          ]
+        },
+        {
+          "cells": [
+            "C20"
+          ]
+        },
+        {
+          "cells": [
+            "D20"
+          ]
+        },
+        {
+          "cells": [
+            "E20"
+          ]
+        },
+        {
+          "cells": [
+            "F20"
+          ]
+        },
+        {
+          "cells": [
+            "G20"
+          ]
+        },
+        {
+          "cells": [
+            "H20"
+          ]
+        },
+        {
+          "cells": [
+            "I20"
+          ]
+        },
+        {
+          "cells": [
+            "B21"
+          ]
+        },
+        {
+          "cells": [
+            "C21"
+          ]
+        },
+        {
+          "cells": [
+            "D21"
+          ]
+        },
+        {
+          "cells": [
+            "E21"
+          ]
+        },
+        {
+          "cells": [
+            "F21"
+          ]
+        },
+        {
+          "cells": [
+            "G21"
+          ]
+        },
+        {
+          "cells": [
+            "H21"
+          ]
+        },
+        {
+          "cells": [
+            "I21"
+          ]
+        },
+        {
+          "cells": [
+            "B22"
+          ]
+        },
+        {
+          "cells": [
+            "C22"
+          ]
+        },
+        {
+          "cells": [
+            "D22"
+          ]
+        },
+        {
+          "cells": [
+            "E22"
+          ]
+        },
+        {
+          "cells": [
+            "F22"
+          ]
+        },
+        {
+          "cells": [
+            "G22"
+          ]
+        },
+        {
+          "cells": [
+            "H22"
+          ]
+        },
+        {
+          "cells": [
+            "I22"
+          ]
+        },
+        {
+          "cells": [
+            "B23"
+          ]
+        },
+        {
+          "cells": [
+            "C23"
+          ]
+        },
+        {
+          "cells": [
+            "D23"
+          ]
+        },
+        {
+          "cells": [
+            "E23"
+          ]
+        },
+        {
+          "cells": [
+            "F23"
+          ]
+        },
+        {
+          "cells": [
+            "G23"
+          ]
+        },
+        {
+          "cells": [
+            "H23"
+          ]
+        },
+        {
+          "cells": [
+            "I23"
+          ]
+        },
+        {
+          "cells": [
+            "B24"
+          ]
+        },
+        {
+          "cells": [
+            "C24"
+          ]
+        },
+        {
+          "cells": [
+            "D24"
+          ]
+        },
+        {
+          "cells": [
+            "E24"
+          ]
+        },
+        {
+          "cells": [
+            "F24"
+          ]
+        },
+        {
+          "cells": [
+            "G24"
+          ]
+        },
+        {
+          "cells": [
+            "H24"
+          ]
+        },
+        {
+          "cells": [
+            "I24"
+          ]
+        },
+        {
+          "cells": [
+            "B25"
+          ]
+        },
+        {
+          "cells": [
+            "C25"
+          ]
+        },
+        {
+          "cells": [
+            "D25"
+          ]
+        },
+        {
+          "cells": [
+            "E25"
+          ]
+        },
+        {
+          "cells": [
+            "F25"
+          ]
+        },
+        {
+          "cells": [
+            "G25"
+          ]
+        },
+        {
+          "cells": [
+            "H25"
+          ]
+        },
+        {
+          "cells": [
+            "I25"
+          ]
+        }
+      ]
+    }
+  }
+}
