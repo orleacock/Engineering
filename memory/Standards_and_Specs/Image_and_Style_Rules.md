@@ -2,12 +2,12 @@
 title: "Image Formatting, Style & Disclosure Standards"
 entity: "Alchemical-3D"
 compartment: "public"
-last_synced: "2026-11-06"
+last_synced: "2026-12-13"
 ---
 
 # 🎨 Image Formatting, Style & Disclosure Standards
 
-Referenced by [`README.md`](../README.md), paired with [`Alchemical_Style_and_Voice_Guide.md`](Alchemical_Style_and_Voice_Guide.md) and [`Alchemical_Ecosystem_Links_and_Brand.md`](Alchemical_Ecosystem_Links_and_Brand.md), and enforced by `/home/orin/Projects/Alchemical3D/Homunculus/skills/doc-and-card-studio/SKILL.md` (`audit_repo_docs.py` + `format_image.py`).
+Referenced by [`README.md`](../README.md), paired with [`Alchemical_Style_and_Voice_Guide.md`](Alchemical_Style_and_Voice_Guide.md) and [`Alchemical_Ecosystem_Links_and_Brand.md`](Alchemical_Ecosystem_Links_and_Brand.md), and enforced by `/home/orin/Projects/Alchemical3D/Homunculus/skills/packs/studio/doc-and-card-studio/SKILL.md` (`audit_repo_docs.py` + `format_image.py`).
 
 ---
 
@@ -17,7 +17,7 @@ Referenced by [`README.md`](../README.md), paired with [`Alchemical_Style_and_Vo
   - `RGBA` PNG with `20px` transparent outer drop-shadow margin on all 4 sides.
   - `#FFFFFF` solid white interior card background with `12px` corner radius and `2px` `#D0D0D0` border.
   - Drop shadow: `dy=+5px`, `blur=8.5`.
-- **Tool:** `skills/doc-and-card-studio/scripts/format_image.py`
+- **Tool:** `skills/packs/studio/doc-and-card-studio/scripts/format_image.py`
 
 ## 2. Markdown & Alert Invariants
 - **GitHub-Native Alerts Only:** `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`, `> [!CAUTION]` with a bold title on line 2. Never use legacy `> **NOTE:**`.

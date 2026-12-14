@@ -103,7 +103,7 @@ Repository: Brand | HEAD SHA: 49354b32094e | Tree Hash: d0509ca37b2c
 
 ## 🔍 Provenance Status & Open [TBD] / [CONFLICT] Ledger
 > [!NOTE]
-> Figures inside this ledger are quarantined by `verify_claims.py` and are **not** treated as authorized source truth until resolved.
+> Figures inside this ledger are quarantined by `homunculus_verify` and are **not** treated as authorized source truth until resolved.
 
 - **Git & Provenance Baseline:** `main:clean` (`audit_repo_docs.py`: `0` load-bearing issues, `0` isolated warnings; `verify_claims.py --fail-on-tbd` receipt `VRF-6a3a65d81b80`, `4` supported claims in `README.md`; `images/alchemical-cd-master-guideline.png` confirmed retained as-is).
 - **Open Quantitative `[TBD]` / `[CONFLICT]` Items:** `None` (`open_tbd_count: 0`).
@@ -122,7 +122,7 @@ Repository: Brand | HEAD SHA: 49354b32094e | Tree Hash: d0509ca37b2c
 - **Active Project State Ledger & Blockers**:
   - See `## 🔍 Provenance Status & Open [TBD] / [CONFLICT] Ledger` above and active tasks in [`Alchemical-3D_Tasks.md`](../../Tasks/Alchemical-3D_Tasks.md).
 - **Next Session Kickstart & Discussion Points**:
-  1. Run `python3 skills/project-memory/scripts/sync_memory.py --project Brand --kickstart` to verify repository provenance.
+  1. Run `homunculus_memory(action="kickstart", project="Brand")` to verify repository provenance.
   2. Review open tasks in [`Alchemical-3D_Tasks.md`](../../Tasks/Alchemical-3D_Tasks.md#Brand).
 <!-- SESSION-HANDOFF:END -->
 
@@ -131,7 +131,7 @@ Repository: Brand | HEAD SHA: 49354b32094e | Tree Hash: d0509ca37b2c
 ## 🔒 Quarantine Zone (Unverified Notes, Scratch Specs & Open `[TBD]`s)
 
 > [!WARNING]
-> **`[QUARANTINED — DO NOT CITE AS FACT]`**: Everything inside this section (and inside [`Quarantine/`](Quarantine/Quarantine_README.md)) is explicitly unverified holding data. Downstream documentation, BOMs, calculations, and `verify_claims.py` must **never** treat items in this section as verified ground truth until empirically verified.
+> **`[QUARANTINED — DO NOT CITE AS FACT]`**: Everything inside this section (and inside [`Quarantine/`](Quarantine/Quarantine_README.md)) is explicitly unverified holding data. Downstream documentation, BOMs, calculations, and `homunculus_verify` must **never** treat items in this section as verified ground truth until empirically verified.
 
 <!-- QUARANTINE-ZONE:START -->
 - `None` *(Brand tokens and assets verified; place unverified notes here or in [`Quarantine/`](Quarantine/Quarantine_README.md) prior to verification.)*

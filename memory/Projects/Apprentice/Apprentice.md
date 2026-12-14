@@ -4,14 +4,14 @@ entity: "Alchemical-3D"
 compartment: "public"
 project_type: "software"
 status: "active"
-local_path: "../../Alchemical3D/Apprentice"
-repo_head_sha: "b5211c65fbb9"
-tree_hash: "89bfb33f2467"
+local_path: "/home/orin/Projects/Alchemical3D/Apprentice"
+repo_head_sha: "48dd875860ec"
+tree_hash: "3ab2687b930f"
 checkpoint_head_sha: "8042bdd2a0e6"
 checkpoint_tree_hash: "b18c58046b8a"
 checkpoint_worktree: "clean"
 task_umbrella: "../../Tasks/Alchemical-3D_Tasks.md"
-last_synced: "2026-12-07"
+last_synced: "2026-12-13"
 checkpoint_lessons_digest: "501a1c8a6e1b261d"
 ---
 
@@ -70,7 +70,7 @@ checkpoint_lessons_digest: "501a1c8a6e1b261d"
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: Apprentice | HEAD SHA: b5211c65fbb9 | Tree Hash: 89bfb33f2467
+Repository: Apprentice | HEAD SHA: 48dd875860ec | Tree Hash: 3ab2687b930f
   .gitattributes
   .github/
   .github/workflows/
@@ -81,13 +81,16 @@ Repository: Apprentice | HEAD SHA: b5211c65fbb9 | Tree Hash: 89bfb33f2467
   APPRENTICE_UPDATE.md
   ARCHITECTURE.md
   CHANGELOG.md
-  LICENSE.md
+  LICENSE
   MANIFEST.in
   README.md
   TIER_CAPABILITY_MATRIX.md
   apprentice/
   apprentice/__init__.py
   apprentice/__main__.py
+  apprentice/_hook_io.py
+  apprentice/_telemetry_core.py
+  apprentice/_text_safety.py
   apprentice/backend_probes.py
   apprentice/backends.py
   apprentice/capabilities.py
@@ -97,9 +100,13 @@ Repository: Apprentice | HEAD SHA: b5211c65fbb9 | Tree Hash: 89bfb33f2467
   apprentice/gpu_probe.py
   apprentice/grounding.py
   apprentice/hook.py
+  apprentice/hook_cache.py
+  apprentice/hook_fastpath.py
   apprentice/mcp_stdio.py
   apprentice/planner.py
+  apprentice/post_tool_sieve.py
   apprentice/read_pipeline.py
+  apprentice/review_compound.py
   apprentice/review_critic.py
   apprentice/safety.py
   apprentice/sprint.py
@@ -403,24 +410,17 @@ Repository: Apprentice | HEAD SHA: b5211c65fbb9 | Tree Hash: 89bfb33f2467
   benchmarks/results/post_d2d_round2_gemma4_ud_iq3_s.json
   benchmarks/results/post_diag_p1p2p4_gemma4_ud_iq3_s.json
   benchmarks/results/previous.json
+  benchmarks/results/r1.1.1_pre_exposure_26v.json
   benchmarks/results/wave1_quota_hardening_26v.json
   benchmarks/results/wave2_combined_26v.json
   benchmarks/results/win_remediation_26v.json
+  benchmarks/tier_l_benchmark.py
   benchmarks/tier_m_benchmark.py
   benchmarks/tier_s_benchmark.py
   docs/
   docs/Benchmarks_and_Savings_Explained.md
   docs/FAQ.md
   docs/Modularity_and_Customization_Guide.md
-  docs/Quick_Start_and_Setup_Guide.md
-  docs/images/
-  docs/images/apprentice_hero_card.png
-  docs/images/apprentice_hero_card.svg
-  docs/images/chart_quota_shrinkage.svg
-  docs/images/chart_real_world_proof_dashboard.svg
-  docs/images/chart_time_and_parallel_savings.svg
-  docs/images/chart_zero_gpu_vs_local_gpu.svg
-  docs/images/diagram_how_apprentice_works.svg
   ... (truncated)
 ```
 <!-- AUTO-TREE:END -->

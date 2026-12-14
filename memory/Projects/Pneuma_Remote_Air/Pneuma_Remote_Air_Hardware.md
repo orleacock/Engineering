@@ -21,7 +21,7 @@ parity_status: DRIFT_DETECTED
 Linked Parent Note: [`Pneuma_Remote_Air`](Pneuma_Remote_Air.md) | Hub: [`README.md`](../../README.md)
 
 > [!NOTE]
-> **Auto-Generated Deterministic Telemetry**: This manifest is maintained by `inspect_hardware_ecosystem.py` and `sync_memory.py --sync-hardware` for zero-token subagent lookups. Compare `latest_disk_mtime` against disk before relying on cached geometry after CAD exports.
+> **Auto-Generated Deterministic Telemetry**: This manifest is maintained by `inspect_hardware_ecosystem.py` (`hardware-cad-inspector`) for zero-token lookups. Compare `latest_disk_mtime` against disk before relying on cached geometry after CAD exports.
 
 ## 1. Summary & Parity Overview
 - **Repository Path:** `/home/orin/Projects/Alchemical3D/Pneuma_Remote_Air`

@@ -5,13 +5,13 @@ compartment: "private"
 project_type: "software"
 status: "v2.2.3 Hardened"
 local_path: "/home/orin/Projects/Engineering/NEA_v2.2.3"
-repo_head_sha: "6dbf3e8a7f5f"
-tree_hash: "49dadd3a3682"
+repo_head_sha: "4aeb19a1a72a"
+tree_hash: "6c15504e1ce6"
 checkpoint_head_sha: "6dbf3e8a7f5f"
 checkpoint_tree_hash: "8744fdc518bf"
 checkpoint_worktree: "clean"
 task_umbrella: "../../Tasks/NetCom_Tasks.md"
-last_synced: "2026-12-08"
+last_synced: "2026-12-13"
 checkpoint_lessons_digest: "1aabdc7e19bec61a"
 ---
 
@@ -62,7 +62,7 @@ checkpoint_lessons_digest: "1aabdc7e19bec61a"
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: NEA_v2.2.3 | HEAD SHA: 6dbf3e8a7f5f | Tree Hash: 49dadd3a3682
+Repository: NEA_v2.2.3 | HEAD SHA: 4aeb19a1a72a | Tree Hash: 6c15504e1ce6
   .agents/
   .agents/skills/
   .agents/skills/nea-copilot-builder/
@@ -101,6 +101,15 @@ Repository: NEA_v2.2.3 | HEAD SHA: 6dbf3e8a7f5f | Tree Hash: 49dadd3a3682
   Copilot_Agents/NEA_Catalog_Manager/Knowledge/Material_Master_Standards_v2.2.3.txt
   Copilot_Agents/NEA_Catalog_Manager/Knowledge/NEA_Governance_Register_v2.2.3.txt
   Copilot_Agents/NEA_Catalog_Manager/Knowledge/Workbook_Types_v2.2.3.txt
+  Copilot_Agents/NEA_Label_Builder/
+  Copilot_Agents/NEA_Label_Builder/Agent_Config.md
+  Copilot_Agents/NEA_Label_Builder/Instructions.txt
+  Copilot_Agents/NEA_Label_Builder/Knowledge/
+  Copilot_Agents/NEA_Label_Builder/Knowledge/Behavior_v2.2.3.txt
+  Copilot_Agents/NEA_Label_Builder/Knowledge/Formatting_Standards_v2.2.3.txt
+  Copilot_Agents/NEA_Label_Builder/Knowledge/Label_Build_Workflow_v2.3.0.txt
+  Copilot_Agents/NEA_Label_Builder/Knowledge/Label_Standards_v2.3.0.txt
+  Copilot_Agents/NEA_Label_Builder/Knowledge/Workbook_Types_v2.2.3.txt
   Copilot_Agents/NEA_Package_Reviewer/
   Copilot_Agents/NEA_Package_Reviewer/Agent_Config.md
   Copilot_Agents/NEA_Package_Reviewer/Instructions.txt
@@ -136,6 +145,7 @@ Repository: NEA_v2.2.3 | HEAD SHA: 6dbf3e8a7f5f | Tree Hash: 49dadd3a3682
   Scripts/build_copilot_agents.py
   Scripts/edit_nea_workbooks.py
   Scripts/inspect_nea_workbooks.py
+  Scripts/label_engine.py
   Scripts/package_nea_delivery.py
   Skills/
   Skills/Skills_Deployment_Guide.md
@@ -144,6 +154,29 @@ Repository: NEA_v2.2.3 | HEAD SHA: 6dbf3e8a7f5f | Tree Hash: 49dadd3a3682
   Skills/nea-anti-hallucination/nea-anti-hallucination.zip
   Skills/nea-anti-hallucination/scripts/
   Skills/nea-anti-hallucination/scripts/inspect_nea_workbooks.py
+  Skills/nea-label-library/
+  Skills/nea-label-library/SKILL.md
+  Skills/nea-label-library/nea-label-library.zip
+  Skills/nea-label-library/scripts/
+  Skills/nea-label-library/scripts/label_engine.py
+  Skills/nea-label-library/templates/
+  Skills/nea-label-library/templates/110_4pr_strip.xlsx
+  Skills/nea-label-library/templates/110_5pr_feeder.xlsx
+  Skills/nea-label-library/templates/cable_wrap_3line_circuits.xlsx
+  Skills/nea-label-library/templates/cable_wrap_42up.xlsx
+  Skills/nea-label-library/templates/cable_wrap_42up_merged.xlsx
+  Skills/nea-label-library/templates/exporter_profiles.json
+  Skills/nea-label-library/templates/faceplate_1port_horiz.xlsx
+  Skills/nea-label-library/templates/faceplate_1port_vert.xlsx
+  Skills/nea-label-library/templates/faceplate_2port_ab_deskbox.xlsx
+  Skills/nea-label-library/templates/faceplate_2port_horiz.xlsx
+  Skills/nea-label-library/templates/faceplate_2port_vert.xlsx
+  Skills/nea-label-library/templates/faceplate_3port.xlsx
+  Skills/nea-label-library/templates/faceplate_4port_ab.xlsx
+  Skills/nea-label-library/templates/furniture_4port_8col.xlsx
+  Skills/nea-label-library/templates/furniture_4port_ab.xlsx
+  Skills/nea-label-library/templates/label_catalog.json
+  Skills/nea-label-library/templates/region_profiles.json
   Skills/nea-verification-and-receipt/
   Skills/nea-verification-and-receipt/SKILL.md
   Skills/nea-verification-and-receipt/nea-verification-and-receipt.zip
@@ -159,6 +192,24 @@ Repository: NEA_v2.2.3 | HEAD SHA: 6dbf3e8a7f5f | Tree Hash: 49dadd3a3682
   Templates/.nea_inspect_cache.json
   Templates/BOM_Materials_Master_Template.xlsx
   Templates/Cable_Running_List_Template.xlsx
+  Templates/Labels/
+  Templates/Labels/110_4pr_strip.xlsx
+  Templates/Labels/110_5pr_feeder.xlsx
+  Templates/Labels/cable_wrap_3line_circuits.xlsx
+  Templates/Labels/cable_wrap_42up.xlsx
+  Templates/Labels/cable_wrap_42up_merged.xlsx
+  Templates/Labels/exporter_profiles.json
+  Templates/Labels/faceplate_1port_horiz.xlsx
+  Templates/Labels/faceplate_1port_vert.xlsx
+  Templates/Labels/faceplate_2port_ab_deskbox.xlsx
+  Templates/Labels/faceplate_2port_horiz.xlsx
+  Templates/Labels/faceplate_2port_vert.xlsx
+  Templates/Labels/faceplate_3port.xlsx
+  Templates/Labels/faceplate_4port_ab.xlsx
+  Templates/Labels/furniture_4port_8col.xlsx
+  Templates/Labels/furniture_4port_ab.xlsx
+  Templates/Labels/label_catalog.json
+  Templates/Labels/region_profiles.json
   Templates/Project_Cover_Sheet_Template.xlsx
   Templates/Timesheet_Template.xlsx
   Testbeds/

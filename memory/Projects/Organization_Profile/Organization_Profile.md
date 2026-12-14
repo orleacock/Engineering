@@ -5,13 +5,13 @@ compartment: "public"
 project_type: "software"
 status: "Verified & Complete"
 local_path: "/home/orin/Projects/Alchemical3D/.github"
-repo_head_sha: "b74920e09eed"
+repo_head_sha: "f45fbfd01aad"
 tree_hash: "2c1bd93b5b77"
 checkpoint_head_sha: "b74920e09eed"
 checkpoint_tree_hash: "2c1bd93b5b77"
 checkpoint_worktree: "clean"
 task_umbrella: "../../Tasks/Alchemical-3D_Tasks.md"
-last_synced: "2026-11-06"
+last_synced: "2026-12-13"
 ---
 
 ## 🧭 Homunculus Companion Notes & Project Navigation
@@ -42,7 +42,7 @@ Part of the [`README.md`](../../README.md)
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: .github | HEAD SHA: b74920e09eed | Tree Hash: 2c1bd93b5b77
+Repository: .github | HEAD SHA: f45fbfd01aad | Tree Hash: 2c1bd93b5b77
   profile/
   profile/README.md
 ```
@@ -58,7 +58,7 @@ Repository: .github | HEAD SHA: b74920e09eed | Tree Hash: 2c1bd93b5b77
 
 ## 🔍 Provenance Status & Open [TBD] / [CONFLICT] Ledger
 > [!WARNING]
-> Figures inside this ledger are quarantined by `verify_claims.py` and are **not** treated as authorized source truth until resolved.
+> Figures inside this ledger are quarantined by `homunculus_verify` and are **not** treated as authorized source truth until resolved.
 
 - **Git & Provenance Baseline:** `main:clean` (`audit_repo_docs.py`: `0` load-bearing issues, `0` isolated warnings; `verify_claims.py --fail-on-tbd` receipt `VRF-3b88c1f9d028`, `8` supported claims in `profile/README.md`).
 
@@ -76,7 +76,7 @@ Repository: .github | HEAD SHA: b74920e09eed | Tree Hash: 2c1bd93b5b77
 - **Active Project State Ledger & Blockers**:
   - See `## 🔍 Provenance Status & Open [TBD] / [CONFLICT] Ledger` above and active tasks in [`Alchemical-3D_Tasks.md`](../../Tasks/Alchemical-3D_Tasks.md).
 - **Next Session Kickstart & Discussion Points**:
-  1. Run `python3 skills/project-memory/scripts/sync_memory.py --project Organization_Profile --kickstart` to verify repository provenance.
+  1. Run `homunculus_memory(action="kickstart", project="Organization_Profile")` to verify repository provenance.
   2. Review open tasks in [`Alchemical-3D_Tasks.md`](../../Tasks/Alchemical-3D_Tasks.md#Organization_Profile).
 <!-- SESSION-HANDOFF:END -->
 
@@ -85,7 +85,7 @@ Repository: .github | HEAD SHA: b74920e09eed | Tree Hash: 2c1bd93b5b77
 ## 🔒 Quarantine Zone (Unverified Notes, Scratch Specs & Open `[TBD]`s)
 
 > [!WARNING]
-> **`[QUARANTINED — DO NOT CITE AS FACT]`**: Everything inside this section (and inside [`Quarantine/`](Quarantine/Quarantine_README.md)) is explicitly unverified holding data. Downstream documentation, BOMs, calculations, and `verify_claims.py` must **never** treat items in this section as verified ground truth until empirically verified.
+> **`[QUARANTINED — DO NOT CITE AS FACT]`**: Everything inside this section (and inside [`Quarantine/`](Quarantine/Quarantine_README.md)) is explicitly unverified holding data. Downstream documentation, BOMs, calculations, and `homunculus_verify` must **never** treat items in this section as verified ground truth until empirically verified.
 
 <!-- QUARANTINE-ZONE:START -->
 - `None` *(Storefront baseline verified; place unverified notes here or in [`Quarantine/`](Quarantine/Quarantine_README.md) prior to verification.)*

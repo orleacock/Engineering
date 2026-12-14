@@ -2,7 +2,7 @@
 title: "Alchemical-3D Ecosystem Links, Brand Assets & Affiliate Reference"
 entity: "Alchemical-3D"
 compartment: "public"
-last_synced: "2026-11-06"
+last_synced: "2026-12-09"
 ---
 
 # Alchemical-3D Ecosystem Links, Brand Assets & Affiliate Reference
@@ -47,15 +47,17 @@ Always use the full canonical repository URLs below (never use legacy short path
 
 | Project Name | Emoji | Canonical GitHub URL | Status |
 | :--- | :---: | :--- | :--- |
+| **Apprentice (Local AI Sidecar)** | ⚙️ | `https://github.com/Alchemical-3D/Apprentice` | Active (`r1.2.0` Public Beta, `Apache 2.0`) |
+| **Homunculus (AI Memory & Verification)** | 🧬 | `https://github.com/Alchemical-3D/Homunculus` | Active (`r1.1.2` Public Beta, `Apache 2.0`) |
 | **Alembic Toolhead** | 🧪 | `https://github.com/Alchemical-3D/Alembic_Toolhead` | Active (Alpha) |
 | **Pneuma Part Cooling** | 🌬️ / 💨 | `https://github.com/Alchemical-3D/Pneuma_Remote_Air` | Active (Alpha) |
 | **A3DP Gantry Assembly** | ⚙️ | `https://github.com/Alchemical-3D/A3DP_Gantry_Assembly` | Active |
 | **Pestle Rotational Bowden** | 🥣 | `https://github.com/Alchemical-3D/Pestle_Rotational_Bowden` | Active (Beta) |
-| **Retort (Dehumidifier / Dryer)** | 💧 | `https://github.com/Alchemical-3D/Retort` *(Reserved remote; local docs in `alchemical-3d.github.io/docs/retort.md`)* | In Development |
+| **Retort (Dehumidifier / Dryer)** | 💧 | `https://github.com/Alchemical-3D/Retort` *(Paused — archived in `Alchemical_Web_Docs/Archive/Retired_Retort_and_LightSense_Snapshot.md`)* | Paused / Archived |
 | **Maker Tools & Filament Guide** | 🛠️ / 🧰 | `https://github.com/Alchemical-3D/Maker-Tools` | Active |
 | **Brand Assets** | 🎨 | `https://github.com/Alchemical-3D/Brand` | Active |
 | **Extras (Calibration Cubes)** | 🧊 | `https://github.com/Alchemical-3D/Extras` | Active |
-| **Alchemical-3D Web Docs** | 🌐 | `https://github.com/Alchemical-3D/alchemical-3d.github.io` | Active |
+| **Alchemical-3D Web Docs** | 🌐 | `https://github.com/Alchemical-3D/alchemical-3d.github.io` (`https://alchemical3d.net` primary; `.com`/`.org` HTTPS `301`) | Active |
 | **Organization Profile** | 🏛️ | `https://github.com/Alchemical-3D/.github` | Active |
 
 ---
@@ -67,7 +69,9 @@ Always use the full canonical repository URLs below (never use legacy short path
 - **Ko-fi Support Page**: `https://ko-fi.com/alchemical3d`
 - **Ko-fi Badge Image**: `https://ko-fi.com/img/githubbutton_sm.svg`
 - **Printables Profile**: `https://www.printables.com/@Alchemical3D_390617`
-- **Twitter / X**: `https://twitter.com/Alchemical3D`
+- **X (formerly Twitter)**: `https://x.com/Alchemical3D`
+- **Reddit Community**: `https://www.reddit.com/r/Alchemical3D/`
+- **Reddit Official Account**: `https://www.reddit.com/user/alchemical3d/`
 - **Organization Email**: `we@alchemical3d.net`
 - **Technical Writing / Partner Contact Email**: `orin@alchemical3d.net`
 - **Standard Hardware License**: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (`CC BY-NC-SA 4.0`).

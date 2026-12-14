@@ -2,7 +2,7 @@
 title: "Workspace Dual-Account Gmail MCP & Non-Visible Inbox Safety Standard"
 entity: "Orin_Workstation"
 compartment: "private"
-last_synced: "2026-11-11"
+last_synced: "2026-12-13"
 ---
 
 # 📬 Workspace Dual-Account Gmail MCP & Non-Visible Inbox Safety Standard
@@ -15,7 +15,7 @@ Referenced by [`Standards_Index.md`](Standards_Index.md) and enforced by `/home/
 
 - **MCP Server Path**: `/home/orin/Projects/Engineering/scripts/gmail_mcp/gmail_mcp_server.py`
 - **Isolated Virtualenv**: `/home/orin/.local/share/agy-gmail/venv/bin/python`
-- **Registered MCP Config**: `/home/orin/.gemini/config/mcp_config.json` (`ServerName: "gmail"`)
+- **Registered MCP Server**: Antigravity MCP (`ServerName: "gmail"`; schemas under `~/.gemini/antigravity-cli/mcp/gmail/`)
 - **Account Partitioning (`~/.config/agy-gmail/`, `0700` dir / `0600` non-symlink tokens)**:
   1. **`personal`** $\rightarrow$ `orleacock@gmail.com` (`~/.config/agy-gmail/token_personal.json`)
      - Verified Send-As Aliases: `["orleacock@gmail.com"]`

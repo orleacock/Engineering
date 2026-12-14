@@ -3,12 +3,12 @@ project: "Homunculus"
 entity: "Alchemical-3D"
 compartment: "cleanroom"
 project_type: "software"
-status: "r1.1.0 (Engine-vs-Data Separation, FTS5+Nomic Dynamic Memory, Session Handoff, /problem-solve, MCP Server, CoreGuard & Modular Packs)"
+status: "r1.1.2 (Engine-vs-Data Separation, FTS5+Nomic Dynamic Memory, Session Handoff, Track A+B Context Efficiency, Commands Guide, /problem-solve, MCP Server, CoreGuard & Modular Packs)"
 local_path: "/home/orin/Projects/Alchemical3D/Homunculus"
-repo_head_sha: "9710dacbe2c5"
-tree_hash: "b485bbcdc685"
+repo_head_sha: "a9ce5e7975bc"
+tree_hash: "d1d6ecb8ad46"
 task_umbrella: "../../Tasks/Alchemical-3D_Tasks.md"
-last_synced: "2026-12-07"
+last_synced: "2026-12-13"
 ---
 
 ## 🧭 Homunculus Companion Notes & Project Navigation
@@ -35,7 +35,7 @@ Part of [`README.md`](../../README.md)
   - **Protected Engine (`CoreGuard`):** Installed plugin runtime under `~/.gemini/config/plugins/homunculus` is locked read-only (`0444`) and guarded by `PreToolUse` `homunculus hook`. Upgrades run strictly through single, unchained invocations of `scripts/install.py` (`install.sh` / `install.ps1`).
   - **Writable Dynamic Memory (`<memory_root>/`):** 100% writable Git-backed Markdown (Headless or Obsidian Vault mode) indexed automatically into a disposable SQLite FTS5 cache (`.cache/memory_fts.db`) with opt-in local embeddings and 3-state gravity (`pinned`, `active`, `archived`).
 - **4-Tool MCP Server (`homunculus_homunculus`):**
-  - `homunculus_memory` (`kickstart`, `preflight`, `recall`, `add`, `set_status`, `handoff`, `sync_tree`, `audit`, `promote_principle`, `migrate`, `init`, `init_project`)
+  - `homunculus_memory` (`kickstart`, `preflight`, `recall`, `add`, `set_status`, `handoff`, `list_handoffs`, `sync_tree`, `audit`, `promote_principle`, `migrate`, `init`, `init_project`)
   - `homunculus_verify` (deterministic quantitative/dimensional `[CALC]` & citation verification -> `VRF-<12hex>`)
   - `homunculus_audit` (`boundary_staged`, `boundary_worktree`, `boundary_paths`, `portability`, `memory_hygiene`, `repo_docs`)
   - `homunculus_sandbox` (cross-OS Copy-on-Write `bwrap`/APFS/`copytree` isolated validation bench)
@@ -52,7 +52,7 @@ Part of [`README.md`](../../README.md)
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: Homunculus | HEAD SHA: 9710dacbe2c5 | Tree Hash: b485bbcdc685
+Repository: Homunculus | HEAD SHA: a9ce5e7975bc | Tree Hash: d1d6ecb8ad46
   .github/
   .github/workflows/
   .github/workflows/ci.yml
@@ -62,10 +62,11 @@ Repository: Homunculus | HEAD SHA: 9710dacbe2c5 | Tree Hash: b485bbcdc685
   CHANGELOG.md
   HOMUNCULUS_START_HERE.md
   HOMUNCULUS_UPDATE.md
-  LICENSE.md
+  LICENSE
   MANIFEST.in
   README.md
   docs/
+  docs/Commands_and_Reference_Guide.md
   docs/FAQ.md
   docs/Memory_and_Obsidian_Guide.md
   docs/Quick_Start_and_Setup_Guide.md
@@ -222,6 +223,7 @@ Repository: Homunculus | HEAD SHA: 9710dacbe2c5 | Tree Hash: b485bbcdc685
   tests/
   tests/.gitkeep
   tests/test_problem_solve.py
+  tests/test_v2_context_efficiency.py
   tests/test_v2_phase1_core_guard.py
   tests/test_v2_phase2_memory.py
   tests/test_v2_phase3_engines_mcp.py

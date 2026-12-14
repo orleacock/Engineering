@@ -4,12 +4,12 @@ entity: "Alchemical-3D"
 compartment: "cleanroom"
 telemetry_domain: "software"
 local_path: "/home/orin/Projects/Alchemical3D/Homunculus"
-last_synced: "2026-12-07"
+last_synced: "2026-12-13"
 ---
 
 # Homunculus — Software, CLI & MCP Telemetry (`_Software.md`)
 
-> **Authoritative Software Truth Ledger**: Indexed by `homunculus_memory` FTS5 and verified by `homunculus_verify` for `Homunculus` (`r1.1.0`, `entity: Alchemical-3D`).
+> **Authoritative Software Truth Ledger**: Indexed by `homunculus_memory` FTS5 and verified by `homunculus_verify` for `Homunculus` (`r1.1.2`, `entity: Alchemical-3D`).
 
 ---
 
@@ -17,17 +17,17 @@ last_synced: "2026-12-07"
 
 | Module Path | Role | Line Count |
 | :--- | :--- | :---: |
-| `homunculus/__init__.py` | Package version (`1.1.0` / `r1.1.0`) & metadata | `4` |
-| `homunculus/__main__.py` | Unified CLI (`status`, `memory`, `verify`, `audit`, `sandbox`, `hook`, `mcp`) | `324` |
+| `homunculus/__init__.py` | Package version (`1.1.2` / `r1.1.2`) & metadata | `4` |
+| `homunculus/__main__.py` | Unified CLI (`status`, `memory`, `verify`, `audit`, `sandbox`, `hook`, `mcp`; `DEFAULT_CHAR_BUDGET=8000`, `--compact`, `--limit`) | `336` |
 | `homunculus/config.py` | Workspace `.homunculus.json` discovery, `safe_cwd()`, pack registry (`VALID_PACKS`, `PACK_SKILLS`) | `201` |
 | `homunculus/_shell.py` | Cross-OS shell tokenization, UTF-8 stdio & Windows path helpers | `111` |
-| `homunculus/hook.py` | `SessionStart`/`PreInvocation` banner & `PreToolUse` CoreGuard protecting installed read-only plugin runtime | `780` |
-| `homunculus/mcp_stdio.py` | Pure-stdlib JSON-RPC stdio MCP server (`homunculus_memory`, `homunculus_verify`, `homunculus_audit`, `homunculus_sandbox`) + standalone `initialize.instructions` | `512` |
+| `homunculus/hook.py` | `SessionStart`/`PreInvocation` banner, incremental JSONL context-pressure warning & post-compact `working_ledger.md` pointer, and `PreToolUse` CoreGuard | `981` |
+| `homunculus/mcp_stdio.py` | Pure-stdlib JSON-RPC stdio MCP server (`homunculus_memory`, `homunculus_verify`, `homunculus_audit`, `homunculus_sandbox`), workspace-less home `.homunculus.json` fallback & `initialize.instructions` | `534` |
 | `homunculus/_compat_paths.py` | Lightweight pure-stdlib shared helpers (frontmatter, flock, AST stdlib check, engine loader) | `343` |
 | `homunculus/_compat_gateway.py` | Pure-stdlib v2 compatibility facade for optional pack scripts (`upsert_hardware_manifest`, `get_context_pack`, `promote_document`) | `314` |
-| `homunculus/memory/store.py` | Writable Markdown vault CRUD, 3-state gravity (`pinned`/`active`/`archived`), dated `Handoffs/`, `promote_principle` | `1,131` |
+| `homunculus/memory/store.py` | Writable Markdown vault CRUD, 3-state gravity (`pinned`/`active`/`archived`), dated `Handoffs/` with normalized `summary` & `limit`, `promote_principle` | `1,155` |
 | `homunculus/memory/fts_index.py` | Automatic SQLite FTS5 indexer (`.cache/memory_fts.db`) | `399` |
-| `homunculus/memory/recall.py` | Entity-isolated `kickstart` (dated handoffs, forking, drift, `pinned_index`), `preflight`, gravity-weighted `recall`, & `ledger_memory_line` | `594` |
+| `homunculus/memory/recall.py` | Entity-isolated `kickstart`, `preflight`, shelf-aware `1200`/`900` Markdown-safe truncation, `overflow_index` (`K=6`), `compact=True` mode & `ledger_memory_line` | `768` |
 | `homunculus/memory/embeddings.py` | Opt-in local OpenAI-compatible embeddings reranker (Nomic prefixes, RRF, fail-fast) | `234` |
 | `homunculus/memory/hygiene.py` | Non-blocking vault hygiene audit (`Projects/` + `Handoffs/`) | `195` |
 | `homunculus/memory/migrate.py` | Non-destructive v0.3.8 -> r1.x migration (unlocks `0444`, archives legacy seals) | `158` |
@@ -37,8 +37,8 @@ last_synced: "2026-12-07"
 | `homunculus/safety/portability.py` + `_portability_engine.py` | Zero-PII & zero-pip AST portability auditor | `15` + `408` |
 | `homunculus/sandbox/runner.py` + `_runner_engine.py` | Cross-OS Copy-on-Write (`bwrap`/APFS/`copytree`) validation sandbox | `100` + `2,183` |
 | `homunculus/packs/__init__.py` | Lazy loader & isolated subprocess runner (`run_repo_docs_audit`) for optional skill packs | `92` |
-| `scripts/install.py` + `install.sh` / `install.ps1` | Cross-OS atomic installer (`rules/AGENTS.md`, Claude `~/.claude/rules/homunculus.md`, Cursor `.mdc`, Generic `AGENTS.md`, `--inspect`, `--sync-installed`, `--uninstall`) | `1,124` |
-| `scripts/check_docs_drift.py` | Release metadata, `server.json`, and superseded-token drift guard | `105` |
+| `scripts/install.py` + `install.sh` / `install.ps1` | Cross-OS atomic installer (`rules/AGENTS.md`, Claude `~/.claude/rules/homunculus.md`, Cursor `.mdc`, Generic `AGENTS.md`, `--inspect`, `--sync-installed`, `--uninstall`) | `1,143` |
+| `scripts/check_docs_drift.py` | Release metadata, `server.json`, superseded-token & live `Commands_and_Reference_Guide.md` command/action/flag/pack parity guard | `185` |
 
 ---
 
@@ -56,7 +56,7 @@ last_synced: "2026-12-07"
 
 ---
 
-## 3. Unit Test Suite (`tests/` — `9` suites, `65` tests)
+## 3. Unit Test Suite (`tests/` — `10` suites, `77` tests)
 
 | Test File | Scope |
 | :--- | :--- |
@@ -69,3 +69,4 @@ last_synced: "2026-12-07"
 | `tests/test_v2_phase7_install_safety.py` | Fail-closed install/uninstall target guards, symlink safety, non-destructive workspace rule preservation |
 | `tests/test_wave22_handoff_and_verify.py` | `handoff` `body_file` parity, `>4 KB` audit spill bundles, PEP 515 & warning-synonym verification |
 | `tests/test_problem_solve.py` | `/problem-solve` context seed, parallel CoW sandbox eval, diff-masking red-team & verified Decisions graduation |
+| `tests/test_v2_context_efficiency.py` | Track A + B recall truncation safety, `overflow_index`, `compact=True`, workspace-less `~/.homunculus.json` fallback, `list_handoffs` `summary`/`limit`, incremental JSONL context-pressure & post-compact `working_ledger.md` hooks |

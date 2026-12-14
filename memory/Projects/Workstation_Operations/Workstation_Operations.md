@@ -4,10 +4,10 @@ entity: "Orin_Workstation"
 compartment: "private"
 project_type: "software"
 status: "active"
-local_path: "../scripts"
-repo_head_sha: "4416485"
+local_path: "/home/orin/Projects/Engineering/scripts"
+repo_head_sha: "4aeb19a1a72a"
 task_umbrella: "../../Tasks/Orin_Workstation_Tasks.md"
-last_synced: "2026-12-04"
+last_synced: "2026-12-13"
 ---
 
 # Workstation_Operations — Project Hub Dossier
@@ -33,7 +33,7 @@ last_synced: "2026-12-04"
 ## 2. Executive Architecture & Active Workstation Tooling
 
 - **Core Objective**: Workstation bootstrap automation (`bootstrap_workstation.sh`), multi-compartment Git pre-commit/pre-push firewall hooks (`git_pre_commit_boundary.sh`, `pre_push_engineering_guard.sh`), parent & home umbrella config sync (`umbrella_configs/{Projects,Home}.homunculus.json`), local LLM benchmark/model database (`model_db.py`), Dual-Account Gmail MCP server (`gmail_mcp/gmail_mcp_server.py`), and Antigravity plugin deployment for **Homunculus v2** (`../../Alchemical3D/Homunculus` -> `~/.gemini/config/plugins/homunculus/`) and **Apprentice** (`../../Alchemical3D/Apprentice` -> `~/.gemini/config/plugins/apprentice/`).
-- **Primary Repository Path**: `../scripts`
+- **Primary Repository Path**: `/home/orin/Projects/Engineering/scripts`
 - **Verified Key Parameters**:
   - **Workstation Bootstrap**: `bootstrap_workstation.sh` deploys Homunculus v2 via `Alchemical3D/Homunculus/scripts/install.py --client antigravity --packs all` and Apprentice via `Alchemical3D/Apprentice/scripts/install.py --client antigravity`, preserves the workstation-local `gmail-workspace-assistant` skill symlink, registers `memory/` in `~/.config/obsidian/obsidian.json`, syncs `/home/orin/Projects/{.homunculus.json,.geminiignore}` + `/home/orin/.homunculus.json`, and wires `.git/hooks/{pre-commit,pre-push}` across `/home/orin/Projects/Engineering` and `/home/orin/Projects/Alchemical3D/*`.
   - **Multi-Compartment Boundary Guard**: `git_pre_commit_boundary.sh` and `pre_push_engineering_guard.sh` execute Homunculus v2 `homunculus.safety.scan_staged` / `scan_push_stdin` live prior to every commit and push across `private`, `public`, and `cleanroom` compartments, paired with directory-scoped Git identities (`~/.gitconfig` `[includeIf]`) and SSH host aliases (`github-orleacock` vs `github-alchemical`).
@@ -57,7 +57,7 @@ last_synced: "2026-12-04"
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: scripts | HEAD SHA: 44164851ae75 | Tree Hash: ee0b972fff95
+Repository: scripts | HEAD SHA: 4aeb19a1a72a | Tree Hash: f767552df428
   bootstrap_workstation.sh
   git_pre_commit_boundary.sh
   gmail_mcp/
@@ -71,5 +71,6 @@ Repository: scripts | HEAD SHA: 44164851ae75 | Tree Hash: ee0b972fff95
   umbrella_configs/
   umbrella_configs/Home.homunculus.json
   umbrella_configs/Projects.homunculus.json
+  very_cold_storage.sh
 ```
 <!-- AUTO-TREE:END -->

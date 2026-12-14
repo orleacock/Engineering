@@ -42,7 +42,8 @@ Part of the [`README.md`](../../README.md) and project-scoped troubleshooting le
 - **Root Cause:** Top-side heat-set entry pushes a melt ridge into the lever swing plane; axial collet press force places the cantilevered upright arm in layer-delaminating bending shear; lower bracket ears are sized for axial pin alignment rather than prying loads.
 - **Verified Resolution & Permanent Guardrail:** Enforced as paramount `Mode B1` hazards in [`Pestle_Rotational_Bowden`](Pestle_Rotational_Bowden.md): press the lever pivot `M3x5x4mm` insert **from the bottom of `pestle_main_body.stl` strictly flush with the bottom face**, brace a wrench flat between the support-arm uprights against a table during `PC4-M6` press-fit, and compress the BMG thumbscrew spring directly against `[a]_pestle_lever.stl`.
 
-### `LL-PST-02` [TIER2] [TRAP] — Monolithic `README.md` Table-to-Step Drift
+### `LL-PST-02` [ARCHIVED] [TRAP] — Monolithic `README.md` Table-to-Step Drift
+- **Status Note (ARCHIVED — 2026-12-13):** Superseded: all 4 fastener/bearing conflicts were resolved in commit 7197d2b (0 open TBDs).
 - **Symptom / Trap:** Maintaining the BOM and 12-step assembly guide inside a single monolithic `README.md` without automated cross-checking allowed fastener head-styles (`SHCS` vs. `BHCS`) and insert/bearing counts (`7` vs. `6` heat-sets; `1` `F5-12M` 3-piece thrust bearing vs. Steps `10 & 12`) to drift between the table and steps.
 - **Root Cause:** Single-file manual editing prior to deterministic `homunculus_verify` and `audit_repo_docs.py` (Check `#7b` fastener-dodging gate).
 - **Verified Resolution & Permanent Guardrail:** Enforced in `doc-and-card-studio` (`4+1` modular split + Check `#7b`); the `4` unresolved fastener/bearing conflicts are quarantined in [`Pestle_Rotational_Bowden`](Pestle_Rotational_Bowden.md)'s `Open [TBD] Ledger` for resolution during the modular split.

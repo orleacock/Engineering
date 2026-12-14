@@ -66,7 +66,7 @@ Repository: Maker-Tools | HEAD SHA: 29641c5802f8 | Tree Hash: 9c7d9625f4e2
 
 ## 🔍 Provenance Status & Open [TBD] / [CONFLICT] Ledger
 > [!NOTE]
-> Figures inside this ledger are quarantined by `verify_claims.py` and are **not** treated as authorized source truth until resolved.
+> Figures inside this ledger are quarantined by `homunculus_verify` and are **not** treated as authorized source truth until resolved.
 
 - **Git & Provenance Baseline:** `main:clean` (`audit_repo_docs.py`: `0` load-bearing issues, `0` isolated warnings; `verify_claims.py --fail-on-tbd` receipt `VRF-076c174de9c5`, `282` supported claims across `README.md`, `Filament_Guide.md`, and `Tools_and_Hardware.md`).
 - **Open Quantitative `[TBD]` / `[CONFLICT]` Items:** `None` (`open_tbd_count: 0`).
@@ -85,7 +85,7 @@ Repository: Maker-Tools | HEAD SHA: 29641c5802f8 | Tree Hash: 9c7d9625f4e2
 - **Active Project State Ledger & Blockers**:
   - See `## 🔍 Provenance Status & Open [TBD] / [CONFLICT] Ledger` above and active tasks in [`Alchemical-3D_Tasks.md`](../../Tasks/Alchemical-3D_Tasks.md).
 - **Next Session Kickstart & Discussion Points**:
-  1. Run `python3 skills/project-memory/scripts/sync_memory.py --project Maker-Tools --kickstart` to verify repository provenance.
+  1. Run `homunculus_memory(action="kickstart", project="Maker-Tools")` to verify repository provenance.
   2. Review open tasks in [`Alchemical-3D_Tasks.md`](../../Tasks/Alchemical-3D_Tasks.md#Maker-Tools).
 <!-- SESSION-HANDOFF:END -->
 
@@ -94,7 +94,7 @@ Repository: Maker-Tools | HEAD SHA: 29641c5802f8 | Tree Hash: 9c7d9625f4e2
 ## 🔒 Quarantine Zone (Unverified Notes, Scratch Specs & Open `[TBD]`s)
 
 > [!WARNING]
-> **`[QUARANTINED — DO NOT CITE AS FACT]`**: Everything inside this section (and inside [`Quarantine/`](Quarantine/Quarantine_README.md)) is explicitly unverified holding data. Downstream documentation, BOMs, calculations, and `verify_claims.py` must **never** treat items in this section as verified ground truth until empirically verified.
+> **`[QUARANTINED — DO NOT CITE AS FACT]`**: Everything inside this section (and inside [`Quarantine/`](Quarantine/Quarantine_README.md)) is explicitly unverified holding data. Downstream documentation, BOMs, calculations, and `homunculus_verify` must **never** treat items in this section as verified ground truth until empirically verified.
 
 <!-- QUARANTINE-ZONE:START -->
 - `None` *(Polymer thermal data and tool catalog verified; place unverified notes here or in [`Quarantine/`](Quarantine/Quarantine_README.md) prior to verification.)*

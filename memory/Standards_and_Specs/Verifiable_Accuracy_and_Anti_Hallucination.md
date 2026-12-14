@@ -2,12 +2,12 @@
 title: "Verifiable Accuracy and Anti Hallucination"
 entity: "shared"
 compartment: "public"
-last_synced: "2026-12-04"
+last_synced: "2026-12-13"
 ---
 
 # 🛡️ Verifiable Engineering Accuracy & Anti-Hallucination Standard
 
-Part of the [`README.md`](../README.md), enforced globally by Homunculus v2 (`plugin/rules/homunculus.md`) and deterministically verified by `homunculus_verify` (`skills/core/claim-verification/SKILL.md` / `homunculus/claims/_engine.py`).
+Part of the [`README.md`](../README.md), enforced globally by Homunculus v2 (`plugin/rules/AGENTS.md`) and deterministically verified by `homunculus_verify` (`skills/core/claim-verification/SKILL.md` / `homunculus/claims/_engine.py`).
 
 > [!IMPORTANT]
 > **Domain-Agnostic Charter (`Accuracy > Efficiency`)**:
@@ -23,7 +23,7 @@ flowchart TD
     Src["Candidate Sources (Specs, BOMs, Telemetry, Configs, Existing Docs)"] --> Prov{"Source Provenance Gate"}
     Prov -->|"Self-Referential Target"| Block["Hard Halt: [EXTRACTION BLOCKED — ABORTED] (#FB4934)"]
     Prov -->|"Dirty / AI-Authored / Suspect"| Triage["Alert User: Skip Source OR Parallel Truth-Separation Audit (#FE8019)"]
-    Triage --> Rule["Layer 1: Global Rule homunculus.md (#FABD2F)"]
+    Triage --> Rule["Layer 1: Global Rule AGENTS.md (#FABD2F)"]
     Prov -->|"Tier 1 Primary Ground Truth"| Rule
     Rule -->|"Blocked / Timeout"| Block
     Rule -->|"Tier A: Load-Bearing Gap"| EarlyHalt["Pre-Cascade Escalation to User (#FE8019)"]

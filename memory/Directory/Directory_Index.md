@@ -1,70 +1,13 @@
 ---
 title: "Memory & Workspace Directory Index"
 type: "directory-index"
-tree_hash: "1b57f5db70bb"
-last_synced: "2026-12-04"
+last_synced: "2026-12-13"
 ---
 
-# 🗂️ Engineering Memory — Directory Lookup Hub (`Directory/`)
+# Engineering Memory — Directory Index
 
-> **Visual Vault & Repository Map (Homunculus v2)**: Open [`Directory_Index.md`](Directory_Index.md) or the active entity's `<Entity>_Directory.md` in Obsidian or on Turn 1 to see every tracked vault note and repository file without blind `ls`/`find` probes. Indexed automatically by `homunculus_memory` FTS5.
-
-- **Memory Hub**: [`README.md`](../README.md) | **Global Standards**: [`Standards_Index.md`](../Standards_and_Specs/Standards_Index.md)
-
----
-
-## 1. Shared `<memory_root>/` Visual Directory Tree
-
-```text
-+------------------------------------------------------------+
-            --- DIRECTORY STRUCTURE ---
-+------------------------------------------------------------+
-
-./
-├── Diagrams/
-│   ├── NEA_v2_Copilot_Execution_Flowchart.md
-│   ├── NEA_v2_Copilot_Execution_Flowchart.svg
-│   └── Project_Ecosystem_Map.canvas
-├── Directory/
-│   └── Directory_Index.md
-├── Host_Runtime/
-│   ├── Pages/
-│   └── Host_Runtime_Lessons.md
-├── Principles/
-│   └── Engineering_Principles.md
-├── Profile/
-│   └── Decision_Profile.md
-├── Standards_and_Specs/
-│   ├── Alchemical_Ecosystem_Links_and_Brand.md
-│   ├── Alchemical_Style_and_Voice_Guide.md
-│   ├── Author_Voice_and_Cadence.md
-│   ├── Author_Voice_Cadence_Telemetry_Report.md
-│   ├── Author_Voice_Verbatim_Exemplars.md
-│   ├── Fasteners_and_Inserts.md
-│   ├── Governance_and_Constraint_Architecture.md
-│   ├── Image_and_Style_Rules.md
-│   ├── Standards_Index.md
-│   ├── Verifiable_Accuracy_and_Anti_Hallucination.md
-│   └── Workspace_Gmail_MCP_Standard.md
-├── Templates/
-│   └── Color_Palettes/
-│       ├── Alchemical3D_Color_Template.md
-│       ├── Alchemical3D_Light_Color_Template.md
-│       ├── Gruvbox_Local_Color_Template.md
-│       └── NetCom_Corporate_Color_Template.md
-├── AGENTS.md
-└── README.md
-+------------------------------------------------------------+
-```
-
----
-
-## 2. Entity-Isolated Directory Trees (`Multi-Customer Firewall`)
-
-> **Containment Rule**: Only open the `<Entity>_Directory.md` file matching the active task's `entity:` scope.
-
-| Entity Scope | Compartment | Projects Indexed | Entity Directory Map | Task Umbrella |
+| Entity Scope | Compartment | Projects | Entity Directory | Task Umbrella |
 | :--- | :--- | :---: | :--- | :--- |
-| `Alchemical-3D` | `cleanroom` | `11` | [`Alchemical-3D_Directory.md`](Alchemical-3D_Directory.md) | [`Alchemical-3D_Tasks.md`](../Tasks/Alchemical-3D_Tasks.md) |
+| `Alchemical-3D` | `public` | `11` | [`Alchemical-3D_Directory.md`](Alchemical-3D_Directory.md) | [`Alchemical-3D_Tasks.md`](../Tasks/Alchemical-3D_Tasks.md) |
 | `NetCom` | `private` | `1` | [`NetCom_Directory.md`](NetCom_Directory.md) | [`NetCom_Tasks.md`](../Tasks/NetCom_Tasks.md) |
 | `Orin_Workstation` | `private` | `1` | [`Orin_Workstation_Directory.md`](Orin_Workstation_Directory.md) | [`Orin_Workstation_Tasks.md`](../Tasks/Orin_Workstation_Tasks.md) |
