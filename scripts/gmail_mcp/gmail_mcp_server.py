@@ -41,6 +41,7 @@ from pathlib import Path
 import re
 import stat
 import sys
+import threading
 from typing import Any, Literal
 from urllib.parse import quote
 
@@ -55,6 +56,9 @@ SCOPES: list[str] = [
     "https://www.googleapis.com/auth/gmail.compose",
 ]
 ALLOWED_SCOPE_SET: frozenset[str] = frozenset(SCOPES)
+READ_NUM_RETRIES: int = 3
+_CRED_LOCK = threading.Lock()
+_THREAD_LOCAL = threading.local()
 
 ACCOUNT_SPECS: dict[str, dict[str, Any]] = {
     "personal": {
@@ -275,8 +279,33 @@ def load_credentials(account: str) -> Credentials:
 
 
 def get_gmail_service(account: str) -> Any:
-    creds = load_credentials(account)
-    return build("gmail", "v1", credentials=creds, cache_discovery=False)
+    spec = validate_account_key(account)
+    token_path = get_config_dir() / spec["token_filename"]
+    if not token_path.is_symlink() and not token_path.exists():
+        raise RuntimeError(
+            f"Account {account!r} ({spec['expected_email']}) is not authenticated yet. "
+            f"Run: {sys.executable} {Path(__file__).resolve()} --auth {account}"
+        )
+    verify_secret_file_security(token_path)
+    mtime_ns = os.lstat(token_path).st_mtime_ns
+
+    cache: dict[str, tuple[int, Credentials, Any]] = getattr(_THREAD_LOCAL, "gmail_services", None)
+    if cache is None:
+        cache = {}
+        _THREAD_LOCAL.gmail_services = cache
+
+    cached = cache.get(account)
+    if cached is not None:
+        cached_mtime_ns, cached_creds, cached_svc = cached
+        if cached_mtime_ns == mtime_ns and cached_creds.valid:
+            return cached_svc
+
+    with _CRED_LOCK:
+        creds = load_credentials(account)
+        fresh_mtime_ns = os.lstat(token_path).st_mtime_ns
+    svc = build("gmail", "v1", credentials=creds, cache_discovery=False)
+    cache[account] = (fresh_mtime_ns, creds, svc)
+    return svc
 
 
 class _HTMLTextExtractor(HTMLParser):
@@ -460,7 +489,7 @@ def validate_from_address(
 
 
 def fetch_verified_send_as_set(svc: Any) -> set[str]:
-    entries = svc.users().settings().sendAs().list(userId="me").execute().get("sendAs", []) or []
+    entries = svc.users().settings().sendAs().list(userId="me").execute(num_retries=READ_NUM_RETRIES).get("sendAs", []) or []
     allowed: set[str] = set()
     for item in entries:
         email_addr = (item.get("sendAsEmail") or "").strip().lower()
@@ -611,27 +640,33 @@ def gmail_status() -> dict[str, Any]:
         if entry["token_present"]:
             try:
                 svc = get_gmail_service(key)
-                prof = svc.users().getProfile(userId="me").execute()
+                prof = svc.users().getProfile(userId="me").execute(num_retries=READ_NUM_RETRIES)
                 entry["authenticated_email"] = prof.get("emailAddress")
                 entry["messages_total"] = prof.get("messagesTotal")
                 entry["threads_total"] = prof.get("threadsTotal")
                 entry["ready"] = prof.get("emailAddress", "").lower() == spec["expected_email"].lower()
 
-                visibility: dict[str, Any] = {}
-                for lid in radar_labels:
-                    try:
-                        lb = svc.users().labels().get(userId="me", id=lid).execute()
-                        visibility[lid] = {
-                            "messages_total": lb.get("messagesTotal", 0),
-                            "messages_unread": lb.get("messagesUnread", 0),
+                visibility: dict[str, Any] = {lid: None for lid in radar_labels}
+
+                def _on_label(req_id: str, resp: Any, exc: Any) -> None:
+                    if exc is None and isinstance(resp, dict):
+                        visibility[req_id] = {
+                            "messages_total": resp.get("messagesTotal", 0),
+                            "messages_unread": resp.get("messagesUnread", 0),
                         }
-                    except Exception:
-                        visibility[lid] = None
+                    else:
+                        visibility[req_id] = None
+
+                label_batch = svc.new_batch_http_request(callback=_on_label)
+                for lid in radar_labels:
+                    label_batch.add(svc.users().labels().get(userId="me", id=lid), request_id=lid)
+                label_batch.execute()
+
                 skipped = (
                     svc.users()
                     .messages()
                     .list(userId="me", q="is:unread -in:inbox -in:spam -in:trash", maxResults=5)
-                    .execute()
+                    .execute(num_retries=READ_NUM_RETRIES)
                 )
                 visibility["unread_outside_inbox_estimate"] = skipped.get("resultSizeEstimate", 0)
                 entry["visibility_radar"] = visibility
@@ -669,35 +704,54 @@ def gmail_search_messages(
     if clean_pt:
         list_kwargs["pageToken"] = clean_pt
 
-    resp = svc.users().messages().list(**list_kwargs).execute()
+    resp = svc.users().messages().list(**list_kwargs).execute(num_retries=READ_NUM_RETRIES)
     items = resp.get("messages", []) or []
     results: list[dict[str, Any]] = []
-    for stub in items:
-        msg = (
-            svc.users()
-            .messages()
-            .get(
-                userId="me",
-                id=stub["id"],
-                format="metadata",
-                metadataHeaders=["Date", "From", "To", "Cc", "Subject"],
+    if items:
+        fetched_msgs: dict[int, dict[str, Any]] = {}
+        batch_errors: list[Exception] = []
+
+        def _on_msg(req_id: str, msg_resp: Any, exc: Any) -> None:
+            if exc is not None:
+                batch_errors.append(exc)
+            elif isinstance(msg_resp, dict):
+                fetched_msgs[int(req_id)] = msg_resp
+
+        msg_batch = svc.new_batch_http_request(callback=_on_msg)
+        for idx, stub in enumerate(items):
+            msg_batch.add(
+                svc.users()
+                .messages()
+                .get(
+                    userId="me",
+                    id=stub["id"],
+                    format="metadata",
+                    metadataHeaders=["Date", "From", "To", "Cc", "Subject"],
+                ),
+                request_id=str(idx),
             )
-            .execute()
-        )
-        hdrs = _extract_headers(msg.get("payload") or {})
-        results.append(
-            {
-                "id": msg.get("id"),
-                "thread_id": msg.get("threadId"),
-                "date": hdrs.get("date", ""),
-                "from": hdrs.get("from", ""),
-                "to": hdrs.get("to", ""),
-                "cc": hdrs.get("cc", ""),
-                "subject": hdrs.get("subject", ""),
-                "snippet": msg.get("snippet", ""),
-                "labels": msg.get("labelIds", []),
-            }
-        )
+        msg_batch.execute()
+        if batch_errors:
+            raise batch_errors[0]
+
+        for idx in range(len(items)):
+            msg = fetched_msgs.get(idx)
+            if msg is None:
+                continue
+            hdrs = _extract_headers(msg.get("payload") or {})
+            results.append(
+                {
+                    "id": msg.get("id"),
+                    "thread_id": msg.get("threadId"),
+                    "date": hdrs.get("date", ""),
+                    "from": hdrs.get("from", ""),
+                    "to": hdrs.get("to", ""),
+                    "cc": hdrs.get("cc", ""),
+                    "subject": hdrs.get("subject", ""),
+                    "snippet": msg.get("snippet", ""),
+                    "labels": msg.get("labelIds", []),
+                }
+            )
 
     next_token = resp.get("nextPageToken", "")
     out: dict[str, Any] = {
@@ -722,7 +776,7 @@ def gmail_search_messages(
                 svc.users()
                 .messages()
                 .list(userId="me", q=f"({broad_query}) -in:inbox", includeSpamTrash=False, maxResults=5)
-                .execute()
+                .execute(num_retries=READ_NUM_RETRIES)
             )
             outside_hits = len(archive_probe.get("messages", []) or [])
             out["hidden_outside_inbox_matches"] = outside_hits
@@ -741,7 +795,7 @@ def gmail_search_messages(
                     includeSpamTrash=True,
                     maxResults=5,
                 )
-                .execute()
+                .execute(num_retries=READ_NUM_RETRIES)
             )
             hidden_hits = len(spam_probe.get("messages", []) or [])
             out["hidden_spam_or_trash_matches"] = hidden_hits
@@ -764,30 +818,50 @@ def gmail_list_drafts(
     spec = validate_account_key(account)
     svc = get_gmail_service(account)
     capped = max(1, min(int(max_results), 50))
-    resp = svc.users().drafts().list(userId="me", maxResults=capped).execute()
+    resp = svc.users().drafts().list(userId="me", maxResults=capped).execute(num_retries=READ_NUM_RETRIES)
     draft_stubs = resp.get("drafts", []) or []
     drafts_out: list[dict[str, Any]] = []
-    for stub in draft_stubs:
-        did = stub.get("id", "")
-        detail = svc.users().drafts().get(userId="me", id=did, format="metadata").execute()
-        msg = detail.get("message") or {}
-        hdrs = _extract_headers(msg.get("payload") or {})
-        mid = msg.get("id", "")
-        tid = msg.get("threadId", "")
-        urls = build_gmail_web_urls(spec["expected_email"], thread_id=tid, draft_message_id=mid)
-        drafts_out.append(
-            {
-                "draft_id": did,
-                "message_id": mid,
-                "thread_id": tid,
-                "date": hdrs.get("date", ""),
-                "from": hdrs.get("from", ""),
-                "to": hdrs.get("to", ""),
-                "subject": hdrs.get("subject", ""),
-                "snippet": msg.get("snippet", ""),
-                "gmail_web_urls": urls,
-            }
-        )
+    if draft_stubs:
+        fetched_drafts: dict[int, dict[str, Any]] = {}
+        draft_errors: list[Exception] = []
+
+        def _on_draft(req_id: str, draft_resp: Any, exc: Any) -> None:
+            if exc is not None:
+                draft_errors.append(exc)
+            elif isinstance(draft_resp, dict):
+                fetched_drafts[int(req_id)] = draft_resp
+
+        draft_batch = svc.new_batch_http_request(callback=_on_draft)
+        for idx, stub in enumerate(draft_stubs):
+            did = stub.get("id", "")
+            draft_batch.add(svc.users().drafts().get(userId="me", id=did, format="metadata"), request_id=str(idx))
+        draft_batch.execute()
+        if draft_errors:
+            raise draft_errors[0]
+
+        for idx, stub in enumerate(draft_stubs):
+            detail = fetched_drafts.get(idx)
+            if detail is None:
+                continue
+            did = stub.get("id", "")
+            msg = detail.get("message") or {}
+            hdrs = _extract_headers(msg.get("payload") or {})
+            mid = msg.get("id", "")
+            tid = msg.get("threadId", "")
+            urls = build_gmail_web_urls(spec["expected_email"], thread_id=tid, draft_message_id=mid)
+            drafts_out.append(
+                {
+                    "draft_id": did,
+                    "message_id": mid,
+                    "thread_id": tid,
+                    "date": hdrs.get("date", ""),
+                    "from": hdrs.get("from", ""),
+                    "to": hdrs.get("to", ""),
+                    "subject": hdrs.get("subject", ""),
+                    "snippet": msg.get("snippet", ""),
+                    "gmail_web_urls": urls,
+                }
+            )
     return {
         "account": account,
         "count": len(drafts_out),
@@ -805,7 +879,7 @@ def gmail_get_thread(
     spec = validate_account_key(account)
     clean_tid = validate_gmail_resource_id(thread_id, "thread_id")
     svc = get_gmail_service(account)
-    thread = svc.users().threads().get(userId="me", id=clean_tid, format="full").execute()
+    thread = svc.users().threads().get(userId="me", id=clean_tid, format="full").execute(num_retries=READ_NUM_RETRIES)
     messages_out: list[dict[str, Any]] = []
     char_cap = max(500, min(int(max_body_chars), 50000))
     for msg in thread.get("messages", []) or []:
@@ -860,7 +934,7 @@ def gmail_save_attachment(
         .messages()
         .attachments()
         .get(userId="me", messageId=clean_mid, id=clean_aid)
-        .execute()
+        .execute(num_retries=READ_NUM_RETRIES)
     )
     raw_bytes = _decode_b64url(att.get("data", ""))
     fd = os.open(str(dest), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
@@ -906,7 +980,7 @@ def gmail_create_draft(
                 format="metadata",
                 metadataHeaders=["Message-ID", "References", "Subject"],
             )
-            .execute()
+            .execute(num_retries=READ_NUM_RETRIES)
         )
         thread_id = orig.get("threadId", "")
         orig_labels = set(orig.get("labelIds") or [])
@@ -934,7 +1008,14 @@ def gmail_create_draft(
 
     existing_same_thread: list[str] = []
     if thread_id and not replace_draft_id.strip():
-        cur_drafts = svc.users().drafts().list(userId="me", maxResults=50).execute().get("drafts", []) or []
+        cur_drafts = (
+            svc.users()
+            .drafts()
+            .list(userId="me", maxResults=50)
+            .execute(num_retries=READ_NUM_RETRIES)
+            .get("drafts", [])
+            or []
+        )
         for dstub in cur_drafts:
             dmsg = dstub.get("message") or {}
             if dmsg.get("threadId") == thread_id and dstub.get("id"):
