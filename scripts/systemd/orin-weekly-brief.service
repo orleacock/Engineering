@@ -1,0 +1,7 @@
+[Unit]
+Description=Weekly Workstation + Homunculus Memory Cleanup Dry-Run Brief (0-GPU / 0 Cloud Quota)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -B %h/Projects/Engineering/scripts/daily_workstation_brief.py --weekly
+SuccessExitStatus=0 1

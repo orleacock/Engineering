@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Daily Workstation Health Brief at 07:30 local time
+
+[Timer]
+OnCalendar=*-*-* 07:30:00
+Persistent=true
+RandomizedDelaySec=2m
+
+[Install]
+WantedBy=timers.target
