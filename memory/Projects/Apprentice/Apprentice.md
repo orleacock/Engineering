@@ -3,15 +3,15 @@ project: "Apprentice"
 entity: "Alchemical-3D"
 compartment: "public"
 project_type: "software"
-status: "r1.2.0 + Core-5 proactive/security hardening on main (Wave 4 Tier L, 423/423 tests)"
+status: "r1.2.0 modular overhaul + P1/P5 root fixes verified on main (Wave 4 Tier L, 488/488 tests)"
 local_path: "/home/orin/Projects/Alchemical3D/Apprentice"
-repo_head_sha: "1e92f12fd48a"
-tree_hash: "41f04d0cda07"
+repo_head_sha: "43280bb48621"
+tree_hash: "b2cec322fd74"
 checkpoint_head_sha: "18ff541a1e39"
 checkpoint_tree_hash: "3ab2687b930f"
 checkpoint_worktree: "clean"
 task_umbrella: "../../Tasks/Alchemical-3D_Tasks.md"
-last_synced: "2026-12-15"
+last_synced: "2026-12-16"
 checkpoint_lessons_digest: "501a1c8a6e1b261d"
 ---
 
@@ -38,15 +38,15 @@ checkpoint_lessons_digest: "501a1c8a6e1b261d"
 
 ## 2. Executive Architecture & Locked Specifications
 
-- **Core Objective**: Portable, pure Python `3.10+` stdlib local LLM sidecar plugin (`r1.2.0` + Core-5 proactive/security hardening on `main @ 18ff541`, Wave `4` active) prioritizing `1. Reduce Quota Usage -> 2. Provide Accuracy Support -> 3. Help Models With Simple Tasks -> 4. Operate in Parallel (Agile-Sprint Architecture)` under `Accuracy & Truth > Simplicity = Portability > Efficiency > Speed` (`README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`).
+- **Core Objective**: Portable, pure Python `3.10+` stdlib local LLM sidecar plugin (`r1.2.0` modular overhaul + P1/P5 root fixes on `main @ 43280bb`, Wave `4` active) prioritizing `1. Reduce Quota Usage -> 2. Provide Accuracy Support -> 3. Help Models With Simple Tasks -> 4. Operate in Parallel (Agile-Sprint Architecture)` under `Accuracy & Truth > Simplicity = Portability > Efficiency > Speed` (`README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`).
 - **Primary Repository Path**: `../../Alchemical3D/Apprentice`
 - **Verified Key Parameters**:
   - **Mode 2 Dual-Axis Session Lifecycle (`plugin/rules/AGENTS.md`, `apprentice/hook.py`, `apprentice/hook_fastpath.py`, `apprentice/sprint.py`)**: `0-GPU` deterministic tools (`extract`, `outline`, `sieve`, `slice`, dir/glob `C08a` reads, `PostToolUse` `C02` auto-sieve, CPU `review`, `tests`, `validators`, `mode="auto"` 0-GPU routing) stay **ON from Turn 1 for all models** (`0` probes). Local GPU defaults to **`auto`** (`APPRENTICE_GPU_GATE=auto|ask|off`; invalid non-empty fails closed to `ask`): **ON Turn 1** for Mid-Deep hosts (`Neon`, `Carbon`, `Argon`, `Opus`, `Fable`), with automated Turn-1 (`_host_gate.json`) and mid-session `0-GPU` cut-off on Light/Fast/Orchestrator hosts (`Hydrogen`, `Haiku`, `Sonnet`, `Flash`, `Mini`, `Orchestrator`) unless `user_confirmed=True`.
   - **4 Orthogonal MCP Tools & Wave `4` Surface (`apprentice/capabilities.py`, `apprentice/mcp_stdio.py`, `apprentice/review_compound.py`)**: `apprentice_read`, `apprentice_draft`, `apprentice_review` (including compound `gpu+tests+validators` `C05`), and `apprentice_runtime` (`4` tools, `26` schema parameters), with Wave `4` Tier `L` (`deep=True, async_job=True`, `draft.large` `<= 130 L`, `tasks=[<= max_slots]`) live and deterministic rollback via `APPRENTICE_WAVE_OVERRIDE=0|1|2|3A|3B`.
   - **Self-Calibrating Loopback Backends & Tiers (`apprentice/backends.py`, `apprentice/backend_probes.py`, `apprentice/tiers/*`)**: Auto-discovers **llama.cpp** (`127.0.0.1:8080`, default headless backbone), **LM Studio** (`:1234`), **Ollama** (`:11434`), or `APPRENTICE_API_URL`, scaling dynamically across **0-GPU**, **Tier S** (`1` slot), **Tier M** (`2` slots), **Tier L** (`2–3` slots, Wave-4 `deep=True`), and `degraded_offload` fail-closed CPU fallback.
   - **Active Workstation Default Tier-L Model (`2026-12-13`, `LL-HOST-006` / `LL-HOST-007`)**: `swift-qwen4-35b-a3b-gsq-rco-iq3-s` on single-GPU 24 GiB Intel Arc Pro B60 (`llama-qwen4-apprentice.service`, `131,072` ctx, `2` slots, `full_vram`, `pp ~ 1,182.6 tok/s`, `tg ~ 79.78 tok/s`); optional on-demand Dual-GPU 3-slot (`llama-qwen4-dualgpu.service`) stays static. *(Historical `v5.0.0`/`r1.0.x` Tier-M daily defaults — `gemma-4-26B-A4B-it-UD-Q4_K_XL` on B60 / `UD-IQ3_S` on RX 9070 XT — retained in `Apprentice_Software.md` for longitudinal comparison.)*
-  - **Deterministic Grounding, Safety & Structural Ceilings (`apprentice/safety.py`, `apprentice/_text_safety.py`, `apprentice/grounding.py`, `apprentice/mcp_stdio.py`)**: Pure-Python `<1 ms` line-anchor/quote verifier, `<= 8,800 B` slim wire-envelope cap (`C04`), centralized secret/PEM/ANSI/BiDi redaction (`_text_safety.py`, `BL-01..06`), fail-closed `validators.json` (`C07`), loopback-only HTTP opener (`ProxyHandler({})` + `_NoRedirectHandler`), **`plugin/rules/AGENTS.md <= 800 B`** (`799 B`), **`plugin/skills/apprentice/SKILL.md <= 2,300 B`** (`2,295 B`), `31` prod modules (`17,945` LOC), and uniform `MIN_READ_FLOOR_BYTES = 4096`.
-  - **Immutable Baseline Benchmark Suite (`benchmarks/`)**: `benchmarks/benchmark_suite.py` + `benchmarks/compare_runs.py` + frozen `benchmarks/fixtures/` are SHA-256 locked by `benchmarks/BASELINE_SEAL.json` (`801fc4fc...`; `verify-seal` runs before every benchmark). **MUST NOT be edited without express user instructions for special circumstances.** Separate from `tests/` (`423/423` fast offline unit/security/rollback tests across `53` test files).
+  - **Deterministic Grounding, Safety & Structural Ceilings (`apprentice/safety.py`, `apprentice/_text_safety.py`, `apprentice/grounding.py`, `apprentice/mcp_stdio.py`)**: Pure-Python `<1 ms` line-anchor/quote verifier, `<= 8,800 B` slim wire-envelope cap (`C04`), centralized secret/PEM/ANSI/BiDi redaction (`_text_safety.py`, `BL-01..06`), fail-closed `validators.json` (`C07`), loopback-only HTTP opener (`ProxyHandler({})` + `_NoRedirectHandler`), **`plugin/rules/AGENTS.md <= 800 B`** (`772 B`), **`plugin/skills/apprentice/SKILL.md <= 2,300 B`** (`2,298 B`), `57` prod modules (`21,250` LOC), and uniform `MIN_READ_FLOOR_BYTES = 4096`.
+  - **Immutable Baseline Benchmark Suite (`benchmarks/`)**: `benchmarks/benchmark_suite.py` + `benchmarks/compare_runs.py` + frozen `benchmarks/fixtures/` are SHA-256 locked by `benchmarks/BASELINE_SEAL.json` (`801fc4fc...`; `verify-seal` runs before every benchmark). **MUST NOT be edited without express user instructions for special circumstances.** Separate from `tests/` (`488/488` fast offline unit/security/rollback tests across `59` test files).
 
 ---
 
@@ -55,11 +55,11 @@ checkpoint_lessons_digest: "501a1c8a6e1b261d"
 > **Turn-1 Cold-Resume Rule**: When resuming `Apprentice` after a break, verify `Checkpoint Provenance` against the live repository (`sync_memory.py --memory-root <memory_root> --project Apprentice --kickstart`), surface the **Where We Stopped** summary and **Next Session Kickstart & Discussion Points** to the user, and confirm alignment before mutating files. Overwrite this block in place at session wrap-up (`--save-handoff`; supports detailed `500–800+ word` stopping context and `Project State Ledger` snapshots without growing the file over time).
 
 <!-- SESSION-HANDOFF:START -->
-- **Updated:** `2026-12-14`
-- **HEAD SHA:** `18ff541a1e39`
-- **Summary:** Fixed 2 GFM alert/bold-header blank-line spacing hits (`docs/FAQ.md`, `docs/Quick_Start_and_Setup_Guide.md`) on top of the verified Core-5 proactive & security hardening wave (`b861192..48dd875`, Phases 1–6) and synced the local Antigravity plugin install (`in_sync: true`). Verified `423/423` offline tests PASS, `[BASELINE SEAL OK]`, `check_metrics_drift.py` PASS (`17` files), `boundary_worktree` `0` findings, `portability` `0/376` violations, and `audit_repo_docs.py` `0/17` issues.
+- **Updated:** `2026-12-16`
+- **HEAD SHA:** `43280bb48621`
+- **Summary:** Completed all 10 deep rework validation phases plus root-cause fixes for `S1_slim` facade re-export grounding (`5935669`), dynamic synthetic-secret fixture guidance (`1e92f12`), P5 unprobed Linux DRM sandbox guard, and P1 Pass-2 behavioral smoke self-heal (`43280bb`). Pushed `Apprentice @ 43280bb` to `origin/main` and synced the local Antigravity plugin (`in_sync: true`, `bundle_digest: 9d6d564f0362`). Verified `488/488` offline tests PASS on host (`46.44` s) & inside `bwrap` RO-root CoW (`SBX-20261216_083148-1ae5fed0`), `26`-vector B60 & Dual-GPU `3`-slot `regression_gate=PASS`, Test 8 live cloud E2E `-44.5%` billed `WTok5x` (`-50.8%` Neon), Test 10 `31`-min clean-room endurance soak (`100.0%` VRF across `235` samples), `20/20` live-B60 Repeat-RCA (`SIB1` `12/12`, forced blind heals `4/4` genuine @ `9.66` s avg), `[BASELINE SEAL OK]`, `check_metrics_drift.py` PASS (`20` files), `boundary_staged` `0` findings, and `portability` `0/447` violations.
 - **Next Steps:**
-- Decide whether to push `18ff541` to `origin/main` and cut the next public release (`PB-03`) or branch the next shippable module cleanly off `main`
+- Clean up local merged branch `refactor/apprentice-cleanup` (keeping `pre-cleanup-0dd03ac`), close/archive remaining informational `P2–P4` observations & workstation housekeeping, and execute `PB-03` release tag/package cut on explicit approval.
 <!-- SESSION-HANDOFF:END -->
 
 ---
@@ -68,7 +68,7 @@ checkpoint_lessons_digest: "501a1c8a6e1b261d"
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: Apprentice | HEAD SHA: 1e92f12fd48a | Tree Hash: 41f04d0cda07
+Repository: Apprentice | HEAD SHA: 43280bb48621 | Tree Hash: b2cec322fd74
   .gitattributes
   .github/
   .github/workflows/
@@ -211,6 +211,15 @@ Repository: Apprentice | HEAD SHA: 1e92f12fd48a | Tree Hash: 41f04d0cda07
   benchmarks/results/compare_post_d2d_rootfixes_gemma4_ud_iq3_s_vs_exp_f16_kv_49k_final_combined_f1d97f7_gemma4_ud_iq3_s/
   benchmarks/results/compare_post_d2d_rootfixes_gemma4_ud_iq3_s_vs_exp_f16_kv_49k_final_combined_f1d97f7_gemma4_ud_iq3_s/comparison_summary.json
   benchmarks/results/compare_post_d2d_rootfixes_gemma4_ud_iq3_s_vs_exp_f16_kv_49k_final_combined_f1d97f7_gemma4_ud_iq3_s/metrics_ledger.txt
+  benchmarks/results/compare_rework_1e92f12_dualgpu_vs_overlay_dualgpu/
+  benchmarks/results/compare_rework_1e92f12_dualgpu_vs_overlay_dualgpu/chart1_speed_wallclock_reasoning.png
+  benchmarks/results/compare_rework_1e92f12_dualgpu_vs_overlay_dualgpu/chart1_speed_wallclock_reasoning.svg
+  benchmarks/results/compare_rework_1e92f12_dualgpu_vs_overlay_dualgpu/chart2_efficiency_accuracy_comparison.png
+  benchmarks/results/compare_rework_1e92f12_dualgpu_vs_overlay_dualgpu/chart2_efficiency_accuracy_comparison.svg
+  benchmarks/results/compare_rework_1e92f12_dualgpu_vs_overlay_dualgpu/chart3_flat_relative_performance_scorecard.png
+  benchmarks/results/compare_rework_1e92f12_dualgpu_vs_overlay_dualgpu/chart3_flat_relative_performance_scorecard.svg
+  benchmarks/results/compare_rework_1e92f12_dualgpu_vs_overlay_dualgpu/comparison_summary.json
+  benchmarks/results/compare_rework_1e92f12_dualgpu_vs_overlay_dualgpu/metrics_ledger.txt
   benchmarks/results/compare_rework_23f4f56_vs_day1_9d9b1e7_b60_gemma4/
   benchmarks/results/compare_rework_23f4f56_vs_day1_9d9b1e7_b60_gemma4/chart1_speed_wallclock_reasoning.png
   benchmarks/results/compare_rework_23f4f56_vs_day1_9d9b1e7_b60_gemma4/chart1_speed_wallclock_reasoning.svg
@@ -410,15 +419,6 @@ Repository: Apprentice | HEAD SHA: 1e92f12fd48a | Tree Hash: 41f04d0cda07
   benchmarks/results/h2h_f16_rootfixes_vs_golden_q8_0/comparison_summary.json
   benchmarks/results/h2h_f16_rootfixes_vs_golden_q8_0/metrics_ledger.txt
   benchmarks/results/h2h_f16_vs_q8_0_49k/
-  benchmarks/results/h2h_f16_vs_q8_0_49k/chart1_speed_wallclock_reasoning.png
-  benchmarks/results/h2h_f16_vs_q8_0_49k/chart1_speed_wallclock_reasoning.svg
-  benchmarks/results/h2h_f16_vs_q8_0_49k/chart2_efficiency_accuracy_comparison.png
-  benchmarks/results/h2h_f16_vs_q8_0_49k/chart2_efficiency_accuracy_comparison.svg
-  benchmarks/results/h2h_f16_vs_q8_0_49k/chart3_flat_relative_performance_scorecard.png
-  benchmarks/results/h2h_f16_vs_q8_0_49k/chart3_flat_relative_performance_scorecard.svg
-  benchmarks/results/h2h_f16_vs_q8_0_49k/comparison_summary.json
-  benchmarks/results/h2h_f16_vs_q8_0_49k/metrics_ledger.txt
-  benchmarks/results/h2h_gap1_critic_vs_99f6ab4/
   ... (truncated)
 ```
 <!-- AUTO-TREE:END -->
