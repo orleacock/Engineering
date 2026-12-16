@@ -5,13 +5,13 @@ compartment: "public"
 project_type: "software"
 status: "r1.2.0 + Core-5 proactive/security hardening on main (Wave 4 Tier L, 423/423 tests)"
 local_path: "/home/orin/Projects/Alchemical3D/Apprentice"
-repo_head_sha: "18ff541a1e39"
-tree_hash: "3ab2687b930f"
+repo_head_sha: "1e92f12fd48a"
+tree_hash: "41f04d0cda07"
 checkpoint_head_sha: "18ff541a1e39"
 checkpoint_tree_hash: "3ab2687b930f"
 checkpoint_worktree: "clean"
 task_umbrella: "../../Tasks/Alchemical-3D_Tasks.md"
-last_synced: "2026-12-14"
+last_synced: "2026-12-15"
 checkpoint_lessons_digest: "501a1c8a6e1b261d"
 ---
 
@@ -68,7 +68,7 @@ checkpoint_lessons_digest: "501a1c8a6e1b261d"
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: Apprentice | HEAD SHA: 18ff541a1e39 | Tree Hash: 3ab2687b930f
+Repository: Apprentice | HEAD SHA: 1e92f12fd48a | Tree Hash: 41f04d0cda07
   .gitattributes
   .github/
   .github/workflows/
@@ -86,26 +86,51 @@ Repository: Apprentice | HEAD SHA: 18ff541a1e39 | Tree Hash: 3ab2687b930f
   apprentice/
   apprentice/__init__.py
   apprentice/__main__.py
+  apprentice/_fs_io.py
   apprentice/_hook_io.py
+  apprentice/_hook_state.py
+  apprentice/_hook_transcript.py
+  apprentice/_log_sieve.py
+  apprentice/_proc_utils.py
+  apprentice/_profile_schema.py
+  apprentice/_review_focus.py
+  apprentice/_session_store.py
+  apprentice/_syntax_patterns.py
   apprentice/_telemetry_core.py
   apprentice/_text_safety.py
+  apprentice/_wave.py
   apprentice/backend_probes.py
   apprentice/backends.py
   apprentice/capabilities.py
+  apprentice/chunking.py
+  apprentice/cli_batch.py
+  apprentice/cli_digest.py
+  apprentice/cli_headless.py
+  apprentice/contracts.py
   apprentice/core.py
+  apprentice/diff_triage.py
+  apprentice/dir_extractors.py
   apprentice/draft_engine.py
+  apprentice/draft_validation.py
   apprentice/extractors.py
+  apprentice/git_diff.py
+  apprentice/glob_expand.py
   apprentice/gpu_probe.py
   apprentice/grounding.py
   apprentice/hook.py
   apprentice/hook_cache.py
   apprentice/hook_fastpath.py
+  apprentice/lifecycle.py
+  apprentice/mcp_schemas.py
   apprentice/mcp_stdio.py
   apprentice/planner.py
   apprentice/post_tool_sieve.py
+  apprentice/read_cache.py
   apprentice/read_pipeline.py
   apprentice/review_compound.py
   apprentice/review_critic.py
+  apprentice/review_engine.py
+  apprentice/runtime_engine.py
   apprentice/safety.py
   apprentice/sprint.py
   apprentice/tiers/
@@ -116,10 +141,12 @@ Repository: Apprentice | HEAD SHA: 18ff541a1e39 | Tree Hash: 3ab2687b930f
   apprentice/tiers/tier_m.py
   apprentice/tiers/tier_s.py
   apprentice/validators.py
+  apprentice/wire_budget.py
   benchmarks/
   benchmarks/BASELINE_SEAL.json
   benchmarks/PUBLISHED_METRICS.json
   benchmarks/README.md
+  benchmarks/_tier_bench_common.py
   benchmarks/benchmark_suite.py
   benchmarks/compare_runs.py
   benchmarks/fixtures/
@@ -184,6 +211,33 @@ Repository: Apprentice | HEAD SHA: 18ff541a1e39 | Tree Hash: 3ab2687b930f
   benchmarks/results/compare_post_d2d_rootfixes_gemma4_ud_iq3_s_vs_exp_f16_kv_49k_final_combined_f1d97f7_gemma4_ud_iq3_s/
   benchmarks/results/compare_post_d2d_rootfixes_gemma4_ud_iq3_s_vs_exp_f16_kv_49k_final_combined_f1d97f7_gemma4_ud_iq3_s/comparison_summary.json
   benchmarks/results/compare_post_d2d_rootfixes_gemma4_ud_iq3_s_vs_exp_f16_kv_49k_final_combined_f1d97f7_gemma4_ud_iq3_s/metrics_ledger.txt
+  benchmarks/results/compare_rework_23f4f56_vs_day1_9d9b1e7_b60_gemma4/
+  benchmarks/results/compare_rework_23f4f56_vs_day1_9d9b1e7_b60_gemma4/chart1_speed_wallclock_reasoning.png
+  benchmarks/results/compare_rework_23f4f56_vs_day1_9d9b1e7_b60_gemma4/chart1_speed_wallclock_reasoning.svg
+  benchmarks/results/compare_rework_23f4f56_vs_day1_9d9b1e7_b60_gemma4/chart2_efficiency_accuracy_comparison.png
+  benchmarks/results/compare_rework_23f4f56_vs_day1_9d9b1e7_b60_gemma4/chart2_efficiency_accuracy_comparison.svg
+  benchmarks/results/compare_rework_23f4f56_vs_day1_9d9b1e7_b60_gemma4/chart3_flat_relative_performance_scorecard.png
+  benchmarks/results/compare_rework_23f4f56_vs_day1_9d9b1e7_b60_gemma4/chart3_flat_relative_performance_scorecard.svg
+  benchmarks/results/compare_rework_23f4f56_vs_day1_9d9b1e7_b60_gemma4/comparison_summary.json
+  benchmarks/results/compare_rework_23f4f56_vs_day1_9d9b1e7_b60_gemma4/metrics_ledger.txt
+  benchmarks/results/compare_rework_23f4f56_vs_pre_overhaul_48dd875_b60_swift/
+  benchmarks/results/compare_rework_23f4f56_vs_pre_overhaul_48dd875_b60_swift/chart1_speed_wallclock_reasoning.png
+  benchmarks/results/compare_rework_23f4f56_vs_pre_overhaul_48dd875_b60_swift/chart1_speed_wallclock_reasoning.svg
+  benchmarks/results/compare_rework_23f4f56_vs_pre_overhaul_48dd875_b60_swift/chart2_efficiency_accuracy_comparison.png
+  benchmarks/results/compare_rework_23f4f56_vs_pre_overhaul_48dd875_b60_swift/chart2_efficiency_accuracy_comparison.svg
+  benchmarks/results/compare_rework_23f4f56_vs_pre_overhaul_48dd875_b60_swift/chart3_flat_relative_performance_scorecard.png
+  benchmarks/results/compare_rework_23f4f56_vs_pre_overhaul_48dd875_b60_swift/chart3_flat_relative_performance_scorecard.svg
+  benchmarks/results/compare_rework_23f4f56_vs_pre_overhaul_48dd875_b60_swift/comparison_summary.json
+  benchmarks/results/compare_rework_23f4f56_vs_pre_overhaul_48dd875_b60_swift/metrics_ledger.txt
+  benchmarks/results/compare_rework_23f4f56_vs_r111_8f9c563_b60_gemma4/
+  benchmarks/results/compare_rework_23f4f56_vs_r111_8f9c563_b60_gemma4/chart1_speed_wallclock_reasoning.png
+  benchmarks/results/compare_rework_23f4f56_vs_r111_8f9c563_b60_gemma4/chart1_speed_wallclock_reasoning.svg
+  benchmarks/results/compare_rework_23f4f56_vs_r111_8f9c563_b60_gemma4/chart2_efficiency_accuracy_comparison.png
+  benchmarks/results/compare_rework_23f4f56_vs_r111_8f9c563_b60_gemma4/chart2_efficiency_accuracy_comparison.svg
+  benchmarks/results/compare_rework_23f4f56_vs_r111_8f9c563_b60_gemma4/chart3_flat_relative_performance_scorecard.png
+  benchmarks/results/compare_rework_23f4f56_vs_r111_8f9c563_b60_gemma4/chart3_flat_relative_performance_scorecard.svg
+  benchmarks/results/compare_rework_23f4f56_vs_r111_8f9c563_b60_gemma4/comparison_summary.json
+  benchmarks/results/compare_rework_23f4f56_vs_r111_8f9c563_b60_gemma4/metrics_ledger.txt
   benchmarks/results/compare_wave1_vs_h5_slim/
   benchmarks/results/compare_wave1_vs_h5_slim/comparison_summary.json
   benchmarks/results/compare_wave1_vs_h5_slim/metrics_ledger.txt
@@ -365,60 +419,6 @@ Repository: Apprentice | HEAD SHA: 18ff541a1e39 | Tree Hash: 3ab2687b930f
   benchmarks/results/h2h_f16_vs_q8_0_49k/comparison_summary.json
   benchmarks/results/h2h_f16_vs_q8_0_49k/metrics_ledger.txt
   benchmarks/results/h2h_gap1_critic_vs_99f6ab4/
-  benchmarks/results/h2h_gap1_critic_vs_99f6ab4/comparison_summary.json
-  benchmarks/results/h2h_gap1_critic_vs_99f6ab4/metrics_ledger.txt
-  benchmarks/results/h2h_gap1_critic_vs_golden_q8_0/
-  benchmarks/results/h2h_gap1_critic_vs_golden_q8_0/comparison_summary.json
-  benchmarks/results/h2h_gap1_critic_vs_golden_q8_0/metrics_ledger.txt
-  benchmarks/results/h2h_rootfixes_vs_f16_49k/
-  benchmarks/results/h2h_rootfixes_vs_f16_49k/chart1_speed_wallclock_reasoning.png
-  benchmarks/results/h2h_rootfixes_vs_f16_49k/chart1_speed_wallclock_reasoning.svg
-  benchmarks/results/h2h_rootfixes_vs_f16_49k/chart2_efficiency_accuracy_comparison.png
-  benchmarks/results/h2h_rootfixes_vs_f16_49k/chart2_efficiency_accuracy_comparison.svg
-  benchmarks/results/h2h_rootfixes_vs_f16_49k/chart3_flat_relative_performance_scorecard.png
-  benchmarks/results/h2h_rootfixes_vs_f16_49k/chart3_flat_relative_performance_scorecard.svg
-  benchmarks/results/h2h_rootfixes_vs_f16_49k/comparison_summary.json
-  benchmarks/results/h2h_rootfixes_vs_f16_49k/metrics_ledger.txt
-  benchmarks/results/h2h_waves_abc_final_vs_452a086/
-  benchmarks/results/h2h_waves_abc_final_vs_452a086/chart1_speed_wallclock_reasoning.png
-  benchmarks/results/h2h_waves_abc_final_vs_452a086/chart1_speed_wallclock_reasoning.svg
-  benchmarks/results/h2h_waves_abc_final_vs_452a086/chart2_efficiency_accuracy_comparison.png
-  benchmarks/results/h2h_waves_abc_final_vs_452a086/chart2_efficiency_accuracy_comparison.svg
-  benchmarks/results/h2h_waves_abc_final_vs_452a086/chart3_flat_relative_performance_scorecard.png
-  benchmarks/results/h2h_waves_abc_final_vs_452a086/chart3_flat_relative_performance_scorecard.svg
-  benchmarks/results/h2h_waves_abc_final_vs_452a086/comparison_summary.json
-  benchmarks/results/h2h_waves_abc_final_vs_452a086/metrics_ledger.txt
-  benchmarks/results/h2h_waves_abc_final_vs_golden_q8_0/
-  benchmarks/results/h2h_waves_abc_final_vs_golden_q8_0/chart1_speed_wallclock_reasoning.png
-  benchmarks/results/h2h_waves_abc_final_vs_golden_q8_0/chart1_speed_wallclock_reasoning.svg
-  benchmarks/results/h2h_waves_abc_final_vs_golden_q8_0/chart2_efficiency_accuracy_comparison.png
-  benchmarks/results/h2h_waves_abc_final_vs_golden_q8_0/chart2_efficiency_accuracy_comparison.svg
-  benchmarks/results/h2h_waves_abc_final_vs_golden_q8_0/chart3_flat_relative_performance_scorecard.png
-  benchmarks/results/h2h_waves_abc_final_vs_golden_q8_0/chart3_flat_relative_performance_scorecard.svg
-  benchmarks/results/h2h_waves_abc_final_vs_golden_q8_0/comparison_summary.json
-  benchmarks/results/h2h_waves_abc_final_vs_golden_q8_0/metrics_ledger.txt
-  benchmarks/results/h2h_waves_abc_vs_452a086/
-  benchmarks/results/h2h_waves_abc_vs_452a086/comparison_summary.json
-  benchmarks/results/h2h_waves_abc_vs_452a086/metrics_ledger.txt
-  benchmarks/results/latest.json
-  benchmarks/results/live_e2e_v4_n3_draft_experiment.json
-  benchmarks/results/live_e2e_v4_r1.1.0.json
-  benchmarks/results/post_d2d_rootfixes_gemma4_ud_iq3_s.json
-  benchmarks/results/post_d2d_round2_final_gemma4_ud_iq3_s.json
-  benchmarks/results/post_d2d_round2_gemma4_ud_iq3_s.json
-  benchmarks/results/post_diag_p1p2p4_gemma4_ud_iq3_s.json
-  benchmarks/results/previous.json
-  benchmarks/results/r1.1.1_pre_exposure_26v.json
-  benchmarks/results/wave1_quota_hardening_26v.json
-  benchmarks/results/wave2_combined_26v.json
-  benchmarks/results/win_remediation_26v.json
-  benchmarks/tier_l_benchmark.py
-  benchmarks/tier_m_benchmark.py
-  benchmarks/tier_s_benchmark.py
-  docs/
-  docs/Benchmarks_and_Savings_Explained.md
-  docs/FAQ.md
-  docs/Modularity_and_Customization_Guide.md
   ... (truncated)
 ```
 <!-- AUTO-TREE:END -->

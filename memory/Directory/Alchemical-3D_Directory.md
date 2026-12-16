@@ -1,7 +1,7 @@
 ---
 title: "Alchemical-3D Directory"
 entity: "Alchemical-3D"
-last_synced: "2026-12-14"
+last_synced: "2026-12-15"
 ---
 
 # Alchemical-3D — Project Directory
@@ -11,7 +11,7 @@ last_synced: "2026-12-14"
 | `A3DP_Gantry_Assembly` | `public` | [`A3DP_Gantry_Assembly.md`](../Projects/A3DP_Gantry_Assembly/A3DP_Gantry_Assembly.md) | Verified & Complete |
 | `Alchemical_Web_Docs` | `public` | [`Alchemical_Web_Docs.md`](../Projects/Alchemical_Web_Docs/Alchemical_Web_Docs.md) | Verified & Complete |
 | `Alembic_Toolhead` | `public` | [`Alembic_Toolhead.md`](../Projects/Alembic_Toolhead/Alembic_Toolhead.md) | Alpha |
-| `Apprentice` | `public` | [`Apprentice.md`](../Projects/Apprentice/Apprentice.md) | active |
+| `Apprentice` | `public` | [`Apprentice.md`](../Projects/Apprentice/Apprentice.md) | r1.2.0 + Core-5 proactive/security hardening on main (Wave 4 Tier L, 423/423 tests) |
 | `Brand` | `public` | [`Brand.md`](../Projects/Brand/Brand.md) | Verified & Complete |
 | `Extras` | `public` | [`Extras.md`](../Projects/Extras/Extras.md) | Active |
 | `Homunculus` | `cleanroom` | [`Homunculus.md`](../Projects/Homunculus/Homunculus.md) | r1.1.2 (Engine-vs-Data Separation, FTS5+Nomic Dynamic Memory, Session Handoff, Track A+B Context Efficiency, Commands Guide, /problem-solve, MCP Server, CoreGuard & Modular Packs) |

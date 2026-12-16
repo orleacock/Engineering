@@ -1,7 +1,7 @@
 ---
 title: "Orin_Workstation Directory"
 entity: "Orin_Workstation"
-last_synced: "2026-12-14"
+last_synced: "2026-12-15"
 ---
 
 # Orin_Workstation — Project Directory

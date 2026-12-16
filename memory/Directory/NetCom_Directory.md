@@ -1,7 +1,7 @@
 ---
 title: "NetCom Directory"
 entity: "NetCom"
-last_synced: "2026-12-14"
+last_synced: "2026-12-15"
 ---
 
 # NetCom — Project Directory

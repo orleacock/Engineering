@@ -3,7 +3,7 @@ title: "Co-Engineering Decision & Architecture Profile"
 type: "decision-profile"
 status: "pinned"
 compartment: "private"
-last_synced: "2026-12-04"
+last_synced: "2026-12-15"
 ---
 
 # 🧭 Co-Engineering Decision & Architecture Profile (`pinned`)
@@ -30,3 +30,4 @@ last_synced: "2026-12-04"
 - **Engine-vs-Data Separation**: Installed Homunculus engine code lives read-only under `~/.gemini/config/plugins/homunculus` (`CoreGuard: ON`), while **100% of `<memory_root>/` is writable, Git-backed Markdown** indexed automatically into a disposable SQLite FTS5 cache (`.cache/memory_fts.db`).
 - **3-State Memory Gravity**: Organize notes and lessons cleanly across `pinned` (always surfaced for active project/scope), `active` (ranked dynamically by FTS5 + optional local embeddings), and `archived` (excluded from default recall, freely editable or removable since Git preserves history).
 - **Direct + Tool-Assisted Edits**: Edit, archive, or prune stale/poisoning notes directly in Obsidian/editor or via `homunculus_memory` (`add`, `set_status`, `handoff`, `sync_tree`, `promote_principle`, `audit`). Keep active memory clean—rely on Git revision history rather than keeping retired scripts or obsolete design plans alongside the living ecosystem.
+- **Headless CLI Default (`Apprentice`)**: For scripts, Git hooks, CI, cron/`systemd` jobs, and untrusted external payloads, default to `apprentice` headless CLI (`--strict-exit`, `--gpu-policy off|auto|require`, `--format json|summary|markdown`, atomic `--output`, `apprentice batch`, and `apprentice digest`) at zero cloud AI quota.
