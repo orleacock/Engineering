@@ -3,7 +3,7 @@ title: "Orin Workstation — Domain Task Umbrella"
 entity: "Orin_Workstation"
 compartment: "private"
 note_type: "task_umbrella"
-last_synced: "2026-12-03"
+last_synced: "2026-12-15"
 ---
 
 # 🖥️ Orin_Workstation — Active Engineering Task Umbrella (`Tasks/Orin_Workstation_Tasks.md`)
@@ -15,11 +15,11 @@ last_synced: "2026-12-03"
 ---
 
 <!-- AUTO-ROLLUP:START -->
-**Progress Summary**: `16 / 17` Tasks Complete (`94.1%`) | Open Tasks: `1` | Open `[TBD]`s: `0`
+**Progress Summary**: `16 / 18` Tasks Complete (`88.9%`) | Open Tasks: `2` | Open `[TBD]`s: `0`
 
 | Project | Checkpoint (`HEAD` · `Worktree`) | Open Tasks | Open `[TBD]`s | Latest Handoff / Next Kickstart |
 | :--- | :--- | :---: | :---: | :--- |
-| [`Workstation_Operations`](../Projects/Workstation_Operations/Workstation_Operations.md) (`#L28`) | `UNTRACKED` (`untracked`, `2026-11-30`) | `1` | `0` | Blocker: None (Ring-0/0444 Governance_and_Constraint_Architecture.md#L71 pending optional human turnkey) · Next: Review remaining... |
+| [`Workstation_Operations`](../Projects/Workstation_Operations/Workstation_Operations.md) (`#L28`) | `UNTRACKED` (`untracked`, `2026-11-30`) | `2` | `0` | Blocker: None (Ring-0/0444 Governance_and_Constraint_Architecture.md#L71 pending optional human turnkey) · Next: General workstation & memory cleanup; review remaining... |
 <!-- AUTO-ROLLUP:END -->
 
 ---
@@ -33,6 +33,7 @@ last_synced: "2026-12-03"
 - [x] **[COMPLETED 2026-11-16] Migrate `bionic-sidecar` to Standalone Multi-Backend `Apprentice` Plugin & Preserve Telemetry (`server_version=2.5.0` Live):** Refactored into `apprentice_engine.py` (`24/24` self-tests PASS; multi-backend `auto`/`bionic`/`ollama`/`llamacpp`/`openai_compat`), `apprentice/apprentice_mcp_server.py` (`27/27` PASS), `apprentice/apprentice_lifecycle_hook.py` (`13/13` PASS), `apprentice_plugin/` (`agy plugin validate --strict` PASS), and `benchmark_apprentice.py` (`9/9` offline metrics PASS); preserved legacy scorecard & quota telemetry into `~/.cache/apprentice_plugin/` (`Apprentice Calls = 26/7 (healed=8) [82.9% usable, 17.1% corr | -3.6% vs v2.3]`, `2814340` direct / `13579092` weighted frontier-eq tok); updated `bootstrap_workstation.sh` and restarted CLI onto active `apprentice_sidecar` MCP.
 
 ### Local Machine, Accounts & Cleanup (`[GENERAL]`)
+- [ ] **`[CLEANUP]` General Workstation & Memory Cleanup:** Clean up experiments, archive results, and prune/archive stale test docs, unused ledgers, and memory artifacts across the workstation and memory vault.
 - [ ] **[DEFERRED — AWAITING LOCAL CLIENT SETUP] Part 2 — Local / Offline Workstation Redundancy (Syncthing):** Syncthing is active on the main server; install/configure local workstation Syncthing client when ready and pair `/home/orin/Projects/Engineering/` (using pre-staged `.stignore` to exclude `.git/`, while separately deciding whether to replicate gitignored raw archives outside `Engineering/` such as `../Alchemical3D/Homunculus/addons/author-voice-cadence/corpus_inbox/*` `~54 MB`).
 - [x] **[COMPLETED 2026-11-01] Dual-Account GitHub SSH (`orleacock` + `Orin-Alchemical-3D`), Gmail MCP v2 (`personal` + `alchemical`), 3-Compartment Boundary Firewall (`audit_data_boundary.py`) & Pre-Upgrade Backup Removal:** Wired `IdentitiesOnly=yes` SSH across `Engineering` and all `9` published `Alchemical-3D` clones (`Homunculus` at `NONE`), provisioned Dual-Account Gmail MCP (`Read + Create Drafts`, `visibility_radar`, `we@alchemical3d.net` `sendAs`), enforced `data-and-credential-safety.md` + `audit_data_boundary.py` (`SBX-20261101_120052-27726090`, `SBX-20261101_120617-30480afc`), and removed the `480K` pre-upgrade safety backup (`2026-11-01_Security_Firewall_Gmail_MCP_and_SVG_Overhaul`).
 
