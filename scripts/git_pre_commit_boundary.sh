@@ -61,5 +61,63 @@ if bnd.get("exit_code", 0) != 0:
     for item in bnd.get("findings", []):
         print(f"  - {item}", file=sys.stderr)
     sys.exit(int(bnd.get("exit_code", 1)) or 1)
+
+# Layer 2 (C4): Fast <250 ms Apprentice 0-GPU CPU AST/JSON/secret check on staged text/code files
+import subprocess
+
+TEXT_EXTS = {
+    ".py", ".json", ".toml", ".yaml", ".yml", ".sh", ".bash", ".md",
+    ".js", ".ts", ".css", ".html", ".cfg", ".ini", ".conf", ".txt",
+    ".service", ".timer", ".rules",
+}
+
+app_candidates = [
+    Path(os.environ.get("APPRENTICE_CLI_ROOT", "")).expanduser() if os.environ.get("APPRENTICE_CLI_ROOT") else None,
+    Path.home() / "Projects" / "Alchemical3D" / "Apprentice",
+    Path.home() / ".gemini" / "config" / "plugins" / "apprentice",
+]
+app_root = next((c.resolve() for c in app_candidates if c and (c / "apprentice" / "__main__.py").is_file()), None)
+
+if app_root is None:
+    print("[WARN] Apprentice 0-GPU pre-commit check skipped (Apprentice runtime not found).", file=sys.stderr)
+    sys.exit(0)
+
+p_st = subprocess.run(
+    ["git", "-C", str(repo), "diff", "--cached", "--name-only", "-z", "--diff-filter=ACMR"],
+    capture_output=True, check=False,
+)
+staged_rel = [
+    tok for tok in p_st.stdout.decode("utf-8", errors="ignore").split("\x00")
+    if tok.strip()
+]
+check_files = [
+    rel for rel in staged_rel
+    if Path(rel).suffix.lower() in TEXT_EXTS and (repo / rel).is_file()
+]
+
+if check_files:
+    env = dict(os.environ)
+    env["PYTHONPATH"] = str(app_root)
+    env["APPRENTICE_CLI_STRICT_EXIT"] = "1"
+    for i in range(0, len(check_files), 30):
+        chunk = check_files[i:i + 30]
+        cmd = [
+            sys.executable, "-B", "-m", "apprentice", "review",
+            "--repo", str(repo),
+            "--no-git-diff",
+            "--gpu-policy", "off",
+            "--format", "summary",
+            "--strict-exit",
+        ]
+        for rel in chunk:
+            cmd.extend(["--file", rel])
+        p_rev = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=30, check=False)
+        if p_rev.returncode != 0:
+            print(f"[BLOCKED] Apprentice 0-GPU pre-commit CPU check failed in {repo.name} (rc={p_rev.returncode}):", file=sys.stderr)
+            out = (p_rev.stdout or p_rev.stderr or "").strip()
+            if out:
+                print(out[:800], file=sys.stderr)
+            sys.exit(1)
+
 sys.exit(0)
 PY

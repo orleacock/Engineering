@@ -1,0 +1,4 @@
+# Trigger read-only SMART snapshot whenever the RD3720-CU3 Very_Cold_Storage
+# dual-bay Seagate IronWolf enclosure is powered on / attached.
+ACTION=="add", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_MODEL}=="RD3720-CU3", TAG+="systemd", ENV{SYSTEMD_WANTS}+="orin-smart-snapshot.service"
+ACTION=="add", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_MODEL}=="ST4000VN008*", TAG+="systemd", ENV{SYSTEMD_WANTS}+="orin-smart-snapshot.service"

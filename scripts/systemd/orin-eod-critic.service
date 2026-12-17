@@ -1,0 +1,7 @@
+[Unit]
+Description=Nightly Local GPU Dirty-Diff Critic (Apprentice, 0 Cloud Quota)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -B %h/Projects/Engineering/scripts/eod_diff_critic.py --skip-if-clean
+SuccessExitStatus=0 1

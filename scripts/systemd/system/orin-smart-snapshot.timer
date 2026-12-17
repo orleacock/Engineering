@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Read-Only SMART + Btrfs Scrub Health Snapshot (07:20 local time)
+
+[Timer]
+OnBootSec=5min
+OnCalendar=*-*-* 07:20:00
+Persistent=true
+RandomizedDelaySec=2m
+
+[Install]
+WantedBy=timers.target

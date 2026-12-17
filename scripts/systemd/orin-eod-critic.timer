@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Nightly Local GPU Dirty-Diff Critic at 23:00 local time (skips if clean)
+
+[Timer]
+OnCalendar=*-*-* 23:00:00
+Persistent=false
+RandomizedDelaySec=2m
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,14 @@
+[Unit]
+Description=Collect Read-Only SMART + Btrfs Scrub Health Snapshot for Workstation Brief
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -B /home/orin/Projects/Engineering/scripts/smart_snapshot.py --output /var/lib/orin-hw-health/storage_health.json
+Nice=19
+IOSchedulingClass=idle
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=read-only
+StateDirectory=orin-hw-health
+StateDirectoryMode=0755

@@ -1,0 +1,64 @@
+{
+  "validators": {
+    "apprentice_metrics": {
+      "cmd": [
+        "{python}",
+        "-B",
+        "/home/orin/Projects/Engineering/scripts/run_repo_validator.py",
+        "apprentice_metrics",
+        "--repo",
+        "{repo}"
+      ],
+      "timeout_s": 90,
+      "description": "Apprentice metrics drift + SHA-256 BASELINE_SEAL verification"
+    },
+    "homunculus_docs": {
+      "cmd": [
+        "{python}",
+        "-B",
+        "/home/orin/Projects/Engineering/scripts/run_repo_validator.py",
+        "homunculus_docs",
+        "--repo",
+        "{repo}"
+      ],
+      "timeout_s": 90,
+      "description": "Homunculus docs drift + cleanroom portability audit"
+    },
+    "engineering_ops": {
+      "cmd": [
+        "{python}",
+        "-B",
+        "/home/orin/Projects/Engineering/scripts/run_repo_validator.py",
+        "engineering_ops",
+        "--repo",
+        "{repo}"
+      ],
+      "timeout_s": 110,
+      "description": "Engineering brief/sentinel/gmail_mcp/model_db tests + bootstrap --check"
+    },
+    "nea_workbooks": {
+      "cmd": [
+        "{python}",
+        "-B",
+        "/home/orin/Projects/Engineering/scripts/run_repo_validator.py",
+        "nea_workbooks",
+        "--repo",
+        "{repo}"
+      ],
+      "timeout_s": 45,
+      "description": "NEA_v2.2.3 OpenXML & label scripts syntax + inspector CLI smoke"
+    },
+    "release_parity": {
+      "cmd": [
+        "{python}",
+        "-B",
+        "/home/orin/Projects/Engineering/scripts/run_repo_validator.py",
+        "release_parity",
+        "--repo",
+        "{repo}"
+      ],
+      "timeout_s": 45,
+      "description": "Cross-surface Apprentice/Homunculus repo vs installed plugin vs website parity"
+    }
+  }
+}
