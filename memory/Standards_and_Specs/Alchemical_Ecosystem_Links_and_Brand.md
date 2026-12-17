@@ -47,7 +47,7 @@ Always use the full canonical repository URLs below (never use legacy short path
 
 | Project Name | Emoji | Canonical GitHub URL | Status |
 | :--- | :---: | :--- | :--- |
-| **Apprentice (Local AI Sidecar)** | ⚙️ | `https://github.com/Alchemical-3D/Apprentice` | Active (`r1.2.0` Public Beta, `Apache 2.0`) |
+| **Apprentice (Local AI Sidecar)** | ⚙️ | `https://github.com/Alchemical-3D/Apprentice` | Active (`r1.3.0` Public Beta, `Apache 2.0`) |
 | **Homunculus (AI Memory & Verification)** | 🧬 | `https://github.com/Alchemical-3D/Homunculus` | Active (`r1.1.2` Public Beta, `Apache 2.0`) |
 | **Alembic Toolhead** | 🧪 | `https://github.com/Alchemical-3D/Alembic_Toolhead` | Active (Alpha) |
 | **Pneuma Part Cooling** | 🌬️ / 💨 | `https://github.com/Alchemical-3D/Pneuma_Remote_Air` | Active (Alpha) |

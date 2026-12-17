@@ -89,4 +89,4 @@ Linked Parent Note: [`Alembic_Toolhead`](Alembic_Toolhead.md) | Hub: [`README.md
 <!-- AUTO-HARDWARE-CFG:END -->
 
 ## 4. Verified Fasteners, Inserts & BOM Schedule
-- Populate verified hardware counts from authoritative assembly sources (`verify_claims.py` whitelist).
+- Populate verified hardware counts from authoritative assembly sources (`homunculus_verify` whitelist).

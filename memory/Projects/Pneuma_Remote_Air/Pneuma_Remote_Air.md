@@ -116,7 +116,7 @@ Repository: Pneuma_Remote_Air | HEAD SHA: 0702c9c1c541 | Tree Hash: c37739a571b2
 
 ## 🔍 Provenance Status & Open [TBD] / [CONFLICT] Ledger
 > [!WARNING]
-> Figures inside this ledger are quarantined by `verify_claims.py` and are **not** treated as authorized source truth until resolved.
+> Figures inside this ledger are quarantined by `homunculus_verify` and are **not** treated as authorized source truth until resolved.
 
 - **Git & Provenance Baseline:** `main:clean` at commit `0702c9c` (`audit_repo_docs.py`: `0` load-bearing issues, `0` isolated warnings; `verify_claims.py`: `0` unbacked claims across `README.md` `VRF-01c5a7f61d28`, `BOM.md` `VRF-886f22bb9de0`, `Print_Settings.md` `VRF-ea4740d35e19`, `Assembly_Guide.md` `VRF-c35e0e00f877`).
 - **`[TBD: CONFLICT — BOM Fastener Table vs CAD Bore Histogram & Assembly Guide]`:** `BOM.md` keeps verified baseline rows (`5x M3x5x4mm` heat-sets, `2x M3x10 SHCS`, `2x M3x8 SHCS`, `2x M5x12 BHCS`, `2x M5 T-nuts`) and tags unconfirmed 2nd-pump heat-sets (`[TBD: total_m3x5x4mm_heatset_qty_for_dual_pump_and_cover]`), `Rear_Cover` M3 screws (`[TBD: rear_cover_m3_screw_qty_and_length]`), `Front_Cover` hardware (`[TBD: front_cover_fastener_spec_or_snap_fit_confirmation]`), and optional `Table_Mount_TPU` M3 screws (`[TBD: optional_table_mount_m3_screw_qty_and_length]`) pending physical bench count.
@@ -146,7 +146,7 @@ Repository: Pneuma_Remote_Air | HEAD SHA: 0702c9c1c541 | Tree Hash: c37739a571b2
 ## 🔒 Quarantine Zone (Unverified Notes, Scratch Specs & Open `[TBD]`s)
 
 > [!WARNING]
-> **`[QUARANTINED — DO NOT CITE AS FACT]`**: Everything inside this section (and inside [`Quarantine/`](Quarantine/Quarantine_README.md)) is explicitly unverified holding data. Downstream documentation, BOMs, calculations, and `verify_claims.py` must **never** treat items in this section as verified ground truth until empirically verified.
+> **`[QUARANTINED — DO NOT CITE AS FACT]`**: Everything inside this section (and inside [`Quarantine/`](Quarantine/Quarantine_README.md)) is explicitly unverified holding data. Downstream documentation, BOMs, calculations, and `homunculus_verify` must **never** treat items in this section as verified ground truth until empirically verified.
 
 <!-- QUARANTINE-ZONE:START -->
 - Active open `[TBD]` items and `[CONFLICT]`s are tracked in the Open `[TBD]` / `[CONFLICT]` Ledger above; place unverified hypotheses here or in [`Quarantine/`](Quarantine/Quarantine_README.md) prior to verification.

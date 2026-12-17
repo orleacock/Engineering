@@ -98,7 +98,7 @@ Repository: Pestle_Rotational_Bowden | HEAD SHA: 7197d2bed1fd | Tree Hash: ac67b
 
 ## 🔍 Provenance Status & Open [TBD] / [CONFLICT] Ledger
 > [!WARNING]
-> Figures inside this ledger are quarantined by `verify_claims.py` and are **not** treated as authorized source truth until resolved.
+> Figures inside this ledger are quarantined by `homunculus_verify` and are **not** treated as authorized source truth until resolved.
 
 - **Git & Provenance Baseline (`2026-11-17`):** `main:clean` at commit `7197d2b` (`bac7c2d..7197d2b` pushed to `origin/main`; `verify_claims.py --fail-on-tbd`: `74/74 PASS`, `VRF-fb1fbd62965b`, `0` unbacked, `0` `[TBD]`; `audit_repo_docs.py`: `0` load-bearing issues, `3` expected monolithic-structure warnings; `audit_data_boundary.py --staged`: `BOUNDARY_CLEAN`; `format_image.py --inspect`: `2/2 [PASS]` `#FFFFFF` card spec).
 - **Resolved Conflicts (`2026-11-17` Operator Verification):** (1) Corrected `M3x5x4` heat-set BOM `7` $\rightarrow$ `6` (`3` Main Body, `1` Lever, `2` Transmission Plate); (2) standardized BOM & Assembly Steps `10`–`11` on `SHCS` and retained `(1) M3x16mm` + `(1) M3x20mm SHCS` as stack-depth sub-assembly screws; (3) confirmed `(1) F5-12M` thrust bearing at Step `12` with optional shim washers under the `M5` bolt head at Step `10`; (4) documented all `7` STLs (`Releases/1.2/STLs/`) + `Pestle_Rev-1.2.step` in `README.md`.
@@ -125,7 +125,7 @@ Repository: Pestle_Rotational_Bowden | HEAD SHA: 7197d2bed1fd | Tree Hash: ac67b
 ## 🔒 Quarantine Zone (Unverified Notes, Scratch Specs & Open `[TBD]`s)
 
 > [!WARNING]
-> **`[QUARANTINED — DO NOT CITE AS FACT]`**: Everything inside this section (and inside [`Quarantine/`](Quarantine/Quarantine_README.md)) is explicitly unverified holding data. Downstream documentation, BOMs, calculations, and `verify_claims.py` must **never** treat items in this section as verified ground truth until empirically verified.
+> **`[QUARANTINED — DO NOT CITE AS FACT]`**: Everything inside this section (and inside [`Quarantine/`](Quarantine/Quarantine_README.md)) is explicitly unverified holding data. Downstream documentation, BOMs, calculations, and `homunculus_verify` must **never** treat items in this section as verified ground truth until empirically verified.
 
 <!-- QUARANTINE-ZONE:START -->
 - `None` *(All `Rev 1.2` specifications verified at `7197d2b`; place unverified notes here or in [`Quarantine/`](Quarantine/Quarantine_README.md) prior to verification.)*

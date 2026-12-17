@@ -3,7 +3,7 @@ title: "Engineering Memory"
 memory_mode: "obsidian"
 default_entity: "Alchemical-3D"
 schema_version: "2.0.0"
-last_synced: "2026-12-04"
+last_synced: "2026-12-17"
 ---
 
 # Engineering Memory — Dual-Mode Engineering Memory Hub (Homunculus v2)
@@ -43,15 +43,15 @@ last_synced: "2026-12-04"
 | Project | Entity | Compartment | Archetype | Checkpoint | Hub Dossier | Domain Telemetry | Task Umbrella |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **A3DP_Gantry_Assembly** | `Alchemical-3D` | `public` | `hardware` | `2f33452` (`clean`) | [`A3DP_Gantry_Assembly.md`](Projects/A3DP_Gantry_Assembly/A3DP_Gantry_Assembly.md) | [`_Hardware.md`](Projects/A3DP_Gantry_Assembly/A3DP_Gantry_Assembly_Hardware.md) | [`Alchemical-3D_Tasks.md`](Tasks/Alchemical-3D_Tasks.md) |
-| **Alchemical_Web_Docs** | `Alchemical-3D` | `public` | `software` | `55b4795` (`clean`) | [`Alchemical_Web_Docs.md`](Projects/Alchemical_Web_Docs/Alchemical_Web_Docs.md) | [`_Software.md`](Projects/Alchemical_Web_Docs/Alchemical_Web_Docs_Software.md) | [`Alchemical-3D_Tasks.md`](Tasks/Alchemical-3D_Tasks.md) |
+| **Alchemical_Web_Docs** | `Alchemical-3D` | `public` | `software` | `9c032f8` (`clean`) | [`Alchemical_Web_Docs.md`](Projects/Alchemical_Web_Docs/Alchemical_Web_Docs.md) | [`_Software.md`](Projects/Alchemical_Web_Docs/Alchemical_Web_Docs_Software.md) | [`Alchemical-3D_Tasks.md`](Tasks/Alchemical-3D_Tasks.md) |
 | **Alembic_Toolhead** | `Alchemical-3D` | `public` | `hardware` | `c7eaca6` (`clean`) | [`Alembic_Toolhead.md`](Projects/Alembic_Toolhead/Alembic_Toolhead.md) | [`_Hardware.md`](Projects/Alembic_Toolhead/Alembic_Toolhead_Hardware.md) | [`Alchemical-3D_Tasks.md`](Tasks/Alchemical-3D_Tasks.md) |
-| **Apprentice** | `Alchemical-3D` | `public` | `software` | `8042bdd` (`clean`) | [`Apprentice.md`](Projects/Apprentice/Apprentice.md) | [`_Software.md`](Projects/Apprentice/Apprentice_Software.md) | [`Alchemical-3D_Tasks.md`](Tasks/Alchemical-3D_Tasks.md) |
+| **Apprentice** | `Alchemical-3D` | `public` | `software` | `e5b4998` (`clean`) | [`Apprentice.md`](Projects/Apprentice/Apprentice.md) | [`_Software.md`](Projects/Apprentice/Apprentice_Software.md) | [`Alchemical-3D_Tasks.md`](Tasks/Alchemical-3D_Tasks.md) |
 | **Brand** | `Alchemical-3D` | `public` | `software` | `49354b3` (`clean`) | [`Brand.md`](Projects/Brand/Brand.md) | [`_Software.md`](Projects/Brand/Brand_Software.md) | [`Alchemical-3D_Tasks.md`](Tasks/Alchemical-3D_Tasks.md) |
 | **Extras** | `Alchemical-3D` | `public` | `hardware` | `cfef0fd` (`clean`) | [`Extras.md`](Projects/Extras/Extras.md) | [`_Hardware.md`](Projects/Extras/Extras_Hardware.md) | [`Alchemical-3D_Tasks.md`](Tasks/Alchemical-3D_Tasks.md) |
-| **Homunculus** | `Alchemical-3D` | `cleanroom` | `software` | `f58cff7` (`clean`) | [`Homunculus.md`](Projects/Homunculus/Homunculus.md) | [`_Software.md`](Projects/Homunculus/Homunculus_Software.md) | [`Alchemical-3D_Tasks.md`](Tasks/Alchemical-3D_Tasks.md) |
+| **Homunculus** | `Alchemical-3D` | `cleanroom` | `software` | `24043b2` (`clean`) | [`Homunculus.md`](Projects/Homunculus/Homunculus.md) | [`_Software.md`](Projects/Homunculus/Homunculus_Software.md) | [`Alchemical-3D_Tasks.md`](Tasks/Alchemical-3D_Tasks.md) |
 | **Maker-Tools** | `Alchemical-3D` | `public` | `software` | `29641c5` (`clean`) | [`Maker-Tools.md`](Projects/Maker-Tools/Maker-Tools.md) | [`_Software.md`](Projects/Maker-Tools/Maker-Tools_Software.md) | [`Alchemical-3D_Tasks.md`](Tasks/Alchemical-3D_Tasks.md) |
-| **NetCom_Engineering_Assistant** | `NetCom` | `private` | `software` | `4416485` (`clean`) | [`NetCom_Engineering_Assistant.md`](Projects/NetCom_Engineering_Assistant/NetCom_Engineering_Assistant.md) | [`_Software.md`](Projects/NetCom_Engineering_Assistant/NetCom_Engineering_Assistant_Software.md) | [`NetCom_Tasks.md`](Tasks/NetCom_Tasks.md) |
-| **Organization_Profile** | `Alchemical-3D` | `public` | `software` | `b74920e` (`clean`) | [`Organization_Profile.md`](Projects/Organization_Profile/Organization_Profile.md) | [`_Software.md`](Projects/Organization_Profile/Organization_Profile_Software.md) | [`Alchemical-3D_Tasks.md`](Tasks/Alchemical-3D_Tasks.md) |
+| **NetCom_Engineering_Assistant** | `NetCom` | `private` | `software` | `354027e` (`clean`) | [`NetCom_Engineering_Assistant.md`](Projects/NetCom_Engineering_Assistant/NetCom_Engineering_Assistant.md) | [`_Software.md`](Projects/NetCom_Engineering_Assistant/NetCom_Engineering_Assistant_Software.md) | [`NetCom_Tasks.md`](Tasks/NetCom_Tasks.md) |
+| **Organization_Profile** | `Alchemical-3D` | `public` | `software` | `f45fbfd` (`clean`) | [`Organization_Profile.md`](Projects/Organization_Profile/Organization_Profile.md) | [`_Software.md`](Projects/Organization_Profile/Organization_Profile_Software.md) | [`Alchemical-3D_Tasks.md`](Tasks/Alchemical-3D_Tasks.md) |
 | **Pestle_Rotational_Bowden** | `Alchemical-3D` | `public` | `hardware` | `7197d2b` (`clean`) | [`Pestle_Rotational_Bowden.md`](Projects/Pestle_Rotational_Bowden/Pestle_Rotational_Bowden.md) | [`_Hardware.md`](Projects/Pestle_Rotational_Bowden/Pestle_Rotational_Bowden_Hardware.md) | [`Alchemical-3D_Tasks.md`](Tasks/Alchemical-3D_Tasks.md) |
 | **Pneuma_Remote_Air** | `Alchemical-3D` | `public` | `hardware` | `0702c9c` (`clean`) | [`Pneuma_Remote_Air.md`](Projects/Pneuma_Remote_Air/Pneuma_Remote_Air.md) | [`_Hardware.md`](Projects/Pneuma_Remote_Air/Pneuma_Remote_Air_Hardware.md) | [`Alchemical-3D_Tasks.md`](Tasks/Alchemical-3D_Tasks.md) |
 | **Workstation_Operations** | `Orin_Workstation` | `private` | `software` | `4416485` (`clean`) | [`Workstation_Operations.md`](Projects/Workstation_Operations/Workstation_Operations.md) | [`_Software.md`](Projects/Workstation_Operations/Workstation_Operations_Software.md) | [`Orin_Workstation_Tasks.md`](Tasks/Orin_Workstation_Tasks.md) |

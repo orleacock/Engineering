@@ -62,7 +62,7 @@ Repository: Extras | HEAD SHA: cfef0fdbfcc8 | Tree Hash: 40edca68895b
 
 ## 🔍 Provenance Status & Open [TBD] / [CONFLICT] Ledger
 > [!NOTE]
-> Figures inside this ledger are quarantined by `verify_claims.py` and are **not** treated as authorized source truth until resolved.
+> Figures inside this ledger are quarantined by `homunculus_verify` and are **not** treated as authorized source truth until resolved.
 
 - **Git & Provenance Baseline (`2026-11-16`):** `main:clean` at commit `cfef0fd` (`7c8db38..cfef0fd` pushed to `origin/main`; `audit_repo_docs.py`: `0` issues; `verify_claims.py --fail-on-tbd`: `14/14` supported, `0` unbacked, `VRF-f451a8fad091`; `audit_data_boundary.py`: `BOUNDARY_CLEAN`).
 - **`[TBD: calibration_cube_v4_vs_legacy_distinction]`:** Confirm functional/visual difference between `Alch_Cube_20mm_V4.stl` (`4.40 cm³`) and `Alchemical_20mm_Cube.stl` (`4.35 cm³`) when authoring `README.md`.
@@ -88,7 +88,7 @@ Repository: Extras | HEAD SHA: cfef0fdbfcc8 | Tree Hash: 40edca68895b
 ## 🔒 Quarantine Zone (Unverified Notes, Scratch Specs & Open `[TBD]`s)
 
 > [!WARNING]
-> **`[QUARANTINED — DO NOT CITE AS FACT]`**: Everything inside this section (and inside [`Quarantine/`](Quarantine/Quarantine_README.md)) is explicitly unverified holding data. Downstream documentation, BOMs, calculations, and `verify_claims.py` must **never** treat items in this section as verified ground truth until empirically verified.
+> **`[QUARANTINED — DO NOT CITE AS FACT]`**: Everything inside this section (and inside [`Quarantine/`](Quarantine/Quarantine_README.md)) is explicitly unverified holding data. Downstream documentation, BOMs, calculations, and `homunculus_verify` must **never** treat items in this section as verified ground truth until empirically verified.
 
 <!-- QUARANTINE-ZONE:START -->
 - Active open `[TBD]` items are tracked in the Open `[TBD]` / `[CONFLICT]` Ledger above; place unverified hypotheses here or in [`Quarantine/`](Quarantine/Quarantine_README.md) prior to verification.

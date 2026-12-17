@@ -143,7 +143,7 @@ Repository: Alembic_Toolhead | HEAD SHA: c7eaca69624a | Tree Hash: 78ce7aae3619
 
 ## 🔍 Provenance Status & Open [TBD] / [CONFLICT] Ledger
 > [!WARNING]
-> Figures inside this ledger are quarantined by `verify_claims.py` and must be resolved with the author before committing `Alembic_Toolhead`.
+> Figures inside this ledger are quarantined by `homunculus_verify` and must be resolved with the author before committing `Alembic_Toolhead`.
 
 - **Git & Provenance Baseline (`2026-11-16`):** `main:clean` at commit `43ead67` (`audit_repo_docs.py`: `0` load-bearing issues, `0` isolated warnings; `format_image.py --inspect`: `3/3` hero PNGs `[PASS]`; `verify_claims.py --fail-on-tbd`: `0` unbacked claims / `0` open `[TBD]` offenders across all `5` docs (`VRF-d59804719911`, `VRF-cba1b9f1bbcb`); `audit_data_boundary.py`: `BOUNDARY_CLEAN`; `0` open blocking `[TBD]`s).
 - **Resolved `BOM.md` / `Assembly_Guide.md` Reconciliation (`43ead67`, `2026-11-16`):** Reconciled and committed all `8` files (`BOM.md` fasteners matched `HEAD`; verified `2` O-rings total, `4` `M3x5x4mm` inserts, `(2) M3x65mm SHCS`, `(4) M3x8mm SHCS` carriage mount + `(2) M3x8mm SHCS` Chainflex clamp, `(2) M3x24mm BHCS`, generic BDsensor shim height wording, `2.85mm` filament mandrel retained, `Tg` numbers removed, `Belt_Clamp_9mm.step` silently optional, `Alembic_Toolhead_V201 - PC4-M10 Bowden Pass-Through.step` & `Alembic_Toolhead_V201 - Pnuematic_Fitting_6mmOD.step` COTS references documented in `BOM.md`, `Dragon-MZE` STLs present, and standard AI transparency footers appended to all `5` docs).
@@ -170,7 +170,7 @@ Repository: Alembic_Toolhead | HEAD SHA: c7eaca69624a | Tree Hash: 78ce7aae3619
 ## 🔒 Quarantine Zone (Unverified Notes, Scratch Specs & Open `[TBD]`s)
 
 > [!WARNING]
-> **`[QUARANTINED — DO NOT CITE AS FACT]`**: Everything inside this section (and inside [`Quarantine/`](Quarantine/Quarantine_README.md)) is explicitly unverified holding data. Downstream documentation, BOMs, calculations, and `verify_claims.py` must **never** treat items in this section as verified ground truth until empirically verified.
+> **`[QUARANTINED — DO NOT CITE AS FACT]`**: Everything inside this section (and inside [`Quarantine/`](Quarantine/Quarantine_README.md)) is explicitly unverified holding data. Downstream documentation, BOMs, calculations, and `homunculus_verify` must **never** treat items in this section as verified ground truth until empirically verified.
 
 <!-- QUARANTINE-ZONE:START -->
 - `None` *(All `BOM.md`/`Assembly_Guide.md` specifications reconciled at `43ead67`; place unverified notes here or in [`Quarantine/`](Quarantine/Quarantine_README.md) prior to verification.)*

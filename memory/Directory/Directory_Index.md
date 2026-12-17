@@ -1,7 +1,7 @@
 ---
 title: "Memory & Workspace Directory Index"
 type: "directory-index"
-last_synced: "2026-12-15"
+last_synced: "2026-12-17"
 ---
 
 # Engineering Memory — Directory Index

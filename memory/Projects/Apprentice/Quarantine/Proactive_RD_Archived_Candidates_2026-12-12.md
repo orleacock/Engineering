@@ -8,7 +8,7 @@ status: "unverified_quarantine"
 archive_scope: "proactive_rd_2026_12_12_deferred_and_retired"
 baseline_sha: "c522991"
 stage3_snapshot_sha: "33792f9"
-last_synced: "2026-12-12"
+last_synced: "2026-12-17"
 ---
 
 # `[QUARANTINED — NON-AUTHORITATIVE — FUTURE INVESTIGATION ONLY]`
@@ -16,27 +16,30 @@ last_synced: "2026-12-12"
 
 > [!CAUTION]
 > **STRICT QUARANTINE & NON-AUTHORITATIVE CONTAINMENT (`quarantine: true`, `authoritative: false`):**
-> - **DO NOT CITE AS RUNTIME FACT.** Nothing in this document or in [`proactive_rd_2026_12_12_code/`](proactive_rd_2026_12_12_code/) is deployed in production Apprentice (`r1.2.0`, `c522991` + Lean-6 candidate).
+> - **DO NOT CITE AS RUNTIME FACT.** Nothing in this document is deployed in production Apprentice (`r1.3.0`, `b1dd204` / `e5b4998`).
 > - **ZERO FTS5 POISONING:** This file lives strictly inside `Projects/Apprentice/Quarantine/` so `homunculus_memory` excludes it from active runtime recall and preflight checks.
-> - **PURPOSE:** Preserve full empirical context, root-cause discoveries, cross-tier benchmark data, and exact hardened Stage-2/Stage-3/Lean-6 source code + patches for the **8 non-deployed tracks** (`C01`, `C06a`, `C06b`, `C07` Preset Catalog, `C08b`, `C09`, `C10`, `C11`) so any future investigation starts from verified engineering artifacts rather than ground zero.
+> - **PURPOSE:** Preserve full empirical context, root-cause discoveries, cross-tier benchmark data, and revisit triggers for the **deferred & retired tracks** (`C01`, `C06a`, `C06b`, `C07` Preset Catalog, `C08b`, `C09`, `C10`, `C11`, `C12`, `C13`, `C14`) so any future investigation starts from verified engineering artifacts rather than ground zero. *(Local workstation Stage-1/Stage-2 `.patch` files live in gitignored `problem_solve/Apprentice/2026-12-12_proactive_campaign/patches/`.)*
 > - **ACTIVE DEPLOYMENT SPLIT:** Kept for phased Core-5 live deployment: **`C03`** (Fast-Path), **`C04`** (`<=8,800 B` Wire Cap), **`C02`** (`PostToolUse` Auto-Sieve + `_text_safety.py`), **`C08a`** (Dir/Glob 0-GPU Read), **`C05`** (Compound Review + `C07`'s `~40 L` `validators.py` fail-closed & bounded JSON config fix), plus **Baseline Security Fixes `BL-01..06`**. Everything below was intentionally archived under **`Truth & Accuracy > Efficiency > Data Safety & Portability > Speed`**.
 
 ---
 
-## 1. Preserved Code, Patch & Test Inventory (`proactive_rd_2026_12_12_code/`)
+## 1. Preserved Patch & Candidate Inventory (`problem_solve/Apprentice/2026-12-12_proactive_campaign/patches/`)
 
-All utilized Stage-3 hardened modules, clean `git apply`-verified patches (against `c522991`), and test suites are archived alongside this dossier:
+Local gitignored Stage-1/Stage-2 `git apply`-verified patches (against `c522991`) and candidate dispositions are recorded below:
 
-| Track | Disposition | Preserved Hardened Module | Preserved Patch (vs `c522991`) | Preserved Tests | Isolated LOC |
+| Track | Disposition | Prototype Module Name | Local Gitignored Patch (vs `c522991`) | Prototype Tests | Isolated LOC |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| **`C01`** | Archived (Fragility / Low ROI) | [`modules/post_tool_edit_guard.py`](proactive_rd_2026_12_12_code/modules/post_tool_edit_guard.py) | [`patches/C01_stage2.patch`](proactive_rd_2026_12_12_code/patches/C01_stage2.patch) | [`test_s1_c01`](proactive_rd_2026_12_12_code/tests/test_s1_c01_posttool_edit_guard.py), [`test_s2_c01`](proactive_rd_2026_12_12_code/tests/test_s2_c01_hardening.py) | `+1,241 L` |
-| **`C06a`** | Archived (Mid-Tier Deferred) | [`modules/auto_collect.py`](proactive_rd_2026_12_12_code/modules/auto_collect.py) | [`patches/C06a_stage2.patch`](proactive_rd_2026_12_12_code/patches/C06a_stage2.patch) | [`test_s1_c06a`](proactive_rd_2026_12_12_code/tests/test_s1_c06a_inline_autocollect.py), [`test_s2_c06a`](proactive_rd_2026_12_12_code/tests/test_s2_c06a_hardening.py) | `+878 L` |
-| **`C06b`** | Archived (Fragility / `0` Eff ROI) | [`modules/hook_stop.py`](proactive_rd_2026_12_12_code/modules/hook_stop.py) | [`patches/C06b_stage2.patch`](proactive_rd_2026_12_12_code/patches/C06b_stage2.patch) | [`test_s1_c06b`](proactive_rd_2026_12_12_code/tests/test_s1_c06b_stop_hook.py), [`test_s2_c06b`](proactive_rd_2026_12_12_code/tests/test_s2_c06b_hardening.py) | `+1,204 L` |
-| **`C07` Catalog** | Archived (Split — `~40 L` security fix kept) | [`modules/validator_presets.py`](proactive_rd_2026_12_12_code/modules/validator_presets.py) | [`patches/C07_stage2.patch`](proactive_rd_2026_12_12_code/patches/C07_stage2.patch) | [`test_s1_c07`](proactive_rd_2026_12_12_code/tests/test_s1_c07_validators_init.py), [`test_s2_c07`](proactive_rd_2026_12_12_code/tests/test_s2_c07_hardening.py) | `+1,237 L` |
-| **`C08b`** | Archived (Speculative T0 Tax / Git Surface) | [`modules/workspace_digest.py`](proactive_rd_2026_12_12_code/modules/workspace_digest.py) | [`patches/C08b_stage2.patch`](proactive_rd_2026_12_12_code/patches/C08b_stage2.patch) | [`test_s1_c08b`](proactive_rd_2026_12_12_code/tests/test_s1_c08b_turn1_digest.py), [`test_s2_c08b`](proactive_rd_2026_12_12_code/tests/test_s2_c08b_hardening.py) | `+764 L` |
-| **`C09`** | **PERMANENT `DEAD-END`** | *(inline in patch)* | [`patches/C09_stage1.patch`](proactive_rd_2026_12_12_code/patches/C09_stage1.patch) | *(inside `C09_stage1.patch`)* | `+990 L` |
-| **`C10`** | Archived (Heavy LOC / Overlaps `C08a`) | [`modules/map_engine.py`](proactive_rd_2026_12_12_code/modules/map_engine.py) | [`patches/C10_stage2.patch`](proactive_rd_2026_12_12_code/patches/C10_stage2.patch) | [`test_s1_c10`](proactive_rd_2026_12_12_code/tests/test_s1_c10_read_map.py), [`test_s2_c10`](proactive_rd_2026_12_12_code/tests/test_s2_c10_hardening.py) | `+1,767 L` |
-| **`C11`** | Archived (Rare Event / Transcript Coupling) | [`modules/compaction_brief.py`](proactive_rd_2026_12_12_code/modules/compaction_brief.py) | [`patches/C11_stage2.patch`](proactive_rd_2026_12_12_code/patches/C11_stage2.patch) | [`test_s1_c11`](proactive_rd_2026_12_12_code/tests/test_s1_c11_compaction_brief.py), [`test_s2_c11`](proactive_rd_2026_12_12_code/tests/test_s2_c11_hardening.py) | `+1,093 L` |
+| **`C01`** | Archived (Fragility / Low ROI) | `post_tool_edit_guard.py` | `patches/C01_stage2.patch` | `test_s1_c01_posttool_edit_guard.py`, `test_s2_c01_hardening.py` | `+1,241 L` |
+| **`C06a`** | Archived (Mid-Tier Deferred) | `auto_collect.py` | `patches/C06a_stage2.patch` | `test_s1_c06a_inline_autocollect.py`, `test_s2_c06a_hardening.py` | `+878 L` |
+| **`C06b`** | Archived (Fragility / `0` Eff ROI) | `hook_stop.py` | `patches/C06b_stage2.patch` | `test_s1_c06b_stop_hook.py`, `test_s2_c06b_hardening.py` | `+1,204 L` |
+| **`C07` Catalog** | Archived (Split — `~40 L` security fix kept) | `validator_presets.py` | `patches/C07_stage2.patch` | `test_s1_c07_validators_init.py`, `test_s2_c07_hardening.py` | `+1,237 L` |
+| **`C08b`** | Archived (Speculative T0 Tax / Git Surface) | `workspace_digest.py` | `patches/C08b_stage2.patch` | `test_s1_c08b_turn1_digest.py`, `test_s2_c08b_hardening.py` | `+764 L` |
+| **`C09`** | **PERMANENT `DEAD-END`** | *(inline in patch)* | `patches/C09_stage1.patch` | *(inside `C09_stage1.patch`)* | `+990 L` |
+| **`C10`** | Archived (Heavy LOC / Overlaps `C08a`) | `map_engine.py` | `patches/C10_stage2.patch` | `test_s1_c10_read_map.py`, `test_s2_c10_hardening.py` | `+1,767 L` |
+| **`C11`** | Archived (Rare Event / Transcript Coupling) | `compaction_brief.py` | `patches/C11_stage2.patch` | `test_s1_c11_compaction_brief.py`, `test_s2_c11_hardening.py` | `+1,093 L` |
+| **`C12` (`#5`)** | Deferred (`2026-12-16`, Paper Only — pairs w/ `C06a`) | *(design note only; pairs w/ `C06a` `auto_collect.py`)* | *(none yet; reuses `C06a` patch)* | *(none yet)* | `~5 L` (`hook.py`) + `C06a` |
+| **`C13` (`#3B`)** | **KILLED `DEAD-END`** (`2026-12-16` Sandboxed Red-Team) | *(rejected before prod)* | *(none — killed in sandbox)* | *(sandbox red-team only)* | `0 L` (prod) |
+| **`C14` (`#4`)** | **KILLED `DEAD-END`** (`2026-12-16` Sandboxed Red-Team) | *(rejected before prod)* | *(none — killed in sandbox)* | *(sandbox red-team only)* | `0 L` (prod) |
 
 ---
 
@@ -118,4 +121,37 @@ All utilized Stage-3 hardened modules, clean `git apply`-verified patches (again
   - **Key RCAs Solved in Preserved Code:** `BUG-RT-07` (branch/dirty-filename secret & BiDi scrubbing), `BUG-S3-02` (unified `workspaceRoots`/`workspacePaths`/`workspaceFolders`/`cwd` extraction in `_hook_io.py`), `L6-05` (full C-octal UTF-8 path decoder in `_unquote_porcelain_path`, BiDi-stripped `.\u202eenv` check in `_is_sensitive_entry`, and `-c core.fsmonitor=false -c core.hooksPath=/dev/null` git RCE flags), symlink `.git/HEAD` & malicious worktree `gitdir:` blocking.
 - **Why Archived:** Unlike `C02`/`C04`/`C05`/`C08a` (all strictly on-demand with `0 B` speculative overhead), `C08b` taxes every coding session Turn 0 by `+74–105 tok` speculatively even when the user already named the target file, provides `0%` value on MCP-only hosts, and carries `691 L` of git-porcelain / security-sanitization surface (`workspace_digest.py`) when IDE hosts already pass workspace roots and `C08a` already offers `8 ms` on-demand directory outlines.
 - **Revisit Trigger:** Only revisit if real cloud transcripts show frequent unprompted Turn-1 `git status` shell calls that `C08a` + host IDE context fail to prevent.
+
+---
+
+### I. `C12` (`#5`) — Compound `[APPRENTICE SECOND-EYES]` Nudge + `C06a` Async Auto-Collect Pairing (`2026-12-16` Deferred Candidate)
+- **Concept & Architecture (Two-Part Turn Collapse):**
+  - **Part A — Compound Nudge (`~5 LOC` in `apprentice/hook.py#L746`):** Currently `[APPRENTICE SECOND-EYES]` recommends bare `apprentice_review(repo=..., focus='gpu', async_job=True)` even when tests have not run since the last edit (`missed_tests > 0` or stale test state), splitting review and test execution across two nudges / two cloud turns. Upgrading the nudge to emit `C05` compound syntax (`focus='gpu+tests:<path>'`) overlaps CPU tests + GPU diff critique concurrently in a single turn.
+  - **Part B — Paired Inline Auto-Collect (reuses archived `C06a`):** Currently `[APPRENTICE READY]` (`apprentice/hook.py#L443`, `L739`) only announces completion of `async_job=True` jobs, forcing a dedicated `apprentice_runtime(action='collect')` cloud turn. Pairing Part A with archived `C06a` (`modules/auto_collect.py`, `<=2,048 B` inline digest on `PreInvocation`) collapses an async review + test + collect cycle from 2–3 cloud turns down to 1 overlapped turn.
+- **Expected Efficiency & Accuracy Impact:**
+  - `-1` cloud turn from compound `gpu+tests` execution (`C05` already deployed in `review_compound.py`).
+  - `-1` additional cloud turn per async job if paired with `C06a` (already live-verified across Tier S/M/L with `0` double-delivery races).
+  - `0 B` overhead when idle; `0` new MCP tools or parameters (`LL-27` compliant).
+- **Why Deferred (`2026-12-16`):** Intentionally parked in the future-investigation archive alongside `C06a` while higher-priority accuracy/drift upgrades (`#1` intent-aware `focus` forwarding, `#2` Tier-L `deep=True` cross-file diff review, `#3A` 0-GPU command retry loop breaker) were evaluated and promoted (`e5b4998`).
+- **Revisit Trigger:** Re-open together with `C06a` (`patches/C06a_stage2.patch`) once `async_job=True` / `deep=True` review volume rises (~10–15%+ of Apprentice calls) or real cloud transcripts show split `gpu` + `tests` turns following `[APPRENTICE SECOND-EYES]`.
+
+---
+
+### J. `C13` (`#3B`) — File Edit Thrash Circuit Breaker (**KILLED `DEAD-END`**, `2026-12-16`)
+- **Concept Tested:** Trigger a `PreInvocation` / `PostToolUse` warning when the host agent edits the same file `>= 3`–`4` times without a passing test or review between edits.
+- **Empirical Failure (Sandbox Red-Team — High False-Positive Veto):**
+  - Produced **`66.7%–100%` false-positive rate** on legitimate iterative engineering workflows (normal multi-hunk incremental edits, TDD red-green-refactor cycles, and sequential edit passes across the same file).
+  - Unlike **`#3A` (Command Retry Loop Breaker — PROMOTED in `e5b4998`)**, which matches identical normalized failing command + error-shape hashes, edit count on a file path has no deterministic signal distinguishing stuck thrashing from deliberate multi-step construction.
+- **Why Permanently Retired:** Noisy false alarms waste cloud tokens and erode trust in hook alerts; `#3A` already captures true stuck failure loops with `0%` FP on shrinking-count progressive debugging. **DO NOT REVISIT** unless a host exposes semantic AST-diff oscillation detection (literal A -> B -> A revert cycles).
+
+---
+
+### K. `C14` (`#4`) — Micro-Charter Compaction Anchor (**KILLED `DEAD-END`**, `2026-12-16`)
+- **Concept Tested:** Capture and persist a short user goal / micro-charter from Turn 0 inside Apprentice hook state and re-inject it automatically after context compaction to prevent long-horizon goal drift.
+- **Empirical Failure (Sandbox Red-Team — Triple Veto: Accuracy + Privacy + Engine Boundary):**
+  1. **Stale-Pivot Poisoning (Truth & Accuracy Regression):** When a user legitimately pivots direction mid-session, re-injecting a frozen Turn-0 prompt actively pulls the agent backward toward obsolete goals.
+  2. **Privacy / Data-Safety Regression:** Persisting raw user prompt prose on disk inside Apprentice hook state breaks Apprentice's opaque-hash-only state hygiene and introduces secret/PII retention risk.
+  3. **Engine-Boundary Violation:** Goal governance, cross-compaction continuity, and handoff anchoring belong strictly to **Homunculus** (`session-handoff` + dynamic memory) and host `<CONTEXT_SUMMARY>`, NOT **Apprentice** (which owns strictly local Efficiency & Speed).
+- **Why Permanently Retired:** Violated Accuracy, Data Safety, and strict Apprentice/Homunculus engine independence simultaneously. **DO NOT REVISIT** inside Apprentice; intent-scoped per-call verification is handled cleanly on-demand via promoted **`#1` (`focus="gpu:<constraint>"`)** without storing persistent prompt prose.
+
 

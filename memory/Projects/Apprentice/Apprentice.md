@@ -3,9 +3,9 @@ project: "Apprentice"
 entity: "Alchemical-3D"
 compartment: "public"
 project_type: "software"
-status: "r1.2.0 modular overhaul + P1/P5 root fixes verified on main (Wave 4 Tier L, 488/488 tests)"
+status: "r1.3.0 Public Beta LIVE (GitHub Release + PyPI 1.3.0 + Official MCP Registry + Website, 488/488 tests)"
 local_path: "/home/orin/Projects/Alchemical3D/Apprentice"
-repo_head_sha: "43280bb48621"
+repo_head_sha: "e5b4998265ed"
 tree_hash: "b2cec322fd74"
 checkpoint_head_sha: "18ff541a1e39"
 checkpoint_tree_hash: "3ab2687b930f"
@@ -30,7 +30,6 @@ checkpoint_lessons_digest: "501a1c8a6e1b261d"
 | **Software Telemetry (`_Software.md`)** | [`Apprentice_Software.md`](Apprentice_Software.md) | Verified runtime entrypoints, CLI flag contracts, schemas, and test receipts. |
 | **Lessons Learned & ADRs** | [`Apprentice_Lessons_Learned.md`](Apprentice_Lessons_Learned.md) | Root-cause post-mortems (`Symptom -> Root Cause -> Permanent Guardrail`). |
 | **Procedural Playbooks (`PB-xx`)** | [`Apprentice_Playbooks.md`](Apprentice_Playbooks.md) | Portable multi-step engineering workflows (`Trigger -> Ordered Procedure -> Verification Gate`). |
-| **Cold-Start Handoff & Bench Guide** | [`Apprentice_H5_Slim_Cold_Start_Handoff_Package.md`](Apprentice_H5_Slim_Cold_Start_Handoff_Package.md) | Self-contained workstation rebuild handoff: `H5-Slim` archaeology, verbatim `6`-stage hunks, `RT-01`–`RT-22` assertions, `6`-tier benchmark/soak construct guide & kickoff prompt. |
 | **Unverified Quarantine Folder** | [`Quarantine/Quarantine_README.md`](Quarantine/Quarantine_README.md) | Holding zone for unverified notes/vendor quotes (`[QUARANTINED — DO NOT CITE AS FACT]`). |
 | **Active Task Umbrella** | [`Alchemical-3D_Tasks.md`](../../Tasks/Alchemical-3D_Tasks.md) | Single-writer task tracker for `Alchemical-3D` (do not duplicate `- [ ]` checkboxes here). |
 
@@ -38,7 +37,7 @@ checkpoint_lessons_digest: "501a1c8a6e1b261d"
 
 ## 2. Executive Architecture & Locked Specifications
 
-- **Core Objective**: Portable, pure Python `3.10+` stdlib local LLM sidecar plugin (`r1.2.0` modular overhaul + P1/P5 root fixes on `main @ 43280bb`, Wave `4` active) prioritizing `1. Reduce Quota Usage -> 2. Provide Accuracy Support -> 3. Help Models With Simple Tasks -> 4. Operate in Parallel (Agile-Sprint Architecture)` under `Accuracy & Truth > Simplicity = Portability > Efficiency > Speed` (`README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`).
+- **Core Objective**: Portable, pure Python `3.10+` stdlib local LLM sidecar plugin (`r1.3.0` Public Beta on `main @ b1dd204`, Wave `4` active) prioritizing `1. Reduce Quota Usage -> 2. Provide Accuracy Support -> 3. Help Models With Simple Tasks -> 4. Operate in Parallel (Agile-Sprint Architecture)` under `Accuracy & Truth > Simplicity = Portability > Efficiency > Speed` (`README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`).
 - **Primary Repository Path**: `../../Alchemical3D/Apprentice`
 - **Verified Key Parameters**:
   - **Mode 2 Dual-Axis Session Lifecycle (`plugin/rules/AGENTS.md`, `apprentice/hook.py`, `apprentice/hook_fastpath.py`, `apprentice/sprint.py`)**: `0-GPU` deterministic tools (`extract`, `outline`, `sieve`, `slice`, dir/glob `C08a` reads, `PostToolUse` `C02` auto-sieve, CPU `review`, `tests`, `validators`, `mode="auto"` 0-GPU routing) stay **ON from Turn 1 for all models** (`0` probes). Local GPU defaults to **`auto`** (`APPRENTICE_GPU_GATE=auto|ask|off`; invalid non-empty fails closed to `ask`): **ON Turn 1** for Mid-Deep hosts (`Neon`, `Carbon`, `Argon`, `Opus`, `Fable`), with automated Turn-1 (`_host_gate.json`) and mid-session `0-GPU` cut-off on Light/Fast/Orchestrator hosts (`Hydrogen`, `Haiku`, `Sonnet`, `Flash`, `Mini`, `Orchestrator`) unless `user_confirmed=True`.
@@ -52,14 +51,14 @@ checkpoint_lessons_digest: "501a1c8a6e1b261d"
 
 ## 3. Session Handoff & Multi-Session Kickstart (`SESSION-HANDOFF`)
 
-> **Turn-1 Cold-Resume Rule**: When resuming `Apprentice` after a break, verify `Checkpoint Provenance` against the live repository (`sync_memory.py --memory-root <memory_root> --project Apprentice --kickstart`), surface the **Where We Stopped** summary and **Next Session Kickstart & Discussion Points** to the user, and confirm alignment before mutating files. Overwrite this block in place at session wrap-up (`--save-handoff`; supports detailed `500–800+ word` stopping context and `Project State Ledger` snapshots without growing the file over time).
+> **Turn-1 Cold-Resume Rule**: When resuming `Apprentice` after a break, verify `Checkpoint Provenance` against the live repository (`homunculus_memory(action="kickstart", project="Apprentice")`), surface the **Where We Stopped** summary and **Next Steps** to the user, and confirm alignment before mutating files. Save dated handoffs via `session-handoff` (`homunculus_memory(action="handoff", ...)`).
 
 <!-- SESSION-HANDOFF:START -->
 - **Updated:** `2026-12-16`
-- **HEAD SHA:** `43280bb48621`
-- **Summary:** Completed all 10 deep rework validation phases plus root-cause fixes for `S1_slim` facade re-export grounding (`5935669`), dynamic synthetic-secret fixture guidance (`1e92f12`), P5 unprobed Linux DRM sandbox guard, and P1 Pass-2 behavioral smoke self-heal (`43280bb`). Pushed `Apprentice @ 43280bb` to `origin/main` and synced the local Antigravity plugin (`in_sync: true`, `bundle_digest: 9d6d564f0362`). Verified `488/488` offline tests PASS on host (`46.44` s) & inside `bwrap` RO-root CoW (`SBX-20261216_083148-1ae5fed0`), `26`-vector B60 & Dual-GPU `3`-slot `regression_gate=PASS`, Test 8 live cloud E2E `-44.5%` billed `WTok5x` (`-50.8%` Neon), Test 10 `31`-min clean-room endurance soak (`100.0%` VRF across `235` samples), `20/20` live-B60 Repeat-RCA (`SIB1` `12/12`, forced blind heals `4/4` genuine @ `9.66` s avg), `[BASELINE SEAL OK]`, `check_metrics_drift.py` PASS (`20` files), `boundary_staged` `0` findings, and `portability` `0/447` violations.
+- **HEAD SHA:** `b1dd204298cc`
+- **Summary:** Cut and published **Apprentice `r1.3.0`** (`main @ b1dd204`, tag `r1.3.0`, GitHub Release `r1.3.0`, PyPI `apprentice-mcp 1.3.0`, Official MCP Registry `io.github.Alchemical-3D/apprentice@1.3.0`, deterministic `.tar.gz`/`.zip`/`SHA256SUMS.txt` assets — CI `49876199414` 4/4 jobs GREEN). Completed repo/workspace housekeeping (deleted merged `backup/pre-cleanup-0dd03ac` branch while keeping `pre-cleanup-0dd03ac` tag; removed orphaned Dec 11 `Apprentice-tierl-track-a` folder), plain-English `CHANGELOG.md` & release notes, full `PUBLISHED_METRICS.json` + doc + SVG benchmark refresh (`488/488` tests, `434.52 s` B60 Tier L, `375.78 s` Dual-GPU 3-slot, `39` stale tokens guarded, `rsvg-convert` visual check PASS), `alchemical-3d.github.io` sync (`9c032f8`, Pages deploy `49875837102` GREEN), local Antigravity plugin sync (`in_sync: true`, `git_tag: "r1.3.0"`, `bundle_digest: db83fe7442ba`), and `Apprentice_Release_Sync_Ledger.md` stamp.
 - **Next Steps:**
-- Clean up local merged branch `refactor/apprentice-cleanup` (keeping `pre-cleanup-0dd03ac`), close/archive remaining informational `P2–P4` observations & workstation housekeeping, and execute `PB-03` release tag/package cut on explicit approval.
+- Ready for post-`r1.3.0` work or community announcement refresh whenever desired; `0` open blockers.
 <!-- SESSION-HANDOFF:END -->
 
 ---
@@ -68,7 +67,7 @@ checkpoint_lessons_digest: "501a1c8a6e1b261d"
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: Apprentice | HEAD SHA: 43280bb48621 | Tree Hash: b2cec322fd74
+Repository: Apprentice | HEAD SHA: e5b4998265ed | Tree Hash: b2cec322fd74
   .gitattributes
   .github/
   .github/workflows/
@@ -428,8 +427,8 @@ Repository: Apprentice | HEAD SHA: 43280bb48621 | Tree Hash: b2cec322fd74
 ## 5. Quarantine Zone (Unverified Notes, Scratch Specs & Open `[TBD]`s)
 
 > [!WARNING]
-> **`[QUARANTINED — DO NOT CITE AS FACT]`**: Everything inside this section (and inside [`Quarantine/`](Quarantine/Quarantine_README.md)) is explicitly unverified holding data. Downstream documentation, BOMs, calculations, and `verify_claims.py` must **never** treat items in this section as verified ground truth until they are empirically verified and moved to Section 2 or the Domain Telemetry notes.
+> **`[QUARANTINED — DO NOT CITE AS FACT]`**: Everything inside this section (and inside [`Quarantine/`](Quarantine/Quarantine_README.md)) is explicitly unverified holding data. Downstream documentation, BOMs, calculations, and `homunculus_verify` must **never** treat items in this section as verified ground truth until they are empirically verified and moved to Section 2 or the Domain Telemetry notes.
 
 <!-- QUARANTINE-ZONE:START -->
-- `None` *(All `v5.0.0` + `H5-Slim` specifications verified at `8566fb3`; place unverified notes here or in [`Quarantine/`](Quarantine/Quarantine_README.md) prior to verification.)*
+- `None` *(All `r1.3.0` specifications verified at `b1dd204` / `e5b4998`; place unverified notes here or in [`Quarantine/`](Quarantine/Quarantine_README.md) prior to verification.)*
 <!-- QUARANTINE-ZONE:END -->
