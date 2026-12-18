@@ -5,10 +5,10 @@ compartment: "cleanroom"
 project_type: "software"
 status: "r1.1.2 (Engine-vs-Data Separation, FTS5+Nomic Dynamic Memory, Session Handoff, Track A+B Context Efficiency, Commands Guide, /problem-solve, MCP Server, CoreGuard & Modular Packs)"
 local_path: "/home/orin/Projects/Alchemical3D/Homunculus"
-repo_head_sha: "24043b207449"
-tree_hash: "d1d6ecb8ad46"
+repo_head_sha: "b4a3feff6a7c"
+tree_hash: "36dc21419369"
 task_umbrella: "../../Tasks/Alchemical-3D_Tasks.md"
-last_synced: "2026-12-14"
+last_synced: "2026-12-18"
 ---
 
 ## 🧭 Homunculus Companion Notes & Project Navigation
@@ -52,7 +52,7 @@ Part of [`README.md`](../../README.md)
 
 <!-- AUTO-TREE:START -->
 ```text
-Repository: Homunculus | HEAD SHA: 24043b207449 | Tree Hash: d1d6ecb8ad46
+Repository: Homunculus | HEAD SHA: b4a3feff6a7c | Tree Hash: 36dc21419369
   .github/
   .github/workflows/
   .github/workflows/ci.yml
@@ -77,42 +77,62 @@ Repository: Homunculus | HEAD SHA: 24043b207449 | Tree Hash: d1d6ecb8ad46
   docs/images/diagram_memory_fts5_vs_nomic.svg
   docs/images/diagram_obsidian_neural_graph.svg
   docs/images/diagram_workflows_and_packs.svg
-  docs/images/homunculus_hero_card.png
   docs/images/homunculus_hero_card.svg
   homunculus/
   homunculus/__init__.py
   homunculus/__main__.py
-  homunculus/_compat_gateway.py
-  homunculus/_compat_paths.py
-  homunculus/_shell.py
+  homunculus/ast_utils.py
   homunculus/claims/
   homunculus/claims/__init__.py
-  homunculus/claims/_engine.py
+  homunculus/claims/auditor.py
+  homunculus/claims/calc.py
+  homunculus/claims/constants.py
+  homunculus/claims/index.py
+  homunculus/claims/provenance.py
+  homunculus/claims/registry.py
+  homunculus/claims/transcript.py
   homunculus/claims/verify.py
   homunculus/config.py
+  homunculus/fs_io.py
   homunculus/hook.py
+  homunculus/hook_fastpath.py
+  homunculus/hook_state.py
+  homunculus/mcp_schemas.py
   homunculus/mcp_stdio.py
   homunculus/memory/
   homunculus/memory/__init__.py
   homunculus/memory/embeddings.py
   homunculus/memory/fts_index.py
+  homunculus/memory/gateway.py
+  homunculus/memory/handoffs.py
   homunculus/memory/hygiene.py
+  homunculus/memory/kickstart.py
   homunculus/memory/migrate.py
   homunculus/memory/recall.py
   homunculus/memory/store.py
   homunculus/memory/tree.py
+  homunculus/memory/weekly.py
   homunculus/packs/
   homunculus/packs/__init__.py
+  homunculus/proc_utils.py
   homunculus/safety/
   homunculus/safety/__init__.py
-  homunculus/safety/_boundary_engine.py
-  homunculus/safety/_portability_engine.py
+  homunculus/safety/__main__.py
   homunculus/safety/boundary.py
+  homunculus/safety/decoder.py
+  homunculus/safety/git_adapter.py
+  homunculus/safety/policy.py
   homunculus/safety/portability.py
+  homunculus/safety/scanner.py
   homunculus/sandbox/
   homunculus/sandbox/__init__.py
-  homunculus/sandbox/_runner_engine.py
+  homunculus/sandbox/ab_eval.py
+  homunculus/sandbox/cli_runner.py
+  homunculus/sandbox/cow.py
   homunculus/sandbox/runner.py
+  homunculus/sandbox/transcript.py
+  homunculus/shell.py
+  homunculus/text_utils.py
   install.ps1
   install.sh
   plugin/
@@ -130,8 +150,6 @@ Repository: Homunculus | HEAD SHA: 24043b207449 | Tree Hash: d1d6ecb8ad46
   server.json
   skills/
   skills/.gitkeep
-  skills/claim-verification/
-  skills/claim-verification/scripts/
   skills/core/
   skills/core/claim-verification/
   skills/core/claim-verification/SKILL.md
@@ -153,12 +171,6 @@ Repository: Homunculus | HEAD SHA: 24043b207449 | Tree Hash: d1d6ecb8ad46
   skills/core/skill-architect/SKILL.md
   skills/core/subagent-orchestrator/
   skills/core/subagent-orchestrator/SKILL.md
-  skills/doc-and-card-studio/
-  skills/doc-and-card-studio/scripts/
-  skills/engineering-sandbox/
-  skills/engineering-sandbox/scripts/
-  skills/memory-hygiene/
-  skills/memory-hygiene/scripts/
   skills/packs/
   skills/packs/hardware/
   skills/packs/hardware/hardware-cad-inspector/
@@ -171,7 +183,9 @@ Repository: Homunculus | HEAD SHA: 24043b207449 | Tree Hash: d1d6ecb8ad46
   skills/packs/learning/teach-me/references/
   skills/packs/learning/teach-me/references/brief_authoring_playbook.md
   skills/packs/learning/teach-me/scripts/
+  skills/packs/learning/teach-me/scripts/teach_attestation.py
   skills/packs/learning/teach-me/scripts/teach_brief.py
+  skills/packs/learning/teach-me/scripts/teach_slugs.py
   skills/packs/studio/
   skills/packs/studio/doc-and-card-studio/
   skills/packs/studio/doc-and-card-studio/SKILL.md
@@ -183,6 +197,8 @@ Repository: Homunculus | HEAD SHA: 24043b207449 | Tree Hash: d1d6ecb8ad46
   skills/packs/studio/visual-studio/
   skills/packs/studio/visual-studio/SKILL.md
   skills/packs/studio/visual-studio/scripts/
+  skills/packs/studio/visual-studio/scripts/diagram_builder.py
+  skills/packs/studio/visual-studio/scripts/diagram_palettes.py
   skills/packs/studio/visual-studio/scripts/render_diagram.py
   skills/packs/voice/
   skills/packs/voice/author-voice-cadence/
@@ -194,12 +210,6 @@ Repository: Homunculus | HEAD SHA: 24043b207449 | Tree Hash: d1d6ecb8ad46
   skills/packs/voice/author-voice-cadence/templates/
   skills/packs/voice/author-voice-cadence/templates/Cadence_Report_Template.md
   skills/packs/voice/author-voice-cadence/templates/Voice_Profile_Template.md
-  skills/project-memory/
-  skills/project-memory/scripts/
-  skills/skill-architect/
-  skills/skill-architect/scripts/
-  skills/teach-me/
-  skills/teach-me/scripts/
   templates/
   templates/.gitkeep
   templates/diagrams/
@@ -222,8 +232,13 @@ Repository: Homunculus | HEAD SHA: 24043b207449 | Tree Hash: d1d6ecb8ad46
   templates/ignore/.geminiignore
   tests/
   tests/.gitkeep
+  tests/_test_compat.py
+  tests/test_architecture_invariants.py
+  tests/test_phase0_bug_fixes.py
   tests/test_problem_solve.py
+  tests/test_safety_prepush_redteam.py
   tests/test_v2_context_efficiency.py
+  tests/test_v2_entity_isolation_and_sandbox_tier.py
   tests/test_v2_phase1_core_guard.py
   tests/test_v2_phase2_memory.py
   tests/test_v2_phase3_engines_mcp.py
@@ -231,6 +246,7 @@ Repository: Homunculus | HEAD SHA: 24043b207449 | Tree Hash: d1d6ecb8ad46
   tests/test_v2_phase5_pack_runtime.py
   tests/test_v2_phase6_cross_os.py
   tests/test_v2_phase7_install_safety.py
+  tests/test_v2_watchdog_and_receipts.py
   tests/test_wave22_handoff_and_verify.py
 ```
 <!-- AUTO-TREE:END -->

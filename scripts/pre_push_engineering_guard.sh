@@ -3,9 +3,14 @@
 # Governed by: 1. Accuracy & Truth -> 2. Efficiency -> 3. Data Safety -> 4. Speed
 set -euo pipefail
 
-if ! REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"; then
-    CALLER_DIR="$(dirname "$0")"
-    REPO_ROOT="$(git -C "${CALLER_DIR}/../.." rev-parse --show-toplevel 2>/dev/null || git -C "$CALLER_DIR" rev-parse --show-toplevel)"
+CALLER_DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+if [[ -z "$REPO_ROOT" ]]; then
+    if [[ "$(basename "$CALLER_DIR")" == "hooks" && "$(basename "$(dirname "$CALLER_DIR")")" == ".git" ]]; then
+        REPO_ROOT="$(cd "${CALLER_DIR}/../.." && pwd)"
+    else
+        REPO_ROOT="$(git -C "$CALLER_DIR" rev-parse --show-toplevel 2>/dev/null || pwd)"
+    fi
 fi
 
 PYTHON_BIN=""
@@ -18,13 +23,21 @@ else
     exit 1
 fi
 
-V2_ROOT="${HOMUNCULUS_INSTALLED_ROOT:-${HOME}/.gemini/config/plugins/homunculus}"
-if [[ ! -f "${V2_ROOT}/homunculus/safety/_boundary_engine.py" ]]; then
-    V2_ROOT="${HOME}/Projects/Alchemical3D/Homunculus"
-fi
+V2_ROOT=""
+for candidate in \
+    "${HOMUNCULUS_INSTALLED_ROOT:-${HOME}/.gemini/config/plugins/homunculus}" \
+    "${HOMUNCULUS_ROOT:-}" \
+    "${HOME}/Projects/Alchemical3D/Homunculus" \
+    "${REPO_ROOT}"
+do
+    if [[ -n "$candidate" && -f "${candidate}/homunculus/__init__.py" && -f "${candidate}/homunculus/safety/__main__.py" ]]; then
+        V2_ROOT="$candidate"
+        break
+    fi
+done
 
-if [[ ! -f "${V2_ROOT}/homunculus/safety/_boundary_engine.py" ]]; then
-    echo "[BLOCKED] Could not locate Homunculus v2 runtime from ${REPO_ROOT}. Run Homunculus install.sh." >&2
+if [[ -z "$V2_ROOT" ]]; then
+    echo "[BLOCKED] Could not locate Homunculus v2 runtime (homunculus/safety/__main__.py) from ${REPO_ROOT}. Run Homunculus install.sh." >&2
     exit 1
 fi
 
@@ -36,8 +49,7 @@ if [[ -z "${HOMUNCULUS_BOUNDARY_CONFIG:-}" ]]; then
     fi
 fi
 
-exec env PYTHONPATH="${V2_ROOT}" "$PYTHON_BIN" -B -c \
-    "import sys; from homunculus.safety import _boundary_engine as eng; sys.exit(eng.main(sys.argv[1:]))" \
+exec env PYTHONPATH="${V2_ROOT}" "$PYTHON_BIN" -B -m homunculus.safety \
     --repo "$REPO_ROOT" \
     --push-stdin \
     --remote-name "${1:-origin}" \
